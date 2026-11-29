@@ -318,6 +318,14 @@ footer a{color:var(--ac);font-weight:700}
 .past h2{margin:0 0 4px;font-size:15px;font-weight:700}
 .past p{margin:0;line-height:2}
 .past a{color:var(--ac);font-weight:700}
+/* 🆕 2026-11-29 「うっちーの一言」。hitokoto.json に今日から3日以内の一言がある棚だけ、ベスト3のすぐ上に出す
+   （無い・古い・壊れている時は何も出さない＝他の表示は変わらない）。スマホ幅でもカードの直前に来るよう order を合わせる。 */
+.hitokoto{max-width:680px;margin:0 auto 18px;padding:12px 16px;border:2px solid var(--own);border-radius:14px;
+  background:var(--card);text-align:left}
+.hitokoto .hk-h{margin:0 0 4px;font-size:13px;font-weight:900;color:var(--own);letter-spacing:.04em}
+.hitokoto .hk-t{margin:0;font-size:15.5px;line-height:1.75;color:var(--tx);font-weight:700;overflow-wrap:anywhere}
+.hitokoto .hk-l{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--own)}
+@media(max-width:699px){.pane.on>.hitokoto{order:1;margin:0 0 14px;width:100%}}
 </style></head><body>
 <header>
   <a class="jplink" href="https://fabas-official.github.io/123tube/en/">🌏 English edition: Japan Buzz</a>
@@ -376,6 +384,54 @@ document.addEventListener('DOMContentLoaded', function () {
   b.addEventListener('click', function () { m.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   upd();
 });
+
+// 🆕 2026-11-29 「うっちーの一言」。hitokoto.json（PC の scripts/pm_123tube_hitokoto.py が書く）を読み、
+// 日付が今日（日本時間）から3日以内の一言だけを、その棚のベスト3のすぐ上に出す。
+// ファイルが無い・古い・形が違う時は何もしない（他の表示を1つも変えないため。エラーも画面に出さない）。
+// 文字は textContent で入れる（HTML として解釈させない）。リンクは https:// で始まる時だけ付ける。
+(function () {
+  var HK_DAYS = 3, HK_MAX = 80;
+  function todayJst() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);   // UTC の時刻に9時間足して、日付だけ UTC として読む＝日本の日付
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  }
+  function dayOf(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function show(it) {
+    if (!it || typeof it.text !== 'string' || !/^[a-z]+$/.test(String(it.shelf || ''))) { return; }
+    var text = it.text.trim();
+    if (!text || text.length > HK_MAX) { return; }
+    var day = dayOf(it.date);
+    if (day === null) { return; }
+    var diff = (todayJst() - day) / 86400000;
+    if (diff < 0 || diff > HK_DAYS) { return; }            // 未来の日付・古い一言は出さない
+    var pane = document.getElementById('p-today-' + it.shelf);
+    var top3 = pane && pane.querySelector('.top3');
+    if (!top3 || pane.querySelector('.hitokoto')) { return; }   // 棚が無い・すでに出している時は何もしない
+    var box = document.createElement('div'); box.className = 'hitokoto';
+    var h = document.createElement('p'); h.className = 'hk-h'; h.textContent = '💬 うっちーの一言';
+    var t = document.createElement('p'); t.className = 'hk-t'; t.textContent = text;
+    box.appendChild(h); box.appendChild(t);
+    if (typeof it.url === 'string' && /^https:\/\/[^\s"<>]+$/.test(it.url)) {
+      var a = document.createElement('a'); a.className = 'hk-l'; a.href = it.url;
+      a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'この一言の元の投稿を見る →';
+      box.appendChild(a);
+    }
+    top3.parentNode.insertBefore(box, top3);
+  }
+  try {
+    if (!window.fetch) { return; }
+    fetch('hitokoto.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var items = d && Array.isArray(d.items) ? d.items : [];
+        items.forEach(function (it) { try { show(it); } catch (e) { /* 1件の形が違っても他は続ける */ } });
+      })
+      .catch(function () { /* ファイルが無い・壊れている＝何も出さない */ });
+  } catch (e) { /* 古いブラウザ＝何も出さない */ }
+})();
 </script>
 <button class="totop" type="button" aria-label="ジャンルを選び直す">▲ ジャンル</button>
 </body></html>
