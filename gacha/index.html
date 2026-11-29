@@ -1,0 +1,1771 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="毎日無料で回せるガチャ。当たった Fabas の曲がその場で聴けて、集めたカードでデッキを組んで対戦できます。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Fabas">
+<meta property="og:title" content="Fabas 今日の1曲ガチャ｜毎日無料">
+<meta property="og:description" content="毎日無料で回せるガチャ。当たった Fabas の曲がその場で聴けて、集めたカードでデッキを組んで対戦できます。">
+<meta property="og:image" content="https://fabas-official.github.io/123tube/gacha/ogp.png">
+<meta property="og:url" content="https://fabas-official.github.io/123tube/gacha/">
+<link rel="canonical" href="https://fabas-official.github.io/123tube/gacha/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fabas 今日の1曲ガチャ｜毎日無料">
+<meta name="twitter:description" content="毎日無料で回せるガチャ。当たった Fabas の曲がその場で聴けて、集めたカードでデッキを組んで対戦できます。">
+<meta name="twitter:image" content="https://fabas-official.github.io/123tube/gacha/ogp.png">
+<title>Fabas 今日の1曲ガチャ｜毎日無料</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&display=swap&text=%E3%82%AC%E3%83%81%E3%83%A3%E3%82%92%E5%9B%9E%E3%81%99%E3%82%AB%E3%83%BC%E3%83%89%E3%81%A7%E5%AF%BE%E6%88%A6%E3%82%8B%E9%9B%86%E3%82%81%E3%81%9F%E6%9C%AD%E9%81%8A%E3%81%B9%E3%81%BE">
+<style>
+/* 色は水槽ライブに合わせた深い青。段ごとの色は --c で切り替える */
+:root{--bg1:#04101f;--bg2:#0a2747;--ink:#f2f9ff;--sub:#d3e8fa;--n:#5ad1ff;--r:#ff6ad5;--ssr:#ffffff;--sec:#ffd24a;--tile:#0b1d33;--line:#2f6aa3;--rb:#ff5d5d,#ffd24a,#6dff8a,#5ad1ff,#b388ff,#ff6ad5}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{zoom:1.15}
+@media (min-width:700px){html{zoom:1.25}}
+body{font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#2299dd 0%,#0066bb 36%,#0a4f9a 70%,#083b78 100%) fixed;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+header{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:20px 0 4px;text-align:center}
+h1{font-size:clamp(26px,7vw,38px);font-weight:900;margin:0;letter-spacing:.04em;line-height:1.2;text-shadow:0 2px 8px rgba(0,20,60,.65)}
+h1 .wm{font-family:Georgia,"Times New Roman",serif;letter-spacing:.14em;margin-right:.3em}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;background:#ffd24a;color:#1a1300;font-weight:700}
+.lead{margin:4px 0 14px;font-size:clamp(12.5px,3.7vw,19px);font-weight:700;color:#fff;text-align:center;line-height:1.6;text-shadow:0 1px 5px rgba(0,20,60,.65)}
+.t-n{--c:var(--n);--frame:linear-gradient(135deg,#d8f1ff,#3fa9f5 45%,#bfe9ff 70%,#1c7fd1);--edge:#3fa9f5;--holo:0}
+.t-r{--c:var(--r);--frame:linear-gradient(135deg,#ffd9ee,#ff4d9d 45%,#ffc2e2 70%,#d81b78);--edge:#ff4d9d;--holo:.12}
+.t-ssr{--c:var(--ssr);--frame:linear-gradient(135deg,var(--rb));--edge:#b388ff;--holo:.5}
+.t-secret{--c:var(--sec);--frame:linear-gradient(135deg,#fff6c2,#d4a017 40%,#fff0a0 62%,#8a6200);--edge:#d4a017;--holo:.38}
+
+/* ガチャの台 */
+.stage{position:relative;overflow:clip;border-radius:20px;padding:0 12px 16px;background:linear-gradient(180deg,#050508 0%,#050508 44%,#06305e 70%,#0a5cb0 100%);border:1px solid rgba(184,223,240,.45);box-shadow:0 10px 30px rgba(0,20,60,.45);text-align:center}
+.hero-bg{position:relative;width:80%;margin:0 auto -18%;aspect-ratio:800/492;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,#000 0,#000 74%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,#000 0,#000 74%,transparent 100%);mask-composite:intersect}
+.hero-bg svg{display:block;width:100%;height:auto}
+#vp{position:fixed;top:0;bottom:0;left:0;width:0;visibility:hidden;pointer-events:none}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,8,0) 60%,rgba(5,5,8,.9) 100%)}
+.machine,.opts,.draw,.note{position:relative;z-index:1}
+.bub{position:absolute;bottom:-20px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);animation:rise linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translate(12px,-460px);opacity:0}}
+.machine{position:relative;width:200px;height:270px;margin:0 auto calc(270px*(var(--ms,1.3) - 1) + 26px);transform:scale(var(--ms,1.3));transform-origin:top center}
+.dome{position:absolute;left:10px;top:0;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.55),rgba(160,220,255,.16) 40%,rgba(120,190,255,.10));border:3px solid rgba(255,255,255,.55);overflow:hidden}
+.cap{position:absolute;width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.25);background:linear-gradient(180deg,#fff 0 50%,var(--c) 50% 100%)}
+.mbody{position:absolute;left:0;top:160px;width:200px;height:110px;border-radius:18px 18px 22px 22px;background:linear-gradient(180deg,#ff5d7a,#d4274b);border:3px solid #7a1026;box-shadow:0 8px 0 #5c0b1c}
+.plate{position:absolute;left:14px;top:12px;font-weight:800;font-size:13px;color:#fff;letter-spacing:.1em}
+.knob{position:absolute;right:20px;top:22px;width:56px;height:56px;border-radius:50%;background:#ffe9a8;border:3px solid #7a1026;display:grid;place-items:center}
+.knob i{display:block;width:40px;height:10px;border-radius:6px;background:#7a1026}
+.chute{position:absolute;left:20px;bottom:12px;width:70px;height:40px;border-radius:10px;background:#3a0611;border:3px solid #7a1026}
+.outcap{position:absolute;left:27px;bottom:5px;width:56px;height:56px;border-radius:50%;opacity:0;background:linear-gradient(180deg,#fff 0 50%,var(--c,#5ad1ff) 50% 100%);border:2px solid rgba(0,0,0,.3)}
+.machine.spin .knob{animation:turn .55s linear infinite}
+.machine.spin .cap{animation:jig .18s ease-in-out infinite alternate}
+.outcap.drop{animation:drop .7s cubic-bezier(.3,1.4,.6,1) forwards}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes jig{from{transform:translate(0,0) rotate(0)}to{transform:translate(2px,-5px) rotate(14deg)}}
+@keyframes drop{0%{opacity:1;transform:translate(0,-14px) rotate(0)}60%{transform:translate(0,34px) rotate(200deg)}100%{opacity:1;transform:translate(-6px,30px) rotate(330deg)}}
+
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--sub);padding:8px 13px;font:inherit;cursor:pointer}
+.seg button.on{background:#17406b;color:#fff;font-weight:700}
+.draw{display:block;width:min(100%,400px);margin:0 auto;padding:20px 10px;font-size:29px;line-height:1.15;font-weight:800;letter-spacing:.1em;color:#1a1300;background:linear-gradient(180deg,#ffe27a,#ffb300);border:0;border-radius:999px;box-shadow:0 7px 0 #a86a00;cursor:pointer;font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","HG丸ｺﾞｼｯｸM-PRO","Yu Gothic UI",sans-serif}
+.draw{position:sticky;bottom:10px;z-index:3}
+.draw:active{transform:translateY(5px);box-shadow:0 2px 0 #a86a00}
+.draw[disabled]{filter:grayscale(.6);opacity:.7}
+.note{font-size:12px;color:var(--sub);margin:10px 0 0;line-height:1.7}
+
+/* 図鑑 */
+h2{font-size:18px;margin:26px 0 8px;text-shadow:0 1px 3px rgba(0,20,60,.6)}
+.sum{position:sticky;top:0;z-index:5;background:rgba(6,22,43,.94);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.sum b{font-size:22px}
+.bar{height:8px;border-radius:99px;background:#102a45;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--n),var(--r),#ffd24a);transition:width .6s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.chip{padding:3px 9px;border-radius:99px;border:1px solid var(--c);color:var(--c)}
+.chip.t-ssr{border-color:transparent;color:#fff;background:linear-gradient(#0a1830,#0a1830) padding-box,linear-gradient(90deg,var(--rb)) border-box}
+.band{margin-top:14px;padding:12px;border-radius:16px;background:rgba(5,10,24,.6);border:1px solid rgba(184,223,240,.18)}
+.band h3{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;margin:0 0 10px;color:var(--c);letter-spacing:.1em}
+.band h3::before,.band h3::after{content:"";height:3px;border-radius:3px;background:var(--c);flex:1}
+.band.t-ssr h3::before,.band.t-ssr h3::after{background:linear-gradient(90deg,var(--rb))}
+.band.t-ssr h3 span{background:linear-gradient(90deg,var(--rb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.cell{position:relative;aspect-ratio:1;border-radius:10px;border:1px solid rgba(184,223,240,.25);background:var(--tile);cursor:pointer;padding:0;font:inherit;overflow:hidden}
+.cell::after{content:"？";position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;color:#274865}
+.cell .num{position:absolute;left:4px;top:3px;font-size:10px;color:#4f7391;z-index:2}
+.cell.own{border:2px solid var(--c);background:var(--img) center/cover no-repeat padding-box,var(--tile);box-shadow:0 0 10px -2px var(--c);animation:glow 2.6s ease-in-out infinite}
+.t-ssr .cell.own{border-color:transparent;background:var(--img) center/cover no-repeat padding-box,linear-gradient(135deg,var(--rb)) border-box;animation:rbglow 3s linear infinite}
+.cell.own::after{content:none}
+.cell.own .num{color:#fff;background:rgba(0,0,0,.62);padding:0 4px;border-radius:6px;left:3px}
+.cell.new{animation:blink .45s steps(2) 12,glow 2.6s ease-in-out 5.4s infinite}
+.t-ssr .cell.new{animation:blink .45s steps(2) 12,rbglow 3s linear 5.4s infinite}
+.party .cell.own{animation:blink .5s steps(2) 10}
+@keyframes rbglow{0%,100%{box-shadow:0 0 14px 1px #ff5d5d}17%{box-shadow:0 0 14px 1px #ffd24a}34%{box-shadow:0 0 14px 1px #6dff8a}51%{box-shadow:0 0 14px 1px #5ad1ff}68%{box-shadow:0 0 14px 1px #b388ff}85%{box-shadow:0 0 14px 1px #ff6ad5}}
+@keyframes glow{50%{box-shadow:0 0 16px 1px var(--c)}}
+@keyframes blink{50%{filter:brightness(2.2);transform:scale(1.08)}}
+
+/* 引いている間の重ねる画面 */
+.reveal{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(2,8,18,.84)}
+.reveal.on{display:grid}
+.bigcap{position:relative;width:225px;height:225px;display:none}
+.reveal.capmode .bigcap{display:block}
+.bigcap i{position:absolute;left:0;width:225px;height:112.5px;border:4px solid rgba(0,0,0,.35)}
+.bigcap .h1{top:0;border-radius:225px 225px 0 0;background:#fff;border-bottom:0}
+.bigcap .h2{top:112.5px;border-radius:0 0 225px 225px;background:var(--c);border-top:0}
+.reveal.shake .bigcap{animation:shake .16s linear infinite}
+.reveal.open .h1{transition:transform .4s ease-out,opacity .4s;transform:translateY(-180px) rotate(-25deg);opacity:0}
+.reveal.open .h2{transition:transform .4s ease-out,opacity .4s;transform:translateY(180px) rotate(18deg);opacity:0}
+@keyframes shake{25%{transform:rotate(-9deg) translateX(-6px)}75%{transform:rotate(9deg) translateX(6px)}}
+.reelbox{display:none;width:230px;padding:22px 10px;border-radius:18px;border:4px solid #35546f;background:#0e2238;text-align:center}
+.reveal.reelmode .reelbox{display:block}
+.reelbox small{display:block;color:var(--sub);font-size:13px;letter-spacing:.3em}
+.reelbox b{display:block;font-size:68px;line-height:1.15;font-variant-numeric:tabular-nums}
+.reveal.stop .reelbox{border-color:var(--c);box-shadow:0 0 30px var(--c);animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.15)}}
+
+#flash{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;background:var(--c,#fff)}
+#flash.go{animation:flash .55s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+#fx{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.pc{position:absolute;top:-20px;width:10px;height:16px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+.sp{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px var(--c);animation:spark .9s ease-out forwards}
+@keyframes spark{from{transform:scale(.2);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.4);opacity:0}}
+.shout{position:fixed;left:0;right:0;top:11%;z-index:61;text-align:center;font-size:44px;font-weight:900;letter-spacing:.1em;pointer-events:none;color:#fff;text-shadow:0 0 18px var(--c),0 4px 0 rgba(0,0,0,.5);animation:shout 1.9s ease-out forwards}
+.shout.rainbow{background:linear-gradient(90deg,#ff5d5d,#ffd24a,#6dff8a,#5ad1ff,#b388ff,#ff6ad5);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,255,255,.75))}
+@keyframes shout{0%{transform:scale(.3);opacity:0}20%{transform:scale(1.2);opacity:1}35%{transform:scale(1)}85%{opacity:1}100%{opacity:0}}
+
+/* 当たったカード */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(2,8,18,.88);padding:16px}
+.modal.on{display:grid}
+.card{position:relative;width:min(100%,340px);border-radius:20px;padding:14px 14px 16px;background:linear-gradient(180deg,#14304f,#0b1f36);border:3px solid var(--c);box-shadow:0 0 34px -4px var(--c);text-align:center;animation:cardin .45s cubic-bezier(.2,1.3,.4,1)}
+.card.t-ssr{border-color:transparent;background:linear-gradient(180deg,#14304f,#0b1f36) padding-box,linear-gradient(135deg,var(--rb)) border-box;animation:cardin .45s cubic-bezier(.2,1.3,.4,1),rbglow 3s linear infinite}
+.card.t-ssr .ribbon{background:linear-gradient(90deg,var(--rb))}
+.card.t-ssr .star{background:linear-gradient(90deg,var(--rb));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes cardin{from{transform:rotateY(90deg) scale(.7);opacity:0}}
+.ribbon{display:inline-block;padding:4px 16px;border-radius:99px;font-weight:900;letter-spacing:.2em;font-size:15px;color:#08131f;background:var(--c)}
+.card .no{margin-top:8px;font-size:13px;color:var(--sub);letter-spacing:.15em}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:8px 0;background:#000}
+.card .ttl{font-size:19px;font-weight:800;line-height:1.4;margin:6px 0 2px}
+.card .star{color:var(--c);letter-spacing:.3em;margin-bottom:6px}
+.card .got{font-size:12px;color:var(--sub);margin:0 0 10px;min-height:1em}
+.listen{display:block;padding:16px;border-radius:99px;background:#ff3d3d;color:#fff;font-weight:800;font-size:18px;text-decoration:none;margin-bottom:10px}
+.close{display:block;width:100%;padding:13px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:#0e2238;border:1px solid var(--line);padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}
+.tools{margin-top:28px;padding:12px;border:1px dashed #456;border-radius:14px;font-size:13px;color:var(--sub)}
+.tools button{margin:6px 6px 0 0;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:#0e2238;color:var(--ink);font:inherit;cursor:pointer}
+/* 当たったカード（額縁型）。大きさは --w だけで決まる */
+.modal{overflow:auto}
+.cardbox{width:min(360px,100%);margin:auto}
+.cardwrap{container-type:inline-size;width:100%;margin:0 auto}
+.btnrow{display:flex;gap:10px}
+.btnrow>*{flex:1;margin:0!important;white-space:nowrap}
+.fcard{--u:1cqw;position:relative;width:100%;aspect-ratio:5/7;border-radius:calc(var(--u)*4);padding:calc(var(--u)*4);background:var(--frame);box-shadow:inset 0 0 0 calc(var(--u)*.6) rgba(255,255,255,.6),inset 0 0 calc(var(--u)*4) rgba(0,0,0,.45),0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.55);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;animation:cardin .45s cubic-bezier(.2,1.3,.4,1);touch-action:none}
+.fcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 calc(var(--u)*8) calc(var(--u)*-1) var(--edge)}
+.fcard.t-ssr::after{animation:rbglow 3s linear infinite}
+.fin{height:100%;border-radius:calc(var(--u)*2);background:linear-gradient(180deg,#1b2540,#0c1224);box-shadow:0 0 0 calc(var(--u)*.6) rgba(0,0,0,.65);padding:calc(var(--u)*3);display:flex;flex-direction:column;gap:calc(var(--u)*2.4)}
+.fin .nplate{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*2);padding:calc(var(--u)*1.6) calc(var(--u)*3);border-radius:calc(var(--u)*1.6);background:linear-gradient(180deg,#fdfaf0,#d9d2bd);color:#1a1408;font-weight:900;font-size:calc(var(--u)*5.4);line-height:1.25;text-align:left;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.fin .gem{flex:none;width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:50%;background:var(--frame);box-shadow:inset 0 0 0 calc(var(--u)*.7) rgba(255,255,255,.75),inset 0 calc(var(--u)*-1.5) calc(var(--u)*2) rgba(0,0,0,.35),0 0 calc(var(--u)*3) var(--edge)}
+.fin .pic{flex:none;aspect-ratio:16/9;background:#000 center/cover no-repeat;border-radius:calc(var(--u)*1.2);box-shadow:0 0 0 calc(var(--u)*.9) var(--edge),0 0 0 calc(var(--u)*1.5) rgba(0,0,0,.6)}
+.fin .rib{align-self:center;margin:calc(var(--u)*-.4) 0;padding:calc(var(--u)*.8) calc(var(--u)*7);font-size:calc(var(--u)*4);font-weight:900;letter-spacing:.3em;color:#10131c;background:var(--frame);clip-path:polygon(6% 0,94% 0,100% 50%,94% 100%,6% 100%,0 50%)}
+.fin .txt{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:safe center;border-radius:calc(var(--u)*1.2);background:linear-gradient(180deg,#f7f1df,#e4dcc3);color:#2a2110;padding:calc(var(--u)*2) calc(var(--u)*3.2);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3);overflow:hidden;text-align:left}
+.fin .txt b{display:block;font-size:calc(var(--u)*3);letter-spacing:.25em;color:#7a6a3c;margin-bottom:calc(var(--u)*.6)}
+.fin .txt span{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:calc(var(--u)*5.1);line-height:1.55;white-space:pre-line;font-weight:700}
+.fin .foot{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*3.6);color:#cfd8ea;letter-spacing:.1em}
+.fin .star{color:#ffe27a;letter-spacing:.15em;text-align:right}
+.fin .foot{display:grid;grid-template-columns:1fr auto 1fr}
+.fin .fmark{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--u)*5.4);font-weight:700;letter-spacing:.28em;padding-left:.28em;line-height:1;background:linear-gradient(135deg,#ffffff,#88ddff 30%,#2299dd 62%,#55ccff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fin .nl{min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*.3)}
+.fin .nl small{font-family:ui-monospace,Consolas,monospace;font-size:calc(var(--u)*3);font-weight:800;letter-spacing:.18em;color:#7a6a3c;line-height:1.2}
+.fin .nl span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fin .nl span.s2{font-size:calc(var(--u)*4.5)}
+.fin .nl span.s3{font-size:calc(var(--u)*3.8)}
+.fin .nl span.s4{font-size:calc(var(--u)*3.3);white-space:normal}
+.fcard .holo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:color-dodge;opacity:var(--holo,0);background:repeating-linear-gradient(115deg,rgba(255,60,120,0) 0%,rgba(255,60,120,.6) 7%,rgba(255,220,80,.6) 14%,rgba(80,255,160,.6) 21%,rgba(80,200,255,.6) 28%,rgba(180,120,255,.6) 35%,rgba(255,60,120,0) 42%);background-size:240% 240%;background-position:var(--hx,35%) var(--hy,35%)}
+.fcard .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--gx,30%) var(--gy,18%),rgba(255,255,255,.7),rgba(255,255,255,0) 46%)}
+.cardbox .got{font-size:12px;color:var(--sub);margin:10px 0 8px;min-height:1em;text-align:center}
+.cardbox .listen{text-align:center}
+.cardbox .close{background:#0b1f36}
+/* キラ版（枠の色が流れ、全面に細かい光の粒がまたたき、虹の光が自分で動く） */
+.t-kira{--c:#ffd24a;--frame:linear-gradient(120deg,#fff6c2,#ffd24a,#ff6ad5,#b388ff,#5ad1ff,#6dff8a,#ffd24a,#fff6c2);--edge:#ffd24a;--holo:.9}
+.fcard.t-kira{background-size:300% 300%;animation:cardin .45s cubic-bezier(.2,1.3,.4,1),kiraflow 4s linear infinite}
+.fcard.t-kira::after{animation:rbglow 2s linear infinite}
+.fcard.t-kira .fin{background:linear-gradient(180deg,#2a2148,#120c26)}
+.fcard .glit{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0}
+.fcard.t-kira .glit{opacity:1;mix-blend-mode:screen;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.8) 0 1.2px,transparent 2px),radial-gradient(circle,rgba(255,240,180,.9) 0 1px,transparent 1.8px);background-size:23px 29px,37px 31px,53px 47px;animation:twinkle 1.4s ease-in-out infinite alternate}
+.fcard.t-kira .holo{animation:holomove 3s ease-in-out infinite alternate}
+@keyframes kiraflow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@keyframes twinkle{0%{opacity:.3;background-position:0 0,11px 17px,29px 5px}100%{opacity:1;background-position:4px 3px,8px 21px,32px 2px}}
+@keyframes holomove{from{background-position:10% 10%}to{background-position:90% 90%}}
+/* 球のデザイン（Fabas の文字・合わせ目・つや） */
+.bigcap .h1{background:linear-gradient(180deg,#ffffff 30%,#dcebff)}
+.bigcap .h1::before{content:"";position:absolute;left:16%;top:20%;width:30%;height:34%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,1),rgba(255,255,255,0) 70%)}
+.bigcap .h1::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-6px;height:12px;border-radius:6px;background:rgba(10,20,40,.35);z-index:1}
+.bigcap .h2::after{content:"Fabas";position:absolute;left:0;right:0;top:20%;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:normal;font-weight:700;font-size:38px;letter-spacing:.18em;padding-left:.18em;color:rgba(255,255,255,.95);text-shadow:0 2px 5px rgba(0,0,0,.4)}
+.outcap::after{content:"F";position:absolute;left:0;right:0;bottom:5%;text-align:center;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:21px;line-height:1;color:rgba(255,255,255,.95);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+/* 読む所（曲名と歌詞）は光の層より手前に出して、はっきり読めるようにする */
+.fin .nplate,.fin .txt{position:relative;z-index:3}
+.xclose{position:fixed;right:14px;top:12px;z-index:4;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(8,16,32,.88);color:#fff;font-size:26px;line-height:1;cursor:pointer;font-family:inherit}
+.cardbox .got{margin:8px 0 6px}
+/* 超レアだけ虹色にする所 */
+.outcap.t-ssr{background:linear-gradient(180deg,#fff 0 50%,rgba(255,255,255,0) 50%),linear-gradient(90deg,var(--rb))}
+.reveal.t-ssr .bigcap .h2{background:linear-gradient(90deg,var(--rb))}
+#flash.t-ssr{background:linear-gradient(135deg,var(--rb))}
+.reveal.t-ssr.stop .reelbox{border-color:transparent;background:linear-gradient(#0e2238,#0e2238) padding-box,linear-gradient(135deg,var(--rb)) border-box}
+/* 出てきた玉と画面を、段の色で光らせる */
+.outcap.drop{box-shadow:0 0 16px 5px var(--c)}
+.outcap.t-ssr.drop{animation:drop .7s cubic-bezier(.3,1.4,.6,1) forwards,rbglow 1s linear infinite}
+.bigcap{isolation:isolate}
+.bigcap::before{content:"";position:absolute;inset:-115px;z-index:-1;border-radius:50%;background:radial-gradient(circle,var(--c) 0%,rgba(255,255,255,0) 62%);opacity:.6;animation:halo .7s ease-in-out infinite alternate}
+.reveal.t-ssr .bigcap::before{background:conic-gradient(from 0deg,var(--rb),#ff5d5d);filter:blur(20px);opacity:.85;animation:spin 2s linear infinite}
+@keyframes halo{from{transform:scale(.8);opacity:.35}to{transform:scale(1.12);opacity:.75}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#flash.t-ssr.go,#flash.t-secret.go{animation:flash 1.1s ease-out}
+.modal.t-n{background:radial-gradient(circle at 50% 45%,rgba(90,209,255,.30),rgba(2,8,18,.9) 62%)}
+.modal.t-r{background:radial-gradient(circle at 50% 45%,rgba(255,106,213,.34),rgba(2,8,18,.9) 62%)}
+.modal.t-secret{background:radial-gradient(circle at 50% 45%,rgba(255,210,74,.36),rgba(2,8,18,.9) 62%)}
+.modal.t-ssr{background:linear-gradient(135deg,rgba(255,93,93,.30),rgba(255,210,74,.30),rgba(109,255,138,.30),rgba(90,209,255,.30),rgba(179,136,255,.30),rgba(255,106,213,.30)),rgba(2,8,18,.84)}
+/* 残りの回数と、当たる割合（段の色で強調） */
+.left{margin:12px 0 0;font-size:15px;font-weight:800;position:relative;z-index:1}
+.left b{font-size:24px;color:#ffd24a;margin:0 2px}
+.streak{margin:4px 0 0;font-size:12px;color:var(--sub);position:relative;z-index:1}
+.odds{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0;position:relative;z-index:1}
+.od{padding:6px 12px;border-radius:99px;font-size:14px;font-weight:800;color:#fff;border:2px solid var(--c);background:rgba(8,16,32,.9);box-shadow:0 0 10px -3px var(--c)}
+.od b{color:var(--c);margin-right:4px}
+.od.t-ssr{border-color:transparent;background:linear-gradient(#081020,#081020) padding-box,linear-gradient(90deg,var(--rb)) border-box}
+.od.t-ssr b{background:linear-gradient(90deg,var(--rb));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* コンプリートの演出 */
+#flash.party{background:linear-gradient(135deg,var(--rb));animation:partyflash 4.6s ease-in-out}
+@keyframes partyflash{0%{opacity:0}10%{opacity:.85}25%{opacity:.15}40%{opacity:.7}55%{opacity:.15}70%{opacity:.6}100%{opacity:0}}
+.cert{width:min(100%,340px);padding:22px 16px 16px;border-radius:20px;text-align:center;border:4px solid transparent;background:linear-gradient(180deg,#14304f,#0b1f36) padding-box,linear-gradient(135deg,var(--rb)) border-box;animation:cardin .5s cubic-bezier(.2,1.3,.4,1),rbglow 2s linear infinite}
+.cert-top{font-size:14px;letter-spacing:.3em;color:#ffd24a;font-weight:800}
+.cert-big{font-size:40px;font-weight:900;letter-spacing:.08em;margin:6px 0;background:linear-gradient(90deg,var(--rb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cert-line{margin:4px 0;font-size:15px}
+.cert-line b{font-size:26px;color:#ffd24a;margin-right:2px}
+.cert-date{margin:10px 0 14px;font-size:12px;color:var(--sub)}
+/* 自分の手で開ける・画面がゆれる・知らせるボタン */
+.taphint{position:absolute;left:0;right:0;bottom:20%;margin:0;text-align:center;font-size:19px;font-weight:800;letter-spacing:.1em;color:#fff;opacity:0;text-shadow:0 2px 6px #000;pointer-events:none}
+.reveal.wait .taphint{opacity:1;animation:pulse .7s ease-in-out infinite alternate}
+.reveal.wait{cursor:pointer}
+.reveal.wait .bigcap{animation:bob .5s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1);opacity:.6}to{transform:scale(1.08);opacity:1}}
+@keyframes bob{to{transform:translateY(-8px) scale(1.05)}}
+.quake{animation:quake .32s linear}
+@keyframes quake{0%,100%{transform:none}20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(3px,3px)}}
+.share{display:block;text-align:center;padding:13px;border-radius:99px;border:1px solid var(--line);background:#0b1f36;color:var(--ink);text-decoration:none;font-size:15px;margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* ---- v34: 札の数字（ゲームの札に合わせる）と、ゲームへの入口 ---- */
+:root{--fire:#e5484d;--water:#2f7cf6;--wind:#2fb457;--earth:#b08a3e}
+.sl-火{background:var(--fire)}.sl-水{background:var(--water)}.sl-風{background:var(--wind)}.sl-土{background:var(--earth)}
+.fcard.hasgs .fin .pic{aspect-ratio:2.6/1}
+.fin .gs{flex:none;position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--u)*1);padding:calc(var(--u)*1.8) calc(var(--u)*2.4);border-radius:calc(var(--u)*1.4);background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.fin .gs[hidden]{display:none}
+.gs .gs1{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3.4);font-weight:900;line-height:1;white-space:nowrap}
+.gs .seal{flex:none;width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*4.8);font-weight:900;color:#fff;border:calc(var(--u)*.6) solid rgba(255,255,255,.92);box-shadow:0 calc(var(--u)*.5) calc(var(--u)*1.5) rgba(0,0,0,.55)}
+.gs .a,.gs .d{font-size:calc(var(--u)*6.4)}
+.gs .a{color:#ffb4a8}.gs .d{color:#a8e4ff}.gs .h{font-size:calc(var(--u)*5);color:#a8ffc4}
+.gs .gs2{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2);line-height:1.2}
+.gs .mdl{font-size:calc(var(--u)*3.6);font-weight:900;padding:calc(var(--u)*.4) calc(var(--u)*2.6);border-radius:99px;white-space:nowrap}
+.mdl.keep{background:#34587c;color:#d6ecff}.mdl.use{background:#a8631a;color:#fff1c8}.mdl.once{background:#b3262e;color:#fff}
+.gs .gs2 b{font-size:calc(var(--u)*5.4);color:#ffe9a8}
+.gs .gs3{font-size:calc(var(--u)*4);line-height:1.3;color:#e6f2ff}
+/* 図鑑の小さい札: 印・攻・守だけ（くわしくは押して大きく見る） */
+.cell{container-type:inline-size}
+.cell .cs{display:none}
+.cell.own .cs{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:3cqw;padding:1.5cqw 0;background:rgba(0,0,0,.72);font-size:max(9px,15cqw);font-weight:900;line-height:1;color:#fff;white-space:nowrap}
+.cs .seal{width:max(12px,20cqw);height:max(12px,20cqw);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:max(8px,13cqw);color:#fff;border:1px solid rgba(255,255,255,.9)}
+.cs .a{color:#ffb4a8}.cs .d{color:#a8e4ff}
+
+.battle{display:block;width:min(100%,400px);margin:14px auto 0;padding:15px 10px;text-align:center;text-decoration:none;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:.08em;color:#06203a;background:linear-gradient(180deg,#b9f0ff,#4cc2ff);border-radius:999px;box-shadow:0 6px 0 #1b6fa8;cursor:pointer;position:relative;z-index:1;font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","HG丸ｺﾞｼｯｸM-PRO","Yu Gothic UI",sans-serif}
+.battle:active{transform:translateY(4px);box-shadow:0 2px 0 #1b6fa8}
+.battle small{display:block;margin-top:3px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#0d3a5e}
+.battle.zk{margin:12px auto 0;font-size:21px;padding:13px 10px}
+
+/* ---- v35: 右上＝印の丸＋攻守HPの縦の板／歌詞は絵の下／特性は歌詞の下に小さく ---- */
+.fcard.hasgs .fin .pic{aspect-ratio:16/9}
+.fin .gs{display:none!important}
+.fin .pic{position:relative}
+.fin .gem[class*="sl-"]{width:calc(var(--u)*11.4);height:calc(var(--u)*11.4);display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*6.9);font-weight:900;color:#fff;line-height:1;border:calc(var(--u)*.7) solid rgba(255,255,255,.92);box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.6) rgba(0,0,0,.55)}
+.fin .gem.sl-火{background:var(--fire)}.fin .gem.sl-水{background:var(--water)}.fin .gem.sl-風{background:var(--wind)}.fin .gem.sl-土{background:var(--earth)}
+.fin .sb{position:absolute;right:calc(var(--u)*1.2);top:calc(var(--u)*1.2);display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*.3);padding:calc(var(--u)*.9) calc(var(--u)*1.7);border-radius:calc(var(--u)*1.4);background:rgba(6,12,28,.6);box-shadow:0 0 0 1px rgba(255,255,255,.25);font-weight:900;line-height:1.05;white-space:nowrap;text-shadow:0 1px 2px #000}
+.fin .sb[hidden]{display:none}
+.fin .sb .a,.fin .sb .d{font-size:calc(var(--u)*4.6)}
+.fin .sb .a{color:#ff8f80}.fin .sb .d{color:#7fcfff}.fin .sb .h{font-size:calc(var(--u)*4);color:#9dffbd}
+.fin .sk1{flex:none;position:relative;z-index:3;text-align:center;font-size:calc(var(--u)*3.2);line-height:1.35;color:#d3e8fa}
+.fin .sk1[hidden]{display:none}
+.fin .sk1 .mdl{font-size:calc(var(--u)*2.8);font-weight:900;padding:calc(var(--u)*.3) calc(var(--u)*2.2);border-radius:99px;margin-right:calc(var(--u)*1.2);white-space:nowrap}
+.fin .sk1 b{color:#ffe9a8;font-size:calc(var(--u)*3.6);margin-right:calc(var(--u)*1.2)}
+
+/* ---- v36: 攻守HPは曲名の帯の中（印の丸の右）／特性の行は1.5倍／絵には何も重ねない ---- */
+.fcard.hasgs .fin .pic{aspect-ratio:2.2/1}
+.fin .nr{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.8)}
+.fin .nr .sb{position:static;background:none;box-shadow:none;text-shadow:none;padding:0;gap:0;align-items:flex-start;line-height:1.08}
+.fin .nr{flex-direction:row-reverse;margin-left:calc(var(--u)*2)}
+.fin .nr .sb{align-items:flex-end}
+.fin .nr .sb .a,.fin .nr .sb .d{font-size:calc(var(--u)*4.2)}
+.fin .nr .sb .h{font-size:calc(var(--u)*3.6)}
+.fin .nr .sb .a{color:#d1322a}.fin .nr .sb .d{color:#1f66d0}.fin .nr .sb .h{color:#12803c}
+.fin .sk1{font-size:calc(var(--u)*4.8);line-height:1.3;text-wrap:balance}
+.fin .sk1 .mdl{font-size:calc(var(--u)*4.2);padding:calc(var(--u)*.4) calc(var(--u)*2.6)}
+.fin .sk1 b{font-size:calc(var(--u)*5.4)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* ---- v37: 題名は1行／黄色い1行は押せて大きい／あそびかた／スマホは1画面目に対戦ボタンまで ---- */
+header{position:relative;flex-wrap:nowrap;padding:32px 0 2px}
+h1{font-size:38px;white-space:nowrap;margin:0}
+.manbtn{position:absolute;right:0;top:6px;border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:800;color:#3a2a00;background:linear-gradient(180deg,#ffe98f,#ffc933);box-shadow:0 3px 0 #a86a00;cursor:pointer;line-height:1.2}
+.manbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #a86a00}
+.lead{margin:2px 0 10px}
+.lead .l1{display:block;font-size:.92em}
+.lead a.lead2{display:table;margin:5px auto 0;white-space:nowrap;color:#ffe27a;font-weight:900;text-decoration:none;font-size:24px;letter-spacing:.02em;line-height:1.25;text-shadow:0 2px 0 rgba(120,70,0,.55),0 2px 10px rgba(0,20,60,.7);border-bottom:3px dotted rgba(255,226,122,.7);padding-bottom:1px;cursor:pointer}
+.lead .lead3{display:block;margin-top:3px;font-size:.84em;font-weight:700;color:#fff;opacity:.92}
+.stage.tight .hero-bg{width:52%;margin-bottom:-14%}
+.stage.tight .draw{padding:12px 8px;font-size:25px}
+.stage.tight .battle{margin-top:7px;padding:8px 8px;font-size:19px;box-shadow:0 4px 0 #1b6fa8}
+.stage.tight .battle small{font-size:10.5px;margin-top:1px}
+.stage.tight .left{margin-top:5px;font-size:13px}
+.stage.tight .left b{font-size:19px}
+@media (max-width:480px){.wrap{padding-left:8px;padding-right:8px}}
+
+/* 説明書 */
+.modal.manual{place-items:start center;padding:10px 10px 28px;background:rgba(2,8,18,.9)}
+.man{width:min(580px,100%);margin:0 auto;background:#fffdf4;color:#1c2b45;border-radius:20px;padding:16px 15px 16px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.man h2.mt{font-size:21px;line-height:1.3;margin:0 48px 6px 0;color:#12305a;text-shadow:none}
+.man section{margin:13px 0}
+.man h3{font-size:19px;margin:0 0 3px;color:#0d3a6e;display:flex;align-items:center;gap:8px;line-height:1.3}
+.man h3 i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:#1f66d0;color:#fff;display:grid;place-items:center;font-size:16px}
+.man p{margin:3px 0;font-size:15px;line-height:1.65}
+.man ul{list-style:none;margin:3px 0;padding:0}
+.man li{margin:3px 0;font-size:15px;line-height:1.6}
+.man li b.tag{display:inline-block;min-width:3.2em;text-align:center;padding:0 7px;margin-right:6px;border-radius:99px;color:#fff;background:#2f6aa3;font-size:13px;line-height:1.7}
+.man svg{display:block;width:100%;height:auto;margin:6px 0 2px;background:#eef6ff;border-radius:12px}
+.man .key{border:3px solid #ffb300;background:linear-gradient(#fff6d6,#ffe9a6);border-radius:16px;padding:10px 12px 12px;margin:16px 0}
+.man .key h3{font-size:23px;color:#8a3b00}
+.man .key h3 i{background:#e5484d;width:32px;height:32px;font-size:18px}
+.man .key li b.tag{background:#e5484d}
+.man .key li b.tag.t2{background:#2f7cf6}.man .key li b.tag.t3{background:#b36a00}
+.man .key .em{font-weight:900;color:#a02020}
+.man .gift{border:2px dashed #e5484d;background:#fff0f0;border-radius:14px;padding:8px 12px;margin:12px 0}
+.man .gift h3{color:#b01c2e}
+.man details{margin:12px 0;border:1px solid #b9cde6;border-radius:12px;padding:6px 12px;background:#f6faff}
+.man summary{font-weight:800;font-size:17px;color:#0d3a6e;cursor:pointer;padding:4px 0}
+.man .mend{margin-top:12px;font-weight:800;color:#12305a;font-size:15px;text-align:center}
+.man .close{margin-top:12px;background:#17406b;color:#fff;border:0}
+@media (orientation:landscape) and (max-height:800px){header{padding:12px 0 2px}h1{font-size:30px}.lead{margin:2px 0 8px}.lead .l1,.lead .lead3{display:none}.lead a.lead2{font-size:20px;margin-top:0}.stage .hero-bg{width:30%;margin-bottom:-12%}.stage.tight .hero-bg{width:30%;margin-bottom:-12%}.stage.tight .draw{padding:8px 8px;font-size:22px}.stage.tight .battle{margin-top:5px;padding:5px 8px;font-size:17px}.stage.tight .battle small{display:none}.stage.tight .left{margin-top:3px;font-size:12px}.stage{padding-bottom:10px}}
+.phonenote{display:none;margin:3px 0 0;text-align:center;font-size:11px;line-height:1.3;color:#cfe6ff;opacity:.92}
+@media(max-width:480px){.phonenote{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><button type="button" class="manbtn" id="btn-man">📖 あそびかた</button><h1 id="ttl"><span class="wm">Fabas</span>今日の1曲ガチャ</h1></header>
+  <p class="lead"><span class="l1">ガチャを回すと、Fabas の曲から1曲が当たります。</span><a class="lead2" id="lead2" href="battle.html">集めたカードで 本格カードバトル！</a><span class="lead3">当たった曲が、そのまま戦うカードになります</span></p>
+
+  <div id="vp" aria-hidden="true"></div>
+  <section class="stage" id="stage">
+    <div class="hero-bg" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 492" id="fabas-logo" style="display:block;width:100%;height:auto;">
+  <defs>
+<!-- Main text gradient -->
+    <linearGradient id="mainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1"/>
+      <stop offset="18%" style="stop-color:#88ddff;stop-opacity:1"/>
+      <stop offset="40%" style="stop-color:#2299dd;stop-opacity:1"/>
+      <stop offset="60%" style="stop-color:#0066bb;stop-opacity:1"/>
+      <stop offset="80%" style="stop-color:#3399dd;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#55ccff;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="fictionGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#bb88ff;stop-opacity:0.8"/>
+      <stop offset="50%" style="stop-color:#7799ee;stop-opacity:0.55"/>
+      <stop offset="100%" style="stop-color:#55aadd;stop-opacity:0.4"/>
+    </linearGradient>
+    <linearGradient id="shardBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7bbce6;stop-opacity:0.55"/>
+      <stop offset="100%" style="stop-color:#2277bb;stop-opacity:0.1"/>
+    </linearGradient>
+    <linearGradient id="shardPurple" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#aa99ee;stop-opacity:0.5"/>
+      <stop offset="100%" style="stop-color:#6655aa;stop-opacity:0.08"/>
+    </linearGradient>
+    <linearGradient id="boundaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4a9fd9;stop-opacity:0"/>
+      <stop offset="15%" style="stop-color:#7bbce6;stop-opacity:0.8"/>
+      <stop offset="50%" style="stop-color:#d0eaf8;stop-opacity:1"/>
+      <stop offset="85%" style="stop-color:#7bbce6;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#4a9fd9;stop-opacity:0"/>
+    </linearGradient>
+    <linearGradient id="maskLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#88ccff;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#2266aa;stop-opacity:0.2"/>
+    </linearGradient>
+    <linearGradient id="maskRightGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#bb99ff;stop-opacity:0.55"/>
+      <stop offset="100%" style="stop-color:#5544aa;stop-opacity:0.15"/>
+    </linearGradient>
+    <linearGradient id="reflFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:white;stop-opacity:0.55"/>
+      <stop offset="45%" style="stop-color:white;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:white;stop-opacity:0"/>
+    </linearGradient>
+    <mask id="reflMask">
+      <rect x="0" y="268" width="800" height="200" fill="url(#reflFade)"/>
+    </mask>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="2.5" result="b2"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shardGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="distort" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feOffset dx="4" dy="0" in="SourceGraphic" result="shift"/>
+      <feColorMatrix in="shift" type="matrix" values="0.3 0 0.5 0 0.1  0 0.2 0.3 0 0  0.5 0.3 0.8 0 0  0 0 0 0.4 0" result="col"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="col"/></feMerge>
+    </filter>
+    <filter id="chromatic" x="-10%" y="-10%" width="120%" height="120%">
+      <feOffset dx="4" dy="0" in="SourceGraphic" result="r"/>
+      <feOffset dx="-4" dy="0" in="SourceGraphic" result="b"/>
+      <feColorMatrix in="r" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.3 0" result="rr"/>
+      <feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0.25 0" result="bb"/>
+      <feMerge><feMergeNode in="rr"/><feMergeNode in="bb"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="scan" patternUnits="userSpaceOnUse" width="800" height="3">
+      <rect width="800" height="1.5" fill="transparent"/>
+      <rect y="1.5" width="800" height="1.5" fill="#000" opacity="0.05"/>
+    </pattern>
+    <clipPath id="leftClip"><rect x="0" y="0" width="400" height="500"/></clipPath>
+    <clipPath id="rightClip"><rect x="400" y="0" width="400" height="500"/></clipPath>
+  </defs>
+
+  <!-- BACKGROUND -->
+  <rect width="800" height="500" fill="#050508"/>
+  <g id="bg-glow" opacity="0">
+    <ellipse cx="400" cy="235" rx="350" ry="170" fill="#0a1828" opacity="0.9"/>
+    <ellipse cx="400" cy="235" rx="220" ry="100" fill="#0f2845" opacity="0.75"/>
+  </g>
+
+  <!-- GLASS SHARDS (fly in from edges) -->
+  <g id="shard-1" class="shard" opacity="0" filter="url(#shardGlow)">
+    <polygon points="78,82 128,60 148,135 92,152" fill="url(#shardBlue)" stroke="#7bbce6" stroke-width="0.7" opacity="0.7"/>
+  </g>
+  <g id="shard-2" class="shard" opacity="0" filter="url(#shardGlow)">
+    <polygon points="652,72 718,90 700,162 645,138" fill="url(#shardPurple)" stroke="#aa99ee" stroke-width="0.7" opacity="0.65"/>
+  </g>
+  <g id="shard-3" class="shard" opacity="0" filter="url(#shardGlow)">
+    <polygon points="48,210 82,192 108,235 66,248" fill="url(#shardBlue)" stroke="#4a9fd9" stroke-width="0.5" opacity="0.4"/>
+  </g>
+  <g id="shard-4" class="shard" opacity="0" filter="url(#shardGlow)">
+    <polygon points="712,218 748,200 760,252 722,262" fill="url(#shardPurple)" stroke="#8877cc" stroke-width="0.5" opacity="0.35"/>
+  </g>
+  <g id="shard-5" class="shard" opacity="0">
+    <polygon points="162,158 188,145 196,178 168,185" fill="#4a9fd9" stroke="#7bbce6" stroke-width="0.3" opacity="0.3"/>
+    <polygon points="618,150 646,160 636,195 612,182" fill="#7766bb" stroke="#aa99ee" stroke-width="0.3" opacity="0.25"/>
+    <polygon points="198,96 212,88 218,110" fill="#7bbce6" opacity="0.35"/>
+    <polygon points="582,100 596,92 602,114" fill="#aa99ee" opacity="0.3"/>
+  </g>
+
+  <!-- DUAL MASK SYMBOL (appears first) -->
+  <g id="mask-symbol" opacity="0">
+    <g transform="translate(400, 100)">
+      <path d="M-2,0 C-2,-25 -15,-48 -32,-55 C-42,-58 -52,-50 -55,-38 C-58,-22 -55,-5 -52,10 C-50,18 -45,28 -38,35 C-30,42 -20,45 -10,42 C-5,40 -2,35 -2,28Z"
+        fill="url(#maskLeftGrad)" stroke="#5ab8e0" stroke-width="0.8" opacity="0.7"/>
+      <ellipse cx="-28" cy="-18" rx="10" ry="6" fill="none" stroke="#7bbce6" stroke-width="1" opacity="0.8"/>
+      <circle cx="-28" cy="-18" r="2.5" fill="#7bbce6" opacity="0.6"/>
+      <path d="M-35,12 Q-22,20 -8,12" fill="none" stroke="#5ab8e0" stroke-width="0.7" opacity="0.6"/>
+      <path d="M2,0 C2,-27 18,-50 35,-56 C45,-58 55,-48 57,-35 C60,-18 56,-2 52,12 C49,22 44,32 36,38 C28,44 18,46 8,42 C4,40 2,34 2,28Z"
+        fill="url(#maskRightGrad)" stroke="#9988dd" stroke-width="0.8" opacity="0.65"/>
+      <path d="M18,-22 Q28,-14 38,-22" fill="none" stroke="#aa99ee" stroke-width="1" opacity="0.75"/>
+      <path d="M18,-18 Q28,-14 38,-18" fill="none" stroke="#aa99ee" stroke-width="0.7" opacity="0.5"/>
+      <circle cx="28" cy="-18" r="2" fill="#9977dd" opacity="0.5"/>
+      <path d="M8,14 Q22,8 36,16" fill="none" stroke="#9988dd" stroke-width="0.7" opacity="0.55"/>
+      <line x1="0" y1="-58" x2="0" y2="45" stroke="#c0ddf0" stroke-width="0.5" opacity="0.4"/>
+    </g>
+  </g>
+
+  <!-- MAIN TEXT (dramatic burst entrance) -->
+  <g id="main-text-left" opacity="0" clip-path="url(#leftClip)" fill="url(#mainGrad)" filter="url(#glow)">
+      <path d="M96 0V121H287V1372H96V1493H1427V1141H1290V1356H674V877H1053V1067H1190V551H1053V741H674V121H909V0Z" transform="translate(151.6,248.0) scale(0.063477,-0.063477)"/>
+      <path d="M1128 653V121H1280V0H774V135Q704 51 618.0 11.0Q532 -29 422 -29Q259 -29 171.5 58.5Q84 146 84 309Q84 488 209.5 577.0Q335 666 588 666H774V729Q774 858 713.0 919.5Q652 981 524 981Q418 981 360.5 937.5Q303 894 279 795H166V1024Q261 1058 363.0 1075.0Q465 1092 578 1092Q863 1092 995.5 986.0Q1128 880 1128 653ZM774 334V547H641Q542 547 489.0 493.0Q436 439 436 338Q436 237 474.5 187.0Q513 137 592 137Q674 137 724.0 191.0Q774 245 774 334Z" transform="translate(261.9,248.0) scale(0.063477,-0.063477)"/>
+      <path d="M199 121V1436H47V1556H553V928Q598 1011 674.0 1051.5Q750 1092 862 1092Q1089 1092 1219.5 942.5Q1350 793 1350 532Q1350 271 1219.5 121.0Q1089 -29 862 -29Q750 -29 674.0 11.5Q598 52 553 135V0H47V121ZM553 479Q553 293 600.5 210.0Q648 127 754 127Q863 127 907.5 215.0Q952 303 952 532Q952 761 907.5 848.5Q863 936 754 936Q648 936 600.5 853.0Q553 770 553 584Z" transform="translate(364.1,248.0) scale(0.063477,-0.063477)"/>
+      <path d="M1128 653V121H1280V0H774V135Q704 51 618.0 11.0Q532 -29 422 -29Q259 -29 171.5 58.5Q84 146 84 309Q84 488 209.5 577.0Q335 666 588 666H774V729Q774 858 713.0 919.5Q652 981 524 981Q418 981 360.5 937.5Q303 894 279 795H166V1024Q261 1058 363.0 1075.0Q465 1092 578 1092Q863 1092 995.5 986.0Q1128 880 1128 653ZM774 334V547H641Q542 547 489.0 493.0Q436 439 436 338Q436 237 474.5 187.0Q513 137 592 137Q674 137 724.0 191.0Q774 245 774 334Z" transform="translate(473.0,248.0) scale(0.063477,-0.063477)"/>
+      <path d="M96 31V328H209Q223 209 298.0 146.5Q373 84 502 84Q610 84 667.5 121.5Q725 159 725 229Q725 293 688.5 328.0Q652 363 547 389L401 426Q236 467 162.0 543.5Q88 620 88 750Q88 923 208.0 1007.5Q328 1092 578 1092Q672 1092 778.5 1076.5Q885 1061 1014 1028V760H901Q892 869 823.5 924.0Q755 979 627 979Q519 979 463.5 944.5Q408 910 408 844Q408 790 440.0 759.0Q472 728 555 707L700 670Q909 617 989.0 539.0Q1069 461 1069 322Q1069 142 940.5 56.5Q812 -29 541 -29Q442 -29 331.0 -14.0Q220 1 96 31Z" transform="translate(575.2,248.0) scale(0.063477,-0.063477)"/>
+  </g>
+  <g id="main-text-right" opacity="0" clip-path="url(#rightClip)" fill="url(#mainGrad)" filter="url(#chromatic)">
+      <path d="M96 0V121H287V1372H96V1493H1427V1141H1290V1356H674V877H1053V1067H1190V551H1053V741H674V121H909V0Z" transform="translate(151.6,248.0) scale(0.063477,-0.063477)"/>
+      <path d="M1128 653V121H1280V0H774V135Q704 51 618.0 11.0Q532 -29 422 -29Q259 -29 171.5 58.5Q84 146 84 309Q84 488 209.5 577.0Q335 666 588 666H774V729Q774 858 713.0 919.5Q652 981 524 981Q418 981 360.5 937.5Q303 894 279 795H166V1024Q261 1058 363.0 1075.0Q465 1092 578 1092Q863 1092 995.5 986.0Q1128 880 1128 653ZM774 334V547H641Q542 547 489.0 493.0Q436 439 436 338Q436 237 474.5 187.0Q513 137 592 137Q674 137 724.0 191.0Q774 245 774 334Z" transform="translate(261.9,248.0) scale(0.063477,-0.063477)"/>
+      <path d="M199 121V1436H47V1556H553V928Q598 1011 674.0 1051.5Q750 1092 862 1092Q1089 1092 1219.5 942.5Q1350 793 1350 532Q1350 271 1219.5 121.0Q1089 -29 862 -29Q750 -29 674.0 11.5Q598 52 553 135V0H47V121ZM553 479Q553 293 600.5 210.0Q648 127 754 127Q863 127 907.5 215.0Q952 303 952 532Q952 761 907.5 848.5Q863 936 754 936Q648 936 600.5 853.0Q553 770 553 584Z" transform="translate(364.1,248.0) scale(0.063477,-0.063477)"/>
+      <path d="M1128 653V121H1280V0H774V135Q704 51 618.0 11.0Q532 -29 422 -29Q259 -29 171.5 58.5Q84 146 84 309Q84 488 209.5 577.0Q335 666 588 666H774V729Q774 858 713.0 919.5Q652 981 524 981Q418 981 360.5 937.5Q303 894 279 795H166V1024Q261 1058 363.0 1075.0Q465 1092 578 1092Q863 1092 995.5 986.0Q1128 880 1128 653ZM774 334V547H641Q542 547 489.0 493.0Q436 439 436 338Q436 237 474.5 187.0Q513 137 592 137Q674 137 724.0 191.0Q774 245 774 334Z" transform="translate(473.0,248.0) scale(0.063477,-0.063477)"/>
+      <path d="M96 31V328H209Q223 209 298.0 146.5Q373 84 502 84Q610 84 667.5 121.5Q725 159 725 229Q725 293 688.5 328.0Q652 363 547 389L401 426Q236 467 162.0 543.5Q88 620 88 750Q88 923 208.0 1007.5Q328 1092 578 1092Q672 1092 778.5 1076.5Q885 1061 1014 1028V760H901Q892 869 823.5 924.0Q755 979 627 979Q519 979 463.5 944.5Q408 910 408 844Q408 790 440.0 759.0Q472 728 555 707L700 670Q909 617 989.0 539.0Q1069 461 1069 322Q1069 142 940.5 56.5Q812 -29 541 -29Q442 -29 331.0 -14.0Q220 1 96 31Z" transform="translate(575.2,248.0) scale(0.063477,-0.063477)"/>
+  </g>
+
+  <!-- GLITCH BLOCKS (flash in) -->
+  <g id="glitch-blocks" class="glitch" opacity="0">
+    <rect x="420" y="200" width="48" height="4" fill="#2299dd" opacity="0.3"/>
+    <rect x="345" y="225" width="65" height="3" fill="#8866cc" opacity="0.25"/>
+    <rect x="460" y="238" width="38" height="5" fill="#3399dd" opacity="0.2"/>
+    <rect x="282" y="212" width="32" height="3" fill="#55bbee" opacity="0.25"/>
+    <rect x="500" y="208" width="42" height="4" fill="#7766bb" opacity="0.22"/>
+  </g>
+
+  <!-- BOUNDARY LINE (draws from center) -->
+  <line id="boundary1" opacity="0" x1="40" y1="268" x2="760" y2="268" stroke="url(#boundaryGrad)" stroke-width="1.5"/>
+  <line id="boundary2" opacity="0" x1="70" y1="270" x2="730" y2="270" stroke="url(#boundaryGrad)" stroke-width="0.4" opacity="0.5"/>
+  <g id="glitch-blocks2" class="glitch" opacity="0">
+    <rect x="190" y="264" width="28" height="5" fill="#7bbce6" opacity="0.35"/>
+    <rect x="370" y="265" width="20" height="6" fill="#a0d8f0" opacity="0.3"/>
+    <rect x="510" y="263" width="32" height="5" fill="#4a9fd9" opacity="0.3"/>
+    <rect x="610" y="266" width="22" height="4" fill="#9988dd" opacity="0.25"/>
+  </g>
+
+  <!-- REFLECTION (fades in after text) -->
+  <g id="reflection" opacity="0" mask="url(#reflMask)">
+    <g transform="translate(0, 516) scale(1, -1)" fill="url(#fictionGrad)" filter="url(#distort)">
+        <path d="M96 0V121H287V1372H96V1493H1427V1141H1290V1356H674V877H1053V1067H1190V551H1053V741H674V121H909V0Z" transform="translate(151.6,248.0) scale(0.063477,-0.063477)"/>
+        <path d="M1128 653V121H1280V0H774V135Q704 51 618.0 11.0Q532 -29 422 -29Q259 -29 171.5 58.5Q84 146 84 309Q84 488 209.5 577.0Q335 666 588 666H774V729Q774 858 713.0 919.5Q652 981 524 981Q418 981 360.5 937.5Q303 894 279 795H166V1024Q261 1058 363.0 1075.0Q465 1092 578 1092Q863 1092 995.5 986.0Q1128 880 1128 653ZM774 334V547H641Q542 547 489.0 493.0Q436 439 436 338Q436 237 474.5 187.0Q513 137 592 137Q674 137 724.0 191.0Q774 245 774 334Z" transform="translate(261.9,248.0) scale(0.063477,-0.063477)"/>
+        <path d="M199 121V1436H47V1556H553V928Q598 1011 674.0 1051.5Q750 1092 862 1092Q1089 1092 1219.5 942.5Q1350 793 1350 532Q1350 271 1219.5 121.0Q1089 -29 862 -29Q750 -29 674.0 11.5Q598 52 553 135V0H47V121ZM553 479Q553 293 600.5 210.0Q648 127 754 127Q863 127 907.5 215.0Q952 303 952 532Q952 761 907.5 848.5Q863 936 754 936Q648 936 600.5 853.0Q553 770 553 584Z" transform="translate(364.1,248.0) scale(0.063477,-0.063477)"/>
+        <path d="M1128 653V121H1280V0H774V135Q704 51 618.0 11.0Q532 -29 422 -29Q259 -29 171.5 58.5Q84 146 84 309Q84 488 209.5 577.0Q335 666 588 666H774V729Q774 858 713.0 919.5Q652 981 524 981Q418 981 360.5 937.5Q303 894 279 795H166V1024Q261 1058 363.0 1075.0Q465 1092 578 1092Q863 1092 995.5 986.0Q1128 880 1128 653ZM774 334V547H641Q542 547 489.0 493.0Q436 439 436 338Q436 237 474.5 187.0Q513 137 592 137Q674 137 724.0 191.0Q774 245 774 334Z" transform="translate(473.0,248.0) scale(0.063477,-0.063477)"/>
+        <path d="M96 31V328H209Q223 209 298.0 146.5Q373 84 502 84Q610 84 667.5 121.5Q725 159 725 229Q725 293 688.5 328.0Q652 363 547 389L401 426Q236 467 162.0 543.5Q88 620 88 750Q88 923 208.0 1007.5Q328 1092 578 1092Q672 1092 778.5 1076.5Q885 1061 1014 1028V760H901Q892 869 823.5 924.0Q755 979 627 979Q519 979 463.5 944.5Q408 910 408 844Q408 790 440.0 759.0Q472 728 555 707L700 670Q909 617 989.0 539.0Q1069 461 1069 322Q1069 142 940.5 56.5Q812 -29 541 -29Q442 -29 331.0 -14.0Q220 1 96 31Z" transform="translate(575.2,248.0) scale(0.063477,-0.063477)"/>
+    </g>
+    <g transform="translate(10, 516) scale(1, -1)" fill="#7766bb" opacity="0.15">
+        <path d="M96 0V121H287V1372H96V1493H1427V1141H1290V1356H674V877H1053V1067H1190V551H1053V741H674V121H909V0Z" transform="translate(151.6,248.0) scale(0.063477,-0.063477)"/>
+        <path d="M1128 653V121H1280V0H774V135Q704 51 618.0 11.0Q532 -29 422 -29Q259 -29 171.5 58.5Q84 146 84 309Q84 488 209.5 577.0Q335 666 588 666H774V729Q774 858 713.0 919.5Q652 981 524 981Q418 981 360.5 937.5Q303 894 279 795H166V1024Q261 1058 363.0 1075.0Q465 1092 578 1092Q863 1092 995.5 986.0Q1128 880 1128 653ZM774 334V547H641Q542 547 489.0 493.0Q436 439 436 338Q436 237 474.5 187.0Q513 137 592 137Q674 137 724.0 191.0Q774 245 774 334Z" transform="translate(261.9,248.0) scale(0.063477,-0.063477)"/>
+        <path d="M199 121V1436H47V1556H553V928Q598 1011 674.0 1051.5Q750 1092 862 1092Q1089 1092 1219.5 942.5Q1350 793 1350 532Q1350 271 1219.5 121.0Q1089 -29 862 -29Q750 -29 674.0 11.5Q598 52 553 135V0H47V121ZM553 479Q553 293 600.5 210.0Q648 127 754 127Q863 127 907.5 215.0Q952 303 952 532Q952 761 907.5 848.5Q863 936 754 936Q648 936 600.5 853.0Q553 770 553 584Z" transform="translate(364.1,248.0) scale(0.063477,-0.063477)"/>
+        <path d="M1128 653V121H1280V0H774V135Q704 51 618.0 11.0Q532 -29 422 -29Q259 -29 171.5 58.5Q84 146 84 309Q84 488 209.5 577.0Q335 666 588 666H774V729Q774 858 713.0 919.5Q652 981 524 981Q418 981 360.5 937.5Q303 894 279 795H166V1024Q261 1058 363.0 1075.0Q465 1092 578 1092Q863 1092 995.5 986.0Q1128 880 1128 653ZM774 334V547H641Q542 547 489.0 493.0Q436 439 436 338Q436 237 474.5 187.0Q513 137 592 137Q674 137 724.0 191.0Q774 245 774 334Z" transform="translate(473.0,248.0) scale(0.063477,-0.063477)"/>
+        <path d="M96 31V328H209Q223 209 298.0 146.5Q373 84 502 84Q610 84 667.5 121.5Q725 159 725 229Q725 293 688.5 328.0Q652 363 547 389L401 426Q236 467 162.0 543.5Q88 620 88 750Q88 923 208.0 1007.5Q328 1092 578 1092Q672 1092 778.5 1076.5Q885 1061 1014 1028V760H901Q892 869 823.5 924.0Q755 979 627 979Q519 979 463.5 944.5Q408 910 408 844Q408 790 440.0 759.0Q472 728 555 707L700 670Q909 617 989.0 539.0Q1069 461 1069 322Q1069 142 940.5 56.5Q812 -29 541 -29Q442 -29 331.0 -14.0Q220 1 96 31Z" transform="translate(575.2,248.0) scale(0.063477,-0.063477)"/>
+    </g>
+    <g transform="translate(-8, 516) scale(1, -1)" fill="#4488bb" opacity="0.1">
+        <path d="M96 0V121H287V1372H96V1493H1427V1141H1290V1356H674V877H1053V1067H1190V551H1053V741H674V121H909V0Z" transform="translate(151.6,248.0) scale(0.063477,-0.063477)"/>
+        <path d="M1128 653V121H1280V0H774V135Q704 51 618.0 11.0Q532 -29 422 -29Q259 -29 171.5 58.5Q84 146 84 309Q84 488 209.5 577.0Q335 666 588 666H774V729Q774 858 713.0 919.5Q652 981 524 981Q418 981 360.5 937.5Q303 894 279 795H166V1024Q261 1058 363.0 1075.0Q465 1092 578 1092Q863 1092 995.5 986.0Q1128 880 1128 653ZM774 334V547H641Q542 547 489.0 493.0Q436 439 436 338Q436 237 474.5 187.0Q513 137 592 137Q674 137 724.0 191.0Q774 245 774 334Z" transform="translate(261.9,248.0) scale(0.063477,-0.063477)"/>
+        <path d="M199 121V1436H47V1556H553V928Q598 1011 674.0 1051.5Q750 1092 862 1092Q1089 1092 1219.5 942.5Q1350 793 1350 532Q1350 271 1219.5 121.0Q1089 -29 862 -29Q750 -29 674.0 11.5Q598 52 553 135V0H47V121ZM553 479Q553 293 600.5 210.0Q648 127 754 127Q863 127 907.5 215.0Q952 303 952 532Q952 761 907.5 848.5Q863 936 754 936Q648 936 600.5 853.0Q553 770 553 584Z" transform="translate(364.1,248.0) scale(0.063477,-0.063477)"/>
+        <path d="M1128 653V121H1280V0H774V135Q704 51 618.0 11.0Q532 -29 422 -29Q259 -29 171.5 58.5Q84 146 84 309Q84 488 209.5 577.0Q335 666 588 666H774V729Q774 858 713.0 919.5Q652 981 524 981Q418 981 360.5 937.5Q303 894 279 795H166V1024Q261 1058 363.0 1075.0Q465 1092 578 1092Q863 1092 995.5 986.0Q1128 880 1128 653ZM774 334V547H641Q542 547 489.0 493.0Q436 439 436 338Q436 237 474.5 187.0Q513 137 592 137Q674 137 724.0 191.0Q774 245 774 334Z" transform="translate(473.0,248.0) scale(0.063477,-0.063477)"/>
+        <path d="M96 31V328H209Q223 209 298.0 146.5Q373 84 502 84Q610 84 667.5 121.5Q725 159 725 229Q725 293 688.5 328.0Q652 363 547 389L401 426Q236 467 162.0 543.5Q88 620 88 750Q88 923 208.0 1007.5Q328 1092 578 1092Q672 1092 778.5 1076.5Q885 1061 1014 1028V760H901Q892 869 823.5 924.0Q755 979 627 979Q519 979 463.5 944.5Q408 910 408 844Q408 790 440.0 759.0Q472 728 555 707L700 670Q909 617 989.0 539.0Q1069 461 1069 322Q1069 142 940.5 56.5Q812 -29 541 -29Q442 -29 331.0 -14.0Q220 1 96 31Z" transform="translate(575.2,248.0) scale(0.063477,-0.063477)"/>
+    </g>
+  </g>
+
+  <!-- CORNER FRAMES -->
+  <g id="corners" opacity="0" stroke="#4a9fd9" stroke-width="1.2" opacity="0.4">
+    <line x1="28" y1="22" x2="28" y2="68"/><line x1="28" y1="22" x2="74" y2="22"/>
+    <line x1="772" y1="22" x2="772" y2="68"/><line x1="772" y1="22" x2="726" y2="22"/>
+    <line x1="28" y1="478" x2="28" y2="432"/><line x1="28" y1="478" x2="74" y2="478"/>
+    <line x1="772" y1="478" x2="772" y2="432"/><line x1="772" y1="478" x2="726" y2="478"/>
+  </g>
+
+  <!-- PARTICLES (twinkle continuously) -->
+  <g id="particles" opacity="0">
+    <circle class="particle" cx="142" cy="76" r="2.2" fill="#7bbce6" opacity="0.55"/>
+    <circle class="particle" cx="658" cy="68" r="1.8" fill="#aa99ee" opacity="0.45"/>
+    <circle class="particle" cx="92" cy="178" r="1.5" fill="#4a9fd9" opacity="0.45"/>
+    <circle class="particle" cx="708" cy="172" r="2" fill="#9988dd" opacity="0.4"/>
+    <circle class="particle" cx="248" cy="46" r="1.2" fill="#d0eaf8" opacity="0.65"/>
+    <circle class="particle" cx="558" cy="50" r="1.5" fill="#b0d0f0" opacity="0.5"/>
+    <circle class="particle" cx="348" cy="36" r="1" fill="#ffffff" opacity="0.55"/>
+    <circle class="particle" cx="462" cy="30" r="0.8" fill="#ffffff" opacity="0.5"/>
+    <circle class="particle" cx="178" cy="360" r="1.2" fill="#4a9fd9" opacity="0.22"/>
+    <circle class="particle" cx="622" cy="372" r="1.5" fill="#8877cc" opacity="0.18"/>
+  </g>
+
+  <!-- SCAN LINES -->
+  <rect id="scanlines" opacity="0" width="800" height="500" fill="url(#scan)"/>
+
+  <!-- LABELS (appear last) -->
+  <g id="labels" opacity="0">
+    <text x="56" y="52" font-family="'Courier New', monospace" font-size="8" fill="#5ab0dd" opacity="0.4" letter-spacing="2">TRUTH</text>
+    <text x="696" y="52" font-family="'Courier New', monospace" font-size="8" fill="#9988dd" opacity="0.4" letter-spacing="2">LIES</text>
+    <text x="46" y="465" font-family="'Courier New', monospace" font-size="6.5" fill="#3a6a8a" opacity="0.25" letter-spacing="2">01110100 01110010 01110101 01110100 01101000</text>
+    <text x="522" y="465" font-family="'Courier New', monospace" font-size="6.5" fill="#6655aa" opacity="0.25" letter-spacing="2">01101100 01101001 01100101 01110011</text>
+    <text x="400" y="484" font-family="'Helvetica Neue', 'Arial', sans-serif" font-size="10" font-weight="300" fill="#5a8aaa" text-anchor="middle" letter-spacing="12">FABRICATION &#x2014; AS &#x2014; LIES</text>
+  </g>
+
+</svg>
+    </div>
+    <div class="machine" id="machine">
+      <div class="dome" id="dome"></div>
+      <div class="mbody">
+        <div class="plate">Fabas</div>
+        <div class="knob"><i></i></div>
+        <div class="chute"></div>
+      </div>
+      <div class="outcap" id="outcap"></div>
+    </div>
+    <button type="button" class="draw" id="btn-draw">ガチャを回す</button>
+    <p class="left" id="left"></p>
+    <a class="battle" id="go-battle" href="battle.html">カードで対戦する<small>あなたのカードでバトル！</small></a>
+    <p class="phonenote">カード対戦はパソコンでどうぞ。スマホ版はいま開発中です</p>
+    <p class="streak" id="streak"></p>
+    <div class="opts">
+      <div class="seg" id="seg-style" role="group" aria-label="演出の型">
+        <button type="button" data-style="machine">ガチャガチャ型</button>
+        <button type="button" data-style="reel">ドゥルルル型</button>
+      </div>
+      <div class="seg" role="group" aria-label="音">
+        <button type="button" id="btn-sound">音: 入</button>
+        <button type="button" id="btn-bgm">曲: 入</button>
+      </div>
+    </div>
+    <div class="odds" aria-label="当たる割合">
+      <span class="od t-ssr"><b>SSR</b>8%</span>
+      <span class="od t-r"><b>SR</b>22%</span>
+      <span class="od t-n"><b>R</b>68%</span>
+      <span class="od t-secret"><b>SSSR</b>2%</span>
+    </div>
+    <p class="note">当たる割合は仮の数字です。持っている曲は出ません。</p>
+  </section>
+
+  <h2>図鑑</h2>
+  <div class="sum">
+    <div>あつめた曲 <b id="cnt-own">0</b> / <span id="cnt-all">0</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="chips">
+      <span class="chip t-ssr" id="chip-ssr"></span>
+      <span class="chip t-r" id="chip-r"></span>
+      <span class="chip t-n" id="chip-n"></span>
+      <span class="chip t-secret" id="chip-secret"></span>
+    </div>
+  </div>
+  <a class="battle zk" id="go-battle2" href="battle.html">カードで対戦する<small>図鑑のカードで遊べます</small></a>
+  <div class="band t-ssr"><h3><span>SSR</span></h3><div class="grid" id="grid-ssr"></div></div>
+  <div class="band t-r"><h3>SR</h3><div class="grid" id="grid-r"></div></div>
+  <div class="band t-n"><h3>R</h3><div class="grid" id="grid-n"></div></div>
+  <div class="band t-secret"><h3>SSSR</h3><div class="grid" id="grid-secret"></div></div>
+
+  <div class="tools" id="dbgtools" style="display:none">
+    試験用のボタン（住所に ?debug=1 がある時だけ出ます）<br>
+    <button type="button" id="btn-count">今日の回数を戻す</button>
+    <button type="button" id="btn-nextday">次の日にする</button>
+    <button type="button" id="btn-fill">30枚当てた状態にする</button>
+    <button type="button" id="btn-complete">コンプリートの演出を見る</button>
+    <button type="button" id="btn-reset">最初からやり直す</button>
+  </div>
+</div>
+
+<div class="reveal" id="reveal" aria-hidden="true">
+  <div class="bigcap"><i class="h1"></i><i class="h2"></i></div>
+  <div class="reelbox"><small>No.</small><b id="reel-no">000</b></div>
+</div>
+<div id="flash"></div>
+<div id="fx"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="当たった曲">
+  <button type="button" class="xclose" id="c-x" aria-label="とじる">×</button>
+  <div class="cardbox">
+    <div class="cardwrap" id="cardwrap"><div class="fcard" id="card">
+      <div class="fin">
+        <div class="nplate"><div class="nl"><small id="c-fno"></small><span id="c-ttl"></span></div><div class="nr"><i class="gem" id="c-seal"></i><div class="sb" id="c-sb" hidden></div></div></div>
+        <div class="pic" id="c-pic"></div>
+        <div class="rib" id="c-ribbon"></div>
+        <div class="txt"><b id="c-by"></b><span id="c-lyric"></span></div>
+        <div class="sk1" id="c-sk" hidden></div>
+        <div class="foot"><span id="c-no"></span><span class="fmark">Fabas</span><span class="star" id="c-star"></span></div>
+      </div>
+      <div class="holo"></div><div class="glit"></div><div class="glare"></div>
+    </div></div>
+    <p class="got" id="c-got"></p>
+    <a class="listen" id="c-listen" target="_blank" rel="noopener">▶ この曲を聴く（YouTube）</a>
+    <div class="btnrow"><a class="share" id="c-share" target="_blank" rel="noopener">X で知らせる</a><button type="button" class="close" id="c-close">図鑑にもどる</button></div>
+  </div>
+</div>
+
+<div class="modal manual" id="manual" role="dialog" aria-modal="true" aria-label="あそびかた">
+  <button type="button" class="xclose" id="man-x" aria-label="とじる">×</button>
+  <div class="man">
+    <h2 class="mt">Fabas カードバトル あそびかた</h2>
+    <section><h3><i>1</i>どんなゲーム？</h3>
+      <p>ガチャで当てた曲のカード3枚で、コンピューターと対戦します。相手のライフを先に0にしたら勝ち。12ターンで決まらなければ、ライフが多い方の勝ちです。</p></section>
+    <section><h3><i>2</i>カードの見かた</h3>
+<svg viewBox="0 0 340 214" role="img" aria-label="札の見かた">
+<defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4361b"/></marker></defs>
+<rect x="90" y="8" width="162" height="198" rx="12" fill="#fff" stroke="#d4a017" stroke-width="3"/>
+<rect x="95" y="13" width="152" height="52" rx="8" fill="#17406b"/>
+<text x="101" y="45" font-size="14" font-weight="800" fill="#fff">曲の名前</text>
+<circle cx="170" cy="39" r="14" fill="#2f7cf6" stroke="#fff" stroke-width="2"/>
+<text x="170" y="45.5" font-size="17" font-weight="900" fill="#fff" text-anchor="middle">水</text>
+<g font-size="12" font-weight="900" text-anchor="end"><text x="242" y="28" fill="#ff9a93">攻 4</text><text x="242" y="42" fill="#9cc6ff">守 4</text><text x="242" y="56" fill="#86e6a2">HP 12</text></g>
+<rect x="100" y="72" width="142" height="76" rx="6" fill="#cfe8ff"/>
+<text x="171" y="115" font-size="12" fill="#6a8aa8" text-anchor="middle">曲の絵</text>
+<rect x="95" y="154" width="152" height="46" rx="8" fill="#fff3c4" stroke="#e0b030" stroke-width="1.5"/>
+<text x="101" y="172" font-size="12" font-weight="900" fill="#7a4a00">はげまし　毎ターン</text>
+<text x="101" y="190" font-size="12" fill="#5a3a00">場の味方全員の攻＋1</text>
+<g font-size="12" font-weight="800" fill="#c4361b">
+<text x="3" y="33">曲名の帯</text>
+<text x="3" y="112">印</text>
+<text x="3" y="176">特性</text>
+<text x="269" y="29" font-size="11.5">攻＝こうげき</text>
+<text x="269" y="43" font-size="11.5">守＝うける</text>
+<text x="269" y="57" font-size="11.5">HP＝ライフ</text>
+</g>
+<g fill="none" stroke="#c4361b" stroke-width="2.4" marker-end="url(#ar1)">
+<path d="M56 29 L91 33"/>
+<path d="M18 108 Q 110 104 160 56"/>
+<path d="M38 172 L92 172"/>
+<path d="M267 26 L246 27"/><path d="M267 40 L246 41"/><path d="M267 54 L246 55"/>
+</g></svg>
+      <ul>
+        <li><b class="tag">印</b>火・水・風・土の4種類</li>
+        <li><b class="tag">攻</b>こうげきの強さ　<b class="tag">守</b>うける強さ</li>
+        <li><b class="tag">HP</b>デッキに入れると最初のライフが増える（ライフ＝33＋3枚のHP）</li>
+        <li><b class="tag">特性</b>そのカードだけの技</li>
+      </ul></section>
+    <section><h3><i>3</i>1ターンの流れ</h3>
+<svg viewBox="0 0 340 152" role="img" aria-label="1ターンの流れ">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4361b"/></marker></defs>
+<g fill="#fff" stroke="#9bb7d8" stroke-width="2"><rect x="4" y="4" width="104" height="144" rx="10"/><rect x="118" y="4" width="104" height="144" rx="10"/><rect x="232" y="4" width="104" height="144" rx="10"/></g>
+<g font-size="14" font-weight="900" fill="#0d3a6e" text-anchor="middle"><text x="56" y="23">① 出す</text><text x="170" y="23">② ねらう</text><text x="284" y="23">③ えらぶ</text></g>
+<g font-size="10" font-weight="700" fill="#35506f" text-anchor="middle"><text x="56" y="140">1枚ずつ場へ</text><text x="170" y="140">相手の1枚をねらう</text><text x="284" y="140">4ターン目から</text></g>
+<!-- 出す -->
+<rect x="14" y="34" width="24" height="32" rx="4" fill="#2f7cf6"/><text x="26" y="55" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">水</text>
+<rect x="42" y="34" width="24" height="32" rx="4" fill="none" stroke="#9bb7d8" stroke-dasharray="3 3"/><rect x="70" y="34" width="24" height="32" rx="4" fill="none" stroke="#9bb7d8" stroke-dasharray="3 3"/>
+<rect x="14" y="92" width="24" height="32" rx="4" fill="#f3e0a0" stroke="#d4a017"/>
+<path d="M26 90 L26 70" stroke="#c4361b" stroke-width="2.4" fill="none" marker-end="url(#ar2)"/>
+<text x="46" y="112" font-size="9.5" fill="#35506f">手札</text>
+<!-- ねらう -->
+<rect x="130" y="34" width="24" height="32" rx="4" fill="#e5484d"/><rect x="158" y="34" width="24" height="32" rx="4" fill="#2fb457" stroke="#c4361b" stroke-width="3"/><rect x="186" y="34" width="24" height="32" rx="4" fill="#b08a3e"/>
+<text x="170" y="55" font-size="15" font-weight="900" fill="#fff" text-anchor="middle">◎</text>
+<rect x="130" y="92" width="24" height="32" rx="4" fill="#2f7cf6"/><rect x="158" y="92" width="24" height="32" rx="4" fill="#e5484d"/><rect x="186" y="92" width="24" height="32" rx="4" fill="#2fb457"/>
+<g fill="none" stroke="#c4361b" stroke-width="2.2" marker-end="url(#ar2)"><path d="M142 90 L158 70"/><path d="M170 90 L170 70"/><path d="M198 90 L182 70"/></g>
+<!-- えらぶ -->
+<g font-size="12" font-weight="800" fill="#fff" text-anchor="middle">
+<rect x="242" y="32" width="84" height="26" rx="8" fill="#2f7cf6"/><text x="284" y="50">もう一度使う</text>
+<rect x="242" y="64" width="84" height="26" rx="8" fill="#d6453d"/><text x="284" y="82">攻めの山</text>
+<rect x="242" y="96" width="84" height="26" rx="8" fill="#2f9d57"/><text x="284" y="114">守りの山</text></g>
+<g fill="#c4361b"><path d="M110 70 L116 76 L110 82z"/><path d="M224 70 L230 76 L224 82z"/></g>
+</svg>
+      <ul>
+        <li><b class="tag">出す</b>最初の3ターンは1枚ずつ場に出す。出したカードは最後まで残って、毎ターン攻撃します。</li>
+        <li><b class="tag">ねらう</b>相手のカードを1枚えらぶ。自分のカードが全部そこを攻撃します。</li>
+        <li><b class="tag">えらぶ</b>4ターン目から、「もう一度使う」「攻めの山」「守りの山」から1つ。</li>
+      </ul></section>
+    <section><h3><i>4</i>印の強い弱い</h3>
+<svg viewBox="0 0 340 212" role="img" aria-label="印の強い弱い">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4361b"/></marker></defs>
+<g fill="none" stroke="#c4361b" stroke-width="3.2" marker-end="url(#ar3)">
+<path d="M197 44 Q 250 46 258 72"/>
+<path d="M258 132 Q 250 168 200 168"/>
+<path d="M140 168 Q 90 168 82 132"/>
+<path d="M82 72 Q 90 46 142 44"/>
+</g>
+<g font-size="26" font-weight="900" fill="#fff" text-anchor="middle">
+<circle cx="170" cy="40" r="28" fill="#2f7cf6" stroke="#fff" stroke-width="3"/><text x="170" y="49">水</text>
+<circle cx="270" cy="102" r="28" fill="#e5484d" stroke="#fff" stroke-width="3"/><text x="270" y="111">火</text>
+<circle cx="170" cy="172" r="28" fill="#2fb457" stroke="#fff" stroke-width="3"/><text x="170" y="181">風</text>
+<circle cx="70" cy="102" r="28" fill="#b08a3e" stroke="#fff" stroke-width="3"/><text x="70" y="111">土</text>
+</g>
+<g font-size="13" font-weight="800" fill="#12305a" text-anchor="middle"><text x="170" y="98">矢印の先に</text><text x="170" y="116">強い！</text></g>
+</svg>
+      <p>強い印でねらうとダメージが増えます。同じ印をそろえるほど大きい（1枚＋1・2枚＋3・3枚＋4）。弱い印でねらうと−1。</p></section>
+    <div class="key"><h3><i>5</i>勝つカギは「特性」</h3>
+      <ul>
+        <li><b class="tag">毎ターン</b>場にいるだけで毎ターン効く（例：味方の攻＋1）</li>
+        <li><b class="tag t2">使った時</b>出した時と「もう一度使う」で効く（例：ライフを7回復）</li>
+        <li><b class="tag t3">必殺技</b>対戦で1回だけ。ここぞで切る（例：必ず先手を取る・やられてもライフ5で残る）</li>
+      </ul>
+      <p class="em">強いカードだけでは勝てません。特性の組み合わせと使いどころで、逆転できます。</p></div>
+    <div class="gift"><h3>🎁 特典</h3><p>勝負に勝つと、ガチャをもう1回まわせます（1日3回まで）。勝つほどカードが集まります。</p></div>
+    <details><summary>6 もう少しくわしく</summary>
+      <p><b>先手と後手</b>＝毎ターン交代。先手の攻撃で相手が0になったら、その場で勝ち。</p>
+      <p><b>攻めの山</b>＝追い打ち（相手のライフに直接ダメージ）。<b>守りの山</b>＝受け止め（相手の追い打ちを止めて半分返す。特性は2倍）。山は集めたカードで組めます。足りない分は借りた札（攻・守が−1）。</p></details>
+    <p class="mend">まずは「カードで対戦する」→ 型をえらんで「おまかせで組む」→「練習」。</p>
+    <button type="button" class="close" id="man-close">とじる</button>
+  </div>
+</div>
+<div class="modal" id="complete" role="dialog" aria-modal="true" aria-label="コンプリート">
+  <div class="cert">
+    <div class="cert-top">コンプリートの証</div>
+    <div class="cert-big">COMPLETE</div>
+    <p class="cert-line">Fabas 今日の1曲ガチャ</p>
+    <p class="cert-line"><b id="cert-n"></b>曲 すべてそろいました</p>
+    <p class="cert-date" id="cert-date"></p>
+    <button type="button" class="close" id="cert-close">とじる</button>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>const SONGS=[{"no":1,"tier":"ssr","title":"スーパームーンの夜に","vid":"a6oC7kRn-Q4","ly":"ねえ、「大丈夫だ」って言って\n嘘みたいに月が強く、強く輝いているから\n\"Don't worry,\" the moon whispers to me,\n月の腕が、声が、背中に寄り添う\n私の乾いた地面を、銀色の雨が打つ\nその音が心に響き、思い出がよみがえる。","lk":1,"el":"水","atk":4,"def":5,"sk":14,"hp":12},{"no":2,"tier":"ssr","title":"ジムのうた","vid":"f2NpP6DPPYo","ly":"宇宙（そら）に輝く 鋼の戦士たち\nジムと呼ばれる 仲間たちの\n連邦の希望 背負って立つよ\n数多の戦場 命懸けで\nビーム・スプレーガン 握りしめて\n赤く光るビームサーベル 振り上げ\n大地を駆け 宙（そら）を舞う\n平和を守る 使命（しごと）さ","el":"火","atk":5,"def":1,"sk":13,"hp":11},{"no":3,"tier":"ssr","title":"グッバイ宣言〜忖度なんかいらない〜","vid":"PgrEpUynzHI","ly":"自分の心に正直に\n周りの目なんか気にしない\n私は私らしく生きるの言いたいことを言わせて\nやりたいことをやらせて\n誰かの期待に応えるより\n自分の夢を追いかけたい","lk":1,"el":"火","atk":5,"def":1,"sk":15,"hp":11},{"no":4,"tier":"ssr","title":"ボタニカルな風の歌","vid":"kwMT2vcZNxo","ly":"緑の葉が揺れる午後\n窓辺に座り、遠く見つめる\nハーブの香りがふわり、漂って\n夏の記憶、呼び覚ますよ\n鉢植えのバジル、日差し浴びて\n静かに成長、優しい時を刻む\n友達の鼠、今頃どうしてるかな\n植物に囲まれて、きっと笑ってる","lk":1,"el":"土","atk":4,"def":5,"sk":16,"hp":11},{"no":5,"tier":"ssr","title":"鉄の花束","vid":"aZFA-zR9YMg","ly":"錆びた街の隙間に　祈りが静かに落ちていく\n壊れたネオンの灯が　夜を溶かし流す\n誰かの夢を踏みつけて　僕らは今日を歩く\n靴底に残る砂と血の匂い\n血のように赤い夕陽が　ビルの谷間に沈む\n手を繋いだ幻のような温もり\n笑ってた君の顔だけが　やけに遠く揺れて消える\n冷たい風が頬を裂く","lk":1,"el":"水","atk":5,"def":2,"sk":13,"hp":7},{"no":6,"tier":"ssr","title":"星屑の巡礼","vid":"S_6a9NdXjUQ","el":"風","atk":3,"def":3,"sk":17,"hp":11},{"no":7,"tier":"ssr","title":"仮面マスカレイド","vid":"eAW9G7a_MIo","ly":"硝子細工の夜が割れた\n「ようこそ、嘘つきたちの晩餐会へ」","el":"火","atk":3,"def":3,"sk":17,"hp":11},{"no":8,"tier":"ssr","title":"Step by step","vid":"A3b2G1g6vgM","el":"風","atk":5,"def":1,"sk":13,"hp":11},{"no":9,"tier":"ssr","title":"夜の手","vid":"UR-MPm6u14s","ly":"夜の手が　背中をなでて\n街灯の下　煙草ふかす\nあの娘の肩が　少しだけ濡れて\n「エロいな」って　言えないまま\nカッコつけた　その一言で\nまたひとつ　嘘をついた\n電車の窓に　映る俺の顔\n疲れてるな　でもまあ","el":"水","atk":4,"def":3,"sk":16,"hp":11},{"no":10,"tier":"ssr","title":"卒業の朝に","vid":"ioI25tY1Phs","ly":"君の涙が見えたその時\n僕も同じように涙が溢れた\n「ありがとう」じゃ足りないけど\nそのすべてを胸に抱いて\n「さよなら」を口にしても\nそれは新しい始まりだから\n手を取り合って歩こう\n君の夢、僕も信じてる","lk":1,"el":"土","atk":4,"def":5,"sk":14,"hp":12},{"no":11,"tier":"ssr","title":"希望の羽根","vid":"SRCVyk7L7RY","ly":"弁当箱に詰めた自然の恵み\n小鳥の翼に力を与える\nアロマの香りが包み込んで\n心を癒す、優しい旋律\n孤独と差別の中で息をひそめ\n暗闇の中で感じていた\nでも今、心の中で見つけた光\nその先に広がる世界へ","lk":1,"el":"風","atk":4,"def":5,"sk":14,"hp":12},{"no":12,"tier":"ssr","title":"永遠の花 Eternal Flower","vid":"3cNIwaSC7jU","ly":"静かな部屋の窓辺で\n時が止まったみたいに\nふわり香る花束が\n思い出を連れてくる\nあの日の君の笑顔が\nまるで今もここにあるみたい\n指で触れるそのたびに\n心が痛むけど、でも","lk":1,"el":"水","atk":4,"def":5,"sk":16,"hp":11},{"no":13,"tier":"ssr","title":"Snow drop","vid":"qSJjnkicG_Y","el":"土","atk":5,"def":2,"sk":13,"hp":7},{"no":14,"tier":"ssr","title":"だんだだん","vid":"uXLG2jsKa40","ly":"ダンダダン、街が色を失う\n言葉は空回り、I’m still searching for meaning\nダンダダン、夢は遠く感じる\nでも走り続ければ、I know I can reach it\n時計の針が回るように、時間に縛られた日々\nSNSで繋がっても、どこか遠く感じる距離","el":"火","atk":5,"def":0,"sk":13,"hp":14},{"no":15,"tier":"ssr","title":"蛙の都市","vid":"S4h-W0z1jMo","ly":"夜の街が緑に染まる\nアスファルトに跳ねる影\n気づかぬまま人々は\n変わりゆく自分に\nサラリーマンの指は水かき\nOLの背中にぷっくり瘤\nコンビニの店員、目が飛び出す\nタクシー運転手の舌が長く","lk":1,"el":"土","atk":4,"def":3,"sk":16,"hp":11},{"no":16,"tier":"ssr","title":"人生の軌跡 〜果てしなき旅路〜","vid":"qD0-JzWZK1A","ly":"光と影が交差する道を\n風に吹かれて歩んでいく\n遠くに見える地平線は\n夢と現実の境界線\n曲がり角ごとに広がる\n新しい景色に心躍る\n描いた未来図を胸に\n迷いながらも前へ進む","lk":1,"el":"風","atk":5,"def":1,"sk":15,"hp":11},{"no":17,"tier":"r","title":"モンキーターン","vid":"cm1M5cbZ6K8","ly":"水しぶきが舞い上がる、\n時間が止まる、勝負の真髄。\n誰もが恐れを抱えながら、\nその刹那を生きて、運命を切り開け。\nThe splash of water, a moment frozen, the essence of the fight.\n静かな水面に映る夕陽が、\n燃える心を照らす時が来た。","el":"火","atk":6,"def":0,"sk":9,"hp":10},{"no":18,"tier":"r","title":"ピンク・バレンタインの夜に","vid":"7LU1hvQZ3oU","ly":"チョコレートが溶けてゆく\n君の名前、指先でそっと辿る\n暗い部屋に響く心の音\n甘い香りが、空気を満たして\n震える手を隠しながら\nこの一歩を踏み出す勇気を\n目と目が合ったその瞬間に\n時が止まったような気がした","el":"土","atk":3,"def":2,"sk":7,"hp":10},{"no":19,"tier":"r","title":"Snowman Cha Cha Cha","vid":"i4hWwTDOQsM","el":"土","atk":6,"def":0,"sk":9,"hp":10},{"no":20,"tier":"r","title":"per person","vid":"XCU2mTpGaV8","el":"土","atk":5,"def":2,"sk":10,"hp":10},{"no":21,"tier":"r","title":"影の重み","vid":"1rAC5zKdbS8","el":"水","atk":4,"def":5,"sk":11,"hp":10},{"no":22,"tier":"r","title":"ぼくは、ずんだもん","vid":"YT1Dqp4XfY8","ly":"夢の中でふらふら歩く\n遠くの東北を感じながら\nずんだ餅の魂が　今も息をしてる\nどうしても広めたい　この味を","lk":1,"el":"土","atk":4,"def":2,"sk":12,"hp":5},{"no":23,"tier":"r","title":"雪のあとで","vid":"IZVGm7K0gjM","ly":"雪のあとで　I want to see you again\n届かない声が　夜空に溶けて\n寒さに震える　僕の手はまだ君を探す\nひとりの街に　小さな光を灯す\n雪のあとで　Calling your name in the snow\n心の中で　君の温もりを感じる\n冬の街が　白く染まるたび\n僕はまた　君を思い　歩き出す","lk":1,"el":"水","atk":4,"def":4,"sk":8,"hp":11},{"no":24,"tier":"r","title":"A Sea of Milk","vid":"WSeK-eZBVNQ","ly":"白い液体が夜に溶けて\n床に広がる、淡い花のように\n忘れかけた記憶の隙間に\n君の笑顔が、静かに映る\nあの日の温もりは今もなお\nひび割れたコップの向こう側\n夢の中で君が囁く声が\n「大丈夫、また会えるから」","lk":1,"el":"土","atk":4,"def":4,"sk":8,"hp":12},{"no":25,"tier":"r","title":"-Reign of Rain-","vid":"eJhkpgVOLtM","el":"水","atk":3,"def":2,"sk":7,"hp":10},{"no":26,"tier":"r","title":"君のいない夏","vid":"ilhcOuyql-k","ly":"海を越えて　サマーの影は\n誰にも届かぬ空の底で\nちぎれた雲が　涙みたいに\n頬をつたって落ちていった\n目を閉じれば　蝉の記憶が\n古びたラジオのように響いて\n胸の奥　溶けかけた氷が\n静かに　過去をなぞっていく","lk":1,"el":"水","atk":4,"def":4,"sk":8,"hp":12},{"no":27,"tier":"r","title":"グフ～蒼き鋼鉄の闘志～","vid":"epUINV1PD48","ly":"ヒートロッドの閃光が\n敵を巻き付く、鋭い一撃\n轟く衝撃、砂塵舞い上がる中で\n揺るぎなき意志、心は炎のように燃え盛る","lk":1,"el":"火","atk":6,"def":1,"sk":10,"hp":10},{"no":28,"tier":"r","title":"MBTIの概念～孤独な夜～","vid":"JBhbiigkMjo","ly":"内向型の静かな夢、\n外交型の笑顔の裏、\n感覚派の確かな手ごたえ、\n直感派の空を舞う心よ。\nIn the silence, we find our way,\nThrough the shadows, we’ll seize the day.","lk":1,"el":"水","atk":5,"def":2,"sk":10,"hp":10},{"no":29,"tier":"r","title":"機動戦士ガンダム 逆襲のシャア","vid":"Ibw1vVU6O_o","ly":"フィン・ファンネル、星の彼方へ舞い\nBeam Sabers, cutting through the night\nアムロの意志が宿る 最強の証\nAmuro's will, the strongest sign\n地球の危機を救う 最後の盾\nThe final shield to save Earth from its plight","lk":1,"el":"火","atk":5,"def":0,"sk":12,"hp":13},{"no":30,"tier":"r","title":"再生","vid":"3MOPs5uJT1Y","el":"風","atk":5,"def":2,"sk":10,"hp":10},{"no":31,"tier":"r","title":"Transparent Room","vid":"csTR51_fC3Q","ly":"「透明な部屋」– Transparent Room\nねぇ、また　息をするのを忘れてた\n鏡の奥で　知らない私が笑ってた\n窓の外、鉛色の空はじっとしていて\nポケットの底　ほどけたストレスが\nわざとらしく　音を立てて　帰るフリをした\nねぇ、みんな　少しずつ役を演じてる\nでも　涙だけは　どうしても隠せないね","el":"水","atk":4,"def":5,"sk":11,"hp":10},{"no":32,"tier":"r","title":"デジタルの風","vid":"miZCkL3p6X4","ly":"スマートフォンの画面が輝く\n指先で広がるこの瞬間\nSNSの海で言葉たちが交わり\nどこかで誰かとつながる\n人工知能が夢を見る日\n量子コンピューターが宇宙を解く朝\nビッグデータの森で迷子になった僕ら\nでも、きっと出口は見つかるはず","lk":1,"el":"風","atk":6,"def":0,"sk":9,"hp":10},{"no":33,"tier":"r","title":"チーム友達","vid":"uugs7ZIID7Y","ly":"夕焼けの公園で\n缶コーヒー手に取り、\n君と笑い合う瞬間、\n心が躍り出す\nNew adventures waiting for us,\n二人で描く未来の地図","lk":1,"el":"土","atk":3,"def":2,"sk":7,"hp":10},{"no":34,"tier":"r","title":"The Hundred Years of Solitude","vid":"IwLTpegY15Q","el":"水","atk":4,"def":4,"sk":8,"hp":11},{"no":35,"tier":"r","title":"All in on the vibes","vid":"tg7MRxQ3NWw","el":"風","atk":6,"def":1,"sk":10,"hp":10},{"no":36,"tier":"r","title":"風呂キャンセルの夜","vid":"fFIcgPEG6_8","ly":"湯気立つ浴室の向こう側で\n疲れた体が誘われる夜\nスマホの画面が眩しくて\nタオルは待機、シャンプーは期待\n風呂キャンセルの連鎖\nまた一日先送り\n決意は何度も繰り返し\n清々しさより怠惰を選ぶ","lk":1,"el":"土","atk":4,"def":5,"sk":11,"hp":10},{"no":37,"tier":"r","title":"ウォッカの波、ラムの風","vid":"ajdOyUPQilc","ly":"Vodka Waves, Rum Winds\nグイグイグイグい、響けこの夜\n音が鳴り響く、魂を揺さぶる\nパーティーナイト、終わらない夢\n今すぐ飛び込め、解き放てこの瞬間！","lk":1,"el":"火","atk":6,"def":0,"sk":9,"hp":10},{"no":38,"tier":"r","title":"透明な部屋","vid":"jyeiDwZqnw8","ly":"「透明な部屋」– Transparent Room\nねぇ、また　息をするのを忘れてた\n鏡の奥で　知らない私が笑ってた\n窓の外、鉛色の空はじっとしていて\nポケットの底　ほどけたストレスが\nわざとらしく　音を立てて　帰るフリをした\nねぇ、みんな　少しずつ役を演じてる\nでも　涙だけは　どうしても隠せないね","el":"水","atk":4,"def":4,"sk":8,"hp":12},{"no":39,"tier":"r","title":"新しい朝のステップ","vid":"r88a4JgPpKc","ly":"Step by step, 静寂を破る朝が来る\n胸の奥で星が目を覚ます\n震える影も味方にして\nHope and dream が静かに呼んでる\n朝露は鏡、窓辺で踊るシルエット\n眠りの街が秘密の呼吸を吐く\nそっと開けたカーテン越しに\n新しい風が髪を揺らした","el":"風","atk":4,"def":2,"sk":12,"hp":5},{"no":40,"tier":"r","title":"迷宮の百年","vid":"H5TbcEsI2tc","ly":"静かにそっと　開くアルバム\n忘れかけてた　夏の匂い\nページの隅に　微笑むあなた\n時の迷宮で　まためぐり逢うの","el":"土","atk":4,"def":4,"sk":8,"hp":11},{"no":41,"tier":"r","title":"なぜなぜの夜に","vid":"V2pQjeOVOQA","ly":"なぜなぜを繰り返して\n夜の闇にとけていく\nWhere the responsibility lies\n叫んでも　もう届かない\n涙の理由（わけ）も知らずに\n彷徨う心だけが残って\nそれでもまだ探してる\n光のほうへ　光のほうへ","lk":1,"el":"水","atk":4,"def":2,"sk":12,"hp":5},{"no":42,"tier":"r","title":"バカで何が悪い？","vid":"grgDvFqNUtg","el":"土","atk":6,"def":1,"sk":10,"hp":10},{"no":43,"tier":"r","title":"バイブス全振り","vid":"-48jKIrO3rQ","ly":"バイブス全振り　爆音でcry (Let it out, let it fly)\n理性ごとぶっ飛ばすアンサー\nこの想い　無様でもいい\n「私がここにいた証、見て！」 (Can you feel me now?)\n濁流の中で　逆らう魚でいろ\n風向きなんて、自分の羽で変えろ","lk":1,"el":"火","atk":6,"def":1,"sk":10,"hp":10},{"no":44,"tier":"r","title":"僕のヒーローアカデミア","vid":"Ni5L6H2V2yw","ly":"ああ、胸の奥で\n眠るような希望が目を覚ます\nClose your eyes and feel it now,\n新しい世界が広がる\n流れる時間に逆らわず\nNow, we step into the moment we’ve been waiting for","lk":1,"el":"火","atk":5,"def":0,"sk":12,"hp":13},{"no":45,"tier":"r","title":"Why Why Night","vid":"LHujv9vNlYg","el":"水","atk":3,"def":2,"sk":7,"hp":10},{"no":46,"tier":"r","title":"Me in the Sea","vid":"_aF7p1U4uLU","el":"水","atk":4,"def":5,"sk":11,"hp":10},{"no":47,"tier":"r","title":"Shoelace","vid":"MCzuhsed8nE","el":"風","atk":3,"def":2,"sk":7,"hp":10},{"no":48,"tier":"r","title":"重MSドム～宇宙の戦士たち～","vid":"kllRymEDl3U","ly":"運命の歯車、静かに回り\n星々の間に、希望の光が射す\nビームの閃き、心を貫いて\nヒートサーベル、灼熱の舞い\n宇宙の深淵、壮絶な交差、\n燃え上がる空、闇を裂いて進む。","lk":1,"el":"火","atk":6,"def":0,"sk":9,"hp":10},{"no":49,"tier":"r","title":"限界の向こう側","vid":"hwBFoG4wDzI","ly":"限界の向こう側\n限界の向こう側\n壁にぶつかり 迷う君\n「ここまでか」 諦めかけた瞬間\n背中を押す風が ふわりと吹く\n限界なんて 幻さ\nひと歩き進めば\n世界は一気に変わる","lk":1,"el":"風","atk":5,"def":0,"sk":12,"hp":13},{"no":50,"tier":"r","title":"シャアザク～赤の鋼鉄～","vid":"Ec40a-1b8ig","el":"火","atk":6,"def":1,"sk":10,"hp":10},{"no":51,"tier":"r","title":"最悪の先","vid":"YG1AQE_jElE","ly":"ざらついた夜（よる）を　ナイフで裂（さ）くように\nざまあみろって　心（こころ）に傷（きず）を刻（きざ）む\nダメだ　ダメだ　千切（ちぎ）れる声（こえ）\n濁（にご）った光（ひかり）　血（ち）の色（いろ）に染（そ）まる","lk":1,"el":"火","atk":4,"def":4,"sk":8,"hp":12},{"no":52,"tier":"r","title":"靴ひも","vid":"F2FC46mQGJs","ly":"遠くで誰か　歌ってる\nあの日と同じ　優しい声が\n胸の奥の扉が開き\n凍ってた未来が　色を取り戻す\n転んでもいい　血が滲んでも\n進め、進め、振り返るな\n心が動いた　それだけで\n明日はここから始まる","lk":1,"el":"風","atk":5,"def":2,"sk":10,"hp":10},{"no":53,"tier":"r","title":"春よ、どうか来て","vid":"5g5kodYTFdM","ly":"遠くに響く春の足音\nこの胸の中で響く音\n寒い風に吹かれても\nひとしずくの温もりを信じて\nまだ見ぬ桜の花を\n夢に描いて待ってる\n涙がこぼれ落ちても\nその先に微笑みが待ってる","lk":1,"el":"風","atk":4,"def":4,"sk":8,"hp":11},{"no":54,"tier":"r","title":"ギャン～赤き独眼～","vid":"5AGGig1Z2TQ","el":"火","atk":5,"def":0,"sk":12,"hp":13},{"no":55,"tier":"r","title":"旅立ち～On the Day of Departure～","vid":"DeCeDqrlWkY","el":"風","atk":4,"def":2,"sk":12,"hp":5},{"no":56,"tier":"n","title":"こたつの中で","vid":"eLYhJt8qZeQ","ly":"ハッピーニューイヤーじゃ足りないよ\n言葉じゃ伝えきれないほど\n君といるだけで　全てが輝く\n新しい年を　一緒に迎えよう\n年明けのこたつで　二人きり\n初日の出、君と見たくて\n白い息が空に舞う頃\n君の手を握った瞬間から","lk":1,"el":"土","atk":3,"def":4,"sk":2,"hp":8},{"no":57,"tier":"n","title":"呪術廻戦 ～ 宿命の戦舞～","vid":"dbjpNxlmtZU","el":"火","atk":5,"def":1,"sk":5,"hp":6},{"no":58,"tier":"n","title":"迷路の中のチーズ","vid":"a9yN_JwRIa0","ly":"迷路の先に光が見える\nチーズを探して歩き続ける\nでもその場所はもう消えていた\nどうして？どうして？\n不安が胸を締めつける","el":"土","atk":4,"def":2,"sk":5,"hp":12},{"no":59,"tier":"n","title":"影の中で","vid":"omWTkpxArbY","ly":"記憶の扉が　音もなく閉じて\n夕暮れの中に　影が溶けてく\nあの日の「誰か」を　忘れた男が\n目を覚ます街角で　ひとり\n過去の嘘と　現在の影が\n交差して　重なり合って\nその瞳が映す　月のひとすじ\nもう何もかも　失っていたけど","lk":1,"el":"水","atk":4,"def":2,"sk":4,"hp":9},{"no":60,"tier":"n","title":"さつまいもタイム","vid":"WwwTL_vllcw","ly":"さつまいも、さつまいも、\n甘さをためて、育つよ。\nみんなで収穫、ワクワク、\n「見つけた！」歓声あがる。","lk":1,"el":"土","atk":4,"def":2,"sk":4,"hp":9},{"no":61,"tier":"n","title":"雪舞う街角 メリークリスマス","vid":"z668fUmWKLQ","ly":"星降る空に 願いをひとつ\n雪の中で輝く 光の輪\n私の夢が きらめいて\n共に描く 明日への道\nMerry Christmas, our hearts unite\nTogether we'll walk towards tomorrow's light","el":"土","atk":4,"def":4,"sk":6,"hp":11},{"no":62,"tier":"n","title":"推しの子 ～雪舞う夜の星屑～","vid":"RG9hGsdtt0s","ly":"雪の降る夜、街灯に隠れて\nアイドルの夢が、現実と交わる\n煌めく舞台、幻想の海\nその微笑み、誰が守るのだろう？","el":"火","atk":5,"def":0,"sk":1,"hp":11},{"no":63,"tier":"n","title":"恵方の夜","vid":"8tpIYMXkrjA","ly":"恵方を向いて　黙って噛みしめる\n七つの願いが　舌の上で踊る\nかんぴょうの長さに　未来を重ねてみたり\n伊達巻の甘さに　昨日を忘れてみたり\n無言の時間　なんだか不思議で\n君が隣にいるだけで　少しだけ笑える\n福を巻き込んだ　この太巻きが\n僕らの明日を結ぶなら　願いを込めるよ","lk":1,"el":"土","atk":3,"def":3,"sk":2,"hp":7},{"no":64,"tier":"n","title":"ホリミヤ～春風に揺れる始まりの歌～","vid":"zERL-jXVo9Q","ly":"あの校舎を二度と振り返らない\nでも心の中で微笑んでくれるのは\nあの日の誓い、君との約束\n今も胸の奥で響き続けてる","lk":1,"el":"風","atk":4,"def":2,"sk":4,"hp":9},{"no":65,"tier":"n","title":"きのこの山～夜の森のきのこたち～","vid":"DEABhEqrGi8","ly":"夜の山に佇む、きのこの山\nチョコレートの傘、隠された秘密\nポキッと折れる音、甘い香り\n誰かが食べ残した、一つの物語\n蛍が舞い、月が照らす\nきのこたちは囁き合う\n「運命は誰かの手の中」\n「それも悪くないさ」","lk":1,"el":"土","atk":3,"def":2,"sk":1,"hp":6},{"no":66,"tier":"n","title":"PRhythm of Fate","vid":"B0HoipAfP1g","el":"火","atk":6,"def":0,"sk":4,"hp":13},{"no":67,"tier":"n","title":"運命の糸","vid":"dkYnxPpdZlQ","ly":"暗殺未遂の影が忍び寄る街角で\n運命の糸は静かに絡まり\n一瞬の静寂の後に\n心臓の鼓動が響く\n冷たい風が背中を押し\n影たちが踊る\n真実と嘘の狭間で\n何が正義か、誰が悪か","lk":1,"el":"火","atk":5,"def":1,"sk":5,"hp":6},{"no":68,"tier":"n","title":"RX-76ボール～鋼鉄の胎動～","vid":"eEJKCGmU740","ly":"回れ プロトタイプ\n未完成の夢を乗せて\n宇宙を駆ける 鋼鉄の胎動\n静かな革命を 誰も気づかない\n試作機の宿命\n完成形には及ばないが\n進化し続ける 私\nボールの名を継ぐ者として","lk":1,"el":"火","atk":5,"def":0,"sk":1,"hp":11},{"no":69,"tier":"n","title":"ミクの夢","vid":"b7Ve8Aj7rUY","ly":"それでも心を震わせる力\n届かないはずの想いが\nSomeone's heartに響くから\n孤独な夜に寄り添う歌\nWith every note, I’ll break the silence,\nHope shines bright, guiding through the dark.","lk":1,"el":"風","atk":3,"def":2,"sk":1,"hp":6},{"no":70,"tier":"n","title":"牛乳の海","vid":"cy20LQSNe0g","ly":"白い液体が夜に溶けて\n床に広がる、淡い花のように\n忘れかけた記憶の隙間に\n君の笑顔が、静かに映る\nあの日の温もりは今もなお\nひび割れたコップの向こう側\n夢の中で君が囁く声が\n「大丈夫、また会えるから」","lk":1,"el":"水","atk":3,"def":3,"sk":2,"hp":7},{"no":71,"tier":"n","title":"BLEACH～黒き刃よ～","vid":"OHKtMeeOYqM","ly":"夜空を駆け抜ける死神の声\nその名は希望の象徴\n\"With strength, we soar, united we fight,\"\n燃え上がる意志、共に進め\n守るべき夢を胸に抱いて\nこの刃が切り開く道を信じて","lk":1,"el":"火","atk":6,"def":0,"sk":4,"hp":13},{"no":72,"tier":"n","title":"アムロレイ～宇宙の果てに響く声～","vid":"3TlagnA-l00","ly":"希望の光が道を照らし\n銀河の彼方に輝く星が\n宇宙世紀を切り裂くその瞬間\nニュータイプの力が未来を切り開く\n「くやしいけど、僕は男だ」","lk":1,"el":"火","atk":5,"def":1,"sk":5,"hp":6},{"no":73,"tier":"n","title":"失われた季節","vid":"1raxdmUgn7k","ly":"照りつける日差し、\nアスファルトが揺れる\n緑の木々は手を伸ばし\n空に向かって\n時計の針は無情に進むのに\n僕の心は、夏の夢の中で迷い続ける\n蝉の声も、どこか遠くに消え\n誰かが秋を奪ったのか","lk":1,"el":"水","atk":2,"def":3,"sk":3,"hp":9},{"no":74,"tier":"n","title":"ずんだもん","vid":"TcFW0RpvvTg","ly":"夢の中でふらふら歩く\n遠くの東北を感じながら\nずんだ餅の魂が　今も息をしてる\nどうしても広めたい　この味を","lk":1,"el":"土","atk":3,"def":2,"sk":3,"hp":7},{"no":75,"tier":"n","title":"ドラえもん～未来の夢～","vid":"WHGkJV1hLtc","ly":"四次元ポケットから\n取り出した未来の夢\nのびたくんの願いを\n叶えるために走るよ\nタケコプターで空を飛び\nどこでもドアで世界を巡る\nタイムマシンで過去を変え\n僕らの明日を紡いでいく","el":"風","atk":3,"def":2,"sk":3,"hp":7},{"no":76,"tier":"n","title":"雑草ヒント","vid":"m5Hh6nMKO0Q","ly":"落書きだらけのメモ帳の端っこに\n赤点よりリアルが光る午後三時\n教室よりもガム踏んだ路地裏が俺のキャンバス\n錆びたフェンス越しの夕焼けが One day becomes a truth\n雑踏の音がノートに混じる\n給食の匂い残る教室で","el":"火","atk":5,"def":0,"sk":1,"hp":11},{"no":77,"tier":"n","title":"シャア専用ズゴック～赤き海の幻影～","vid":"TIigkCUSoOU","el":"火","atk":6,"def":0,"sk":4,"hp":13},{"no":78,"tier":"n","title":"呪術廻戦 ～ 宿命の静舞～","vid":"J-P2yS3wY-U","el":"水","atk":3,"def":4,"sk":2,"hp":8},{"no":79,"tier":"n","title":"Station platform","vid":"4m7-Ua8PKGQ","el":"水","atk":3,"def":2,"sk":1,"hp":6},{"no":80,"tier":"n","title":"NARUTO  ナルト 閃光のカカシ","vid":"sNYRLekN74s","ly":"稲妻の軌跡、空を裂いて、\nカカシは無言で見つめている。\n闇と光の狭間で、\n時はまるで止まったよう。\nその目に映るのは、\n過去の仲間たちの笑顔。","lk":1,"el":"火","atk":5,"def":1,"sk":5,"hp":6},{"no":81,"tier":"n","title":"桜の枝垂れる夜に","vid":"NesKKo6sLi0","ly":"夜空を裂くように、\n時代の闇を抱きしめて、\n胸の奥でひらひら舞い散る\nあの日の約束が、\n儚き光を追いかけて、\nひとひらの花びら、\n手のひらからこぼれ落ちるように、\n舞い上がる想い。","el":"水","atk":4,"def":4,"sk":6,"hp":11},{"no":82,"tier":"n","title":"自分にやさしく","vid":"H60x2kS_eh0","ly":"青空に目を向けて\n小さな幸せ、心に咲かせ\nPerfect’s not what we need,\n完璧じゃなくてもいいから\nEmbrace the day, forgive yourself,\n甘えてもいい、許す勇気で\n明日への希望を育てよう","lk":1,"el":"土","atk":2,"def":3,"sk":3,"hp":9},{"no":83,"tier":"n","title":"ザクII～宇宙の砂漠を行く～","vid":"Xgy4dbX1N_g","ly":"ヒートホーク、振りかざせば、\nジムが散ってゆく、\n問いかける、勝者はいるのか？\nこの世紀の果てまで、\n孤独と戦い続ける。","lk":1,"el":"火","atk":5,"def":0,"sk":1,"hp":11},{"no":84,"tier":"n","title":"ゆるキャン△～焚き火の歌～","vid":"PQnUWvXFiIs","ly":"雪降る夜にキャンプ、焚きびが\nパチパチ音が響く、静寂の中で\n冷たい風が吹くけど、心はあたたかい\nソロキャンプの孤独が、やっぱり心地いい\nでも心の中には、みんながいるよ\nまるでキャンプじょうで、声をかけるように\n白い息が夜空に、消えていくみたい\n凍えた指先で、マシュマロ焼くたび","lk":1,"el":"土","atk":3,"def":4,"sk":2,"hp":8},{"no":85,"tier":"n","title":"現代の将軍","vid":"Qvai9YSXY_s","ly":"Yo, Yo, Urban Kings, the modern shogun\nWe’re here to make a move, like a boss with a sword, yeah!","lk":1,"el":"火","atk":6,"def":0,"sk":4,"hp":13},{"no":86,"tier":"n","title":"三度の恋","vid":"QQL2n7YNkDo","ly":"初めての恋は青空みたいで\n何もかもが輝いて見えたんだ\n無邪気に笑いあった日々の中で\nあの頃の自分、まだ忘れられない\nでもね、恋は波のよう\n優しくも、時には荒くて\n涙が海になる前に\nただ一度だけ、ちゃんと愛したいんだ","lk":1,"el":"水","atk":3,"def":2,"sk":3,"hp":7},{"no":87,"tier":"n","title":"記憶の中で","vid":"Uy8UHWA10so","ly":"ふたりの時間が　静かに過ぎて\n触れ合うことさえ　遠く感じた\n目を閉じれば　あの日の風が\nまだ私を包んでいる\nもう戻れないのに　何を探してるの？","lk":1,"el":"水","atk":3,"def":3,"sk":2,"hp":7},{"no":88,"tier":"n","title":"愛の風が吹くバレンタイン～ヨル～","vid":"MgVxQ0pi-lc","ly":"愛の風が街を包む　バレンタインの朝\n窓を開けると　チョコレートの香りが街を走る\n光る街並みに　君の笑顔を重ねて\n心が弾けるよ　君のことを考えてる\nチョコレートの甘さが　今　君への想いに変わる\nキャンディーに込めたこの気持ち　甘く切なく溶けてゆく","lk":1,"el":"風","atk":4,"def":2,"sk":5,"hp":12},{"no":89,"tier":"n","title":"北風小僧の寒太郎～寒太郎の旅～","vid":"2SF4sITxtho","ly":"北風の旅人、寒太郎よ\n凍てつく街を彷徨う影\n赤く染まった頬に宿る孤独の調べ\nヒュルルンと鳴る風の旋律\n冷たい指先で紡ぐ物語\n雪の結晶に描く夢の跡\n凍える心に灯す温もり\n寒さに震える魂の叫び","lk":1,"el":"水","atk":4,"def":2,"sk":5,"hp":12},{"no":90,"tier":"n","title":"涙の旋律","vid":"b7hE3h_cKUo","ly":"悲しみが火を灯す瞬間\n闇の中で静かに燃える\nFlames that whisper your name\n優しさは今、灰の中に咲く","lk":1,"el":"水","atk":2,"def":3,"sk":3,"hp":9},{"no":91,"tier":"n","title":"春の雪","vid":"a3q1oLkblds","ly":"静寂に包まれて　目を閉じれば\n凍てつく風が頬を撫でる\n温もり求める心の奥で\n無言のうめきが響き渡る\n美しさと痛みが　見え隠れして\n現実（いま）と幻想（ゆめ）の狭間に立つ\n重なる影が心を引き裂き\nどこか遠くで　胸を締め付けるように","lk":1,"el":"水","atk":3,"def":4,"sk":2,"hp":8},{"no":92,"tier":"n","title":"Feathers of Hope","vid":"MWnmvv-CcqU","el":"風","atk":3,"def":3,"sk":2,"hp":7},{"no":93,"tier":"n","title":"The Boat of Words","vid":"G4IL-RNZ3yA","el":"水","atk":4,"def":4,"sk":6,"hp":11},{"no":94,"tier":"n","title":"百年の孤独","vid":"tX6rIYAQx08","ly":"百年の孤独　The Hundred Years of Solitude","el":"水","atk":3,"def":3,"sk":2,"hp":7},{"no":95,"tier":"n","title":"羽ばたきの先に","vid":"LeOJK1oAvbI","ly":"小鳥の羽音が\n夜の闇を照らす\n傷ついた心に\n春の光が差し込む\nその温もりに包まれ\nNew world広がる\n息を呑むその瞬間\nHope is breathing in me","lk":1,"el":"風","atk":5,"def":1,"sk":5,"hp":6},{"no":96,"tier":"n","title":"春のうららに揺れる荒川","vid":"PyQ5EtAT4r8","ly":"荒川の流れに心を溶かし\n儚い花が咲く場所で\n誰かの言葉が響いて\n本当の自分を見つけたい\n春の風が僕を呼び覚まし\n虚構の中で息をして\n遠くの星に手を伸ばし\n真実の扉を開ける時まで","lk":1,"el":"風","atk":4,"def":2,"sk":4,"hp":9},{"no":97,"tier":"n","title":"Neo Universe","vid":"fEpSpiVZ5AE","ly":"うるさいわ！ 常識なんて\n壊せ！ その壁を越えろ！\nFuture's calling, step into the light\nお前の手で世界を動かせ！","lk":1,"el":"風","atk":5,"def":0,"sk":1,"hp":11},{"no":98,"tier":"n","title":"大丈夫、大丈夫、私なら","vid":"3nxYzXwwGG0","ly":"街の灯りが、夜空を照らして\nひとりきりの私、深く息を吸う\n胸の奥で鳴る、鼓動の音だけが\n静かな夜に、響いていくよ\n手のひらに、微かな温もり\n失ったものが、今も胸に残る\nだけど一歩踏み出す、その勇気を\n私は信じて、今を生きてる","lk":1,"el":"風","atk":2,"def":3,"sk":3,"hp":9},{"no":99,"tier":"n","title":"ザクの日！","vid":"AczFqx7-HN8","el":"火","atk":5,"def":1,"sk":5,"hp":6},{"no":100,"tier":"n","title":"幻想の桜夜曲","vid":"DRFp3-1QHJA","ly":"桜の枝垂れる夜に\n星屑の涙が天を裂く\n時代の闇を抱く月影\n胸の奥で舞う花びらの記憶\n約束の蕾、未来へ咲く\n儚き光の蜃気楼を追いかけて\n掌から零れる夢の欠片\n風に乗り、魂の彼方へ","lk":1,"el":"水","atk":2,"def":3,"sk":3,"hp":9},{"no":101,"tier":"n","title":"なぁぜなぁぜ","vid":"rDL7XoAk0D0","ly":"なぁぜなぁぜ、空は青くて\n雲の綿菓子が漂ってる\nなぁぜなぁぜ、風は見えずに\n木々だけが踊り続ける\nなぁぜなぁぜ、時間は流れる\nまるで川の流れが指し示すように\nWhy does time keep moving on?","lk":1,"el":"風","atk":3,"def":2,"sk":1,"hp":6},{"no":102,"tier":"n","title":"雪だるまのチャチャチャ","vid":"vv4Ir0smuhM","ly":"雪だるま作って　チャチャチャ\n目をつけたら今度はダンス　チャチャチャ\n手がかじかむ　でもマイクを握る\nフロウは熱い　アイシクルライク","lk":1,"el":"土","atk":5,"def":1,"sk":5,"hp":6},{"no":103,"tier":"n","title":"歌の地平線","vid":"j8y15PNnQ7k","ly":"響け、歌よ　刃みたいに\n全部背負って　叫ぶだけさ\n涙さえも　武器に変えて\n未来を描け　今、ここで\n心の奥　火花が散る\n生きてる意味、見せてやろうか？\n私は歌う　命ごと\nこれは革命の歌！","lk":1,"el":"火","atk":5,"def":0,"sk":1,"hp":11},{"no":104,"tier":"n","title":"マチルダの声","vid":"0-UmdID0W9o","ly":"月明かりの下で、\nひとしずくの影が揺れる。\n心の深い場所に、\n君の声が響くよ。\n夢の中で見た景色、\n君の笑顔がふっと浮かぶ。\n刹那の輝きが、\n永遠を運んでくる。","lk":1,"el":"水","atk":3,"def":4,"sk":2,"hp":8},{"no":105,"tier":"n","title":"証言（あかし）","vid":"2S7Yrnr9f_0","ly":"意味も答えも置き去りで\n酔いのリズムを重ねた夜\nNeon tears are falling down\n胸の奥　誰にも見えない　あかし","lk":1,"el":"火","atk":4,"def":2,"sk":4,"hp":9},{"no":106,"tier":"n","title":"永遠の花 Eternal Flower花青","vid":"g7mHOeCCSbU","ly":"静かな部屋の窓辺で\n時が止まったみたいに\nふわり香る花束が\n思い出を連れてくる\nあの日の君の笑顔が\nまるで今もここにあるみたい\n指で触れるそのたびに\n心が痛むけど、でも","lk":1,"el":"水","atk":4,"def":4,"sk":6,"hp":11},{"no":107,"tier":"n","title":"ひとりごと","vid":"h2yR2nbs8ZQ","ly":"闇にひとり　立ち尽くし\n足音さえ　消えた世界\n星の破片　照らす道\n迷いの霧が　視界を覆う\n冷えた手のひら　震えて\n前に進むと　影がひとつ\n光を求め　手を伸ばしても\n触れられぬ　空気だけが","el":"水","atk":3,"def":3,"sk":2,"hp":7},{"no":108,"tier":"n","title":"言葉の舟","vid":"K17qxO0ZHCY","ly":"静かな夜　書斎の灯り\n辞書の頁をめくる音\nひとつひとつの言葉が\n小舟となって　漂うよ\nあの日の約束　遠く遠く\n今も心に残る\n言葉がくれる　不思議な力\nそれが私を支えてくれる","lk":1,"el":"水","atk":2,"def":3,"sk":3,"hp":9},{"no":109,"tier":"n","title":"桜舞う空","vid":"xMkyH6qf6mM","ly":"涙がこぼれるその理由（わけ）を\n明日の光に変えてゆく\n夜空に浮かぶ星のように\n未来は僕を照らすんだ\nThe reason tears fall\nWill turn to strength tomorrow\nLike the stars up in the night sky\nI'm chasing the light, don't let me go","lk":1,"el":"風","atk":3,"def":2,"sk":3,"hp":7},{"no":110,"tier":"n","title":"クリスマスの魔法","vid":"VlT4KsO9QBQ","ly":"寂しさに負けないで\n心に灯る小さな希望\n誰かのために生きる勇気\n自分を大切にする強さ\nHold on tight, you’re not alone\nその先に扉が開くから\n新しい世界が待っている\nクリスマスの魔法が","lk":1,"el":"土","atk":4,"def":4,"sk":6,"hp":11},{"no":111,"tier":"n","title":"On Valentine's Night","vid":"7rYulkTTTyI","el":"風","atk":4,"def":2,"sk":5,"hp":12},{"no":112,"tier":"n","title":"Labyrinth Door","vid":"GCAY59xZX24","el":"水","atk":4,"def":2,"sk":4,"hp":9},{"no":113,"tier":"n","title":"The Magic of Christmas","vid":"dtB8E6JyFMk","el":"土","atk":3,"def":3,"sk":2,"hp":7},{"no":114,"tier":"n","title":"優しさの処方","vid":"vg466rsUkeg","ly":"都会の喧騒に埋もれた\n小さな薬局の隅で\n白衣の老人が静かに\n見えない優しさを調合する\n古びた瓶がこぼれる\n淡い光が心に浸る\n深い痛みも、夜の闇も\nこの処方箋で溶けてゆく","lk":1,"el":"土","atk":2,"def":3,"sk":3,"hp":9},{"no":115,"tier":"n","title":"スマホを落としただけで","vid":"iyh6_1xdohE","ly":"Time stands still\n過去と未来が交差する時\nその手に宿る力を感じて","lk":1,"el":"風","atk":4,"def":2,"sk":4,"hp":9},{"no":116,"tier":"n","title":"家の不思議","vid":"sFZO1U3hG2A","ly":"家を出ても\n頭の中はまだ傾いたままで\nでもそれでいいんだ\n新しい景色が見えるから\n新しい景色が見えるから","lk":1,"el":"土","atk":4,"def":2,"sk":5,"hp":12},{"no":117,"tier":"n","title":"パーソナルカラー～色彩の詩～","vid":"mgMjeOIPX0w","ly":"色彩の調和が\n私を包み込む\nイエベの輝き、私の印\n\"Shining bright,\" 笑顔溢れる未来への扉\nまるで花が咲くように、心が躍る","lk":1,"el":"土","atk":4,"def":2,"sk":4,"hp":9},{"no":118,"tier":"n","title":"セミリタイヤの光","vid":"PlbHA30JpWg","ly":"世界は回る 止まらないけど\n君の時計は自由に進む\nNo need to hurry, don’t rush ahead\n君だけのリズムで生きるんだ","lk":1,"el":"風","atk":3,"def":2,"sk":1,"hp":6},{"no":119,"tier":"n","title":"風に舞う桜の道で","vid":"UvUvhfk6NXA","ly":"桜の花びらが舞う中で\n過ぎた日々を背負いながら\nWhat lies ahead, I wonder now\n風とともに歩んで行こう\n君と歩くこの道を\n時を越えてまた会えるから\nLet’s return to that place\n私たちの始まりの場所へ","lk":1,"el":"風","atk":3,"def":2,"sk":3,"hp":7},{"no":120,"tier":"n","title":"ラブライフ～春風に揺れる始まりの歌～","vid":"v27C3TAkkLg","ly":"あの校舎を二度と振り返らない\nでも心の中で微笑んでくれるのは\nあの日の誓い、君との約束\n今も胸の奥で響き続けてる","lk":1,"el":"風","atk":4,"def":2,"sk":5,"hp":12},{"no":121,"tier":"n","title":"旅立ちの日に","vid":"1znhoVmFGDY","ly":"桜舞う春の朝　街がまだ眠る頃\n教室に響く笑い声　小さな幸せ\n窓辺に差し込む光が　瞳を照らして\n最後の授業が終わった　誰もが少しだけ泣いて\nその瞬間、感じたよ　静かな決意が\n涙がこぼれそうで　心の中で叫ぶ","el":"風","atk":3,"def":4,"sk":2,"hp":8},{"no":122,"tier":"n","title":"バレンタインの夜にt","vid":"is-18AKmMJY","ly":"チョコレートが溶けてゆく\n君の名前、指先でそっと辿る\n暗い部屋に響く心の音\n甘い香りが、空気を満たして\n震える手を隠しながら\nこの一歩を踏み出す勇気を\n目と目が合ったその瞬間に\n時が止まったような気がした","el":"風","atk":4,"def":2,"sk":4,"hp":9},{"no":123,"tier":"n","title":"春が来た","vid":"45yUMmXSpv0","ly":"春が来た 空の色が変わる瞬間\n君と見上げた空、広がる未来\n涙がこぼれても、きっと笑顔になる\nどんな風が吹いても、君となら大丈夫","lk":1,"el":"風","atk":6,"def":0,"sk":4,"hp":13},{"no":124,"tier":"n","title":"迷宮の正解","vid":"Mfq2rUl3JmA","ly":"何が正解？それは私の選択\n**“What’s the right way?”**心が折れそうで\n自分の足で進む、たとえそれが遠回りでも\n選んだこの瞬間が、私を形作る","lk":1,"el":"風","atk":3,"def":2,"sk":1,"hp":6},{"no":125,"tier":"n","title":"愛の風が吹くバレンタイン～ロイド～","vid":"Sc8eHHscz6E","ly":"愛の風が街を包む　バレンタインの朝\n窓を開けると　チョコレートの香りが街を走る\n光る街並みに　君の笑顔を重ねて\n心が弾けるよ　君のことを考えてる\nチョコレートの甘さが　今　君への想いに変わる\nキャンディーに込めたこの気持ち　甘く切なく溶けてゆく","lk":1,"el":"風","atk":3,"def":2,"sk":3,"hp":7},{"no":126,"tier":"n","title":"駅のホーム","vid":"DdMpvxV8EHk","ly":"Station platform\n駅のホームに立つ君\n風に舞う髪が、時の流れを物語る\nポケットの中で錆びついた切符が\n過ぎ去りし日々を静かに映し出す\n隣には見知らぬ男\n黒いスーツ、緑のネクタイ\n銀色のアタッシュケースを握りしめ","lk":1,"el":"水","atk":3,"def":4,"sk":2,"hp":8},{"no":127,"tier":"n","title":"In the shadows","vid":"IdnqFnEDMts","el":"火","atk":3,"def":2,"sk":1,"hp":6},{"no":128,"tier":"n","title":"春の足音","vid":"PH06NzNbgTU","ly":"春の陽気に包まれて\n探し物は宝物\n山の恵み、君のぬくもり\n何気ない日常が愛しい","lk":1,"el":"土","atk":3,"def":2,"sk":1,"hp":6},{"no":129,"tier":"n","title":"夜の舟","vid":"pAUq_7bCbV8","el":"水","atk":4,"def":4,"sk":6,"hp":11},{"no":130,"tier":"n","title":"Eight Million Gods","vid":"-aArJ1Ms9V8","el":"火","atk":6,"def":0,"sk":4,"hp":13},{"no":131,"tier":"n","title":"海の中の私","vid":"Ee0q3vgKxlw","el":"水","atk":3,"def":3,"sk":2,"hp":7},{"no":132,"tier":"n","title":"ねむい朝","vid":"OCKJ-qV9a8o","ly":"あぁ、今日は何もしたくない\n静かな空気に包まれて\n焦らずに　ただ流れてく\n心地よいこの瞬間を感じて\n朝が差し込んで　目を覚ますけど\n何もしたくない　ただ寝ていたい\nぼんやりと過ぎていく時間に\n身を任せて　まだ布団の中","el":"土","atk":3,"def":4,"sk":2,"hp":8},{"no":133,"tier":"n","title":"赤鬼の涙","vid":"rmqo2KrR6qY","ly":"赤鬼の涙が　冷たい風に溶ける\n夜の闇が深く　豆が弾ける音\nサッと走る　雪の匂いを引き連れて\nあの日の笑顔が　胸を締め付ける\n青鬼が吐いた　優しさの裏側\n人間の嘘が　その傷を抉る\n瞬きの間に　心が割れて\n孤独が沈む　鬼の瞳の奥","lk":1,"el":"水","atk":2,"def":3,"sk":3,"hp":9},{"no":134,"tier":"n","title":"エルメスの舞","vid":"-dxXdbDLXks","ly":"ビットが描く軌跡、\n遠く敵を討つ矢。\nNew battle begins,\nニュータイプの力示す。","lk":1,"el":"火","atk":5,"def":1,"sk":5,"hp":6},{"no":135,"tier":"n","title":"Three Loves","vid":"yGK1CaypsoA","el":"水","atk":3,"def":2,"sk":1,"hp":6},{"no":136,"tier":"n","title":"Vodka Waves, Rum Winds","vid":"EIUvxSAd74Y","el":"火","atk":5,"def":0,"sk":1,"hp":11},{"no":137,"tier":"n","title":"手を洗う物語","vid":"vst2tgBFQBk","ly":"孤独な指が交わす\n言葉にならない約束\n手のひらに宿る小さな命\n希望を洗い流すために\nこの水が、すべてを越えて\n心の中に広がる世界を変えていく","lk":1,"el":"土","atk":4,"def":4,"sk":6,"hp":11},{"no":138,"tier":"n","title":"新しい扉～新生活の始まり～","vid":"t-LQGCBMja8","el":"風","atk":5,"def":1,"sk":5,"hp":6},{"no":139,"tier":"n","title":"吉野の桜~SAKURA~","vid":"wCzyeOtej8o","ly":"桜の花よ 風に舞って\n心に残るあの日の香り\n儚いけれど とわに咲く\nよしの、里の 思い出の花","lk":1,"el":"風","atk":4,"def":4,"sk":6,"hp":11},{"no":140,"tier":"n","title":"シンプルな幸せ","vid":"z_JKOQN6Wig","ly":"心の隙間に　光が差し込む\nHyggeの温もり　優しく包まれて\nろうそくの炎　ゆらめく夜の中\nゆったり流れる　時間の流れに","lk":1,"el":"土","atk":3,"def":3,"sk":2,"hp":7},{"no":141,"tier":"n","title":"Spring, please come","vid":"M9NyB3N0pN8","el":"風","atk":3,"def":3,"sk":2,"hp":7},{"no":142,"tier":"n","title":"甘美な夜","vid":"sJze9l3w_oc","ly":"真夜中の街角に\nひっそり佇む無人の店\n扉を開けば、そこは\n甘い香りの夢の国\n百の誘惑が並ぶガラスケース\n匠の技が輝く逸品たち\nブリュレドーナツのカリカリ音が\n静かに夜の空気に溶けてゆく","lk":1,"el":"土","atk":3,"def":2,"sk":3,"hp":7},{"no":143,"tier":"n","title":"レオン","vid":"euE9lqDutD4","ly":"レオン、夜の街を歩く\n影に隠れた声がする\nひび割れた路面に映る\n俺の瞳の中の世界\n誰もが過去を抱えて\nそれを忘れようとするけれど\n胸の中の重さがまだ\n冷えた風とともに響く","el":"火","atk":3,"def":2,"sk":3,"hp":7},{"no":144,"tier":"n","title":"バレエコアの舞台","vid":"PG4HvCs3Hoc","ly":"華麗に舞い踊る、星の海原\nシルクの風、心を解き放つ\nBlue melody, 夢を描いて\n今、バレエコアで、私を魅了して！\nDance with me, feel the rhythm tonight!","lk":1,"el":"風","atk":5,"def":0,"sk":1,"hp":11},{"no":145,"tier":"n","title":"スライム～青いしずく～","vid":"5QfNplLD5ME","ly":"青く揺れるあの体が\n水面に映る幻想のよう\n冷たくて優しく包み込む\n跳ねるたび変わるその形\n流れる水のように\n指先に絡みつく感触\nほんのりひんやり感じながら\n強さを隠したしなやかな舞い","lk":1,"el":"水","atk":3,"def":4,"sk":2,"hp":8},{"no":146,"tier":"n","title":"Gのレコンギスタ～光の粒～宇宙編～","vid":"poL7MrUemks","ly":"レコンギスタ、その名は希望\nOpen the door to a new world bright\n新世界の夜明け、瞳に映る\n若き魂が今、鼓動を打つ\n(Repeat)\nレコンギスタ、その名は希望\nOpen the door to a new world bright\n未来を照らせ、共に歩もう","lk":1,"el":"風","atk":6,"def":0,"sk":4,"hp":13},{"no":147,"tier":"n","title":"シャインマスカットボンボン","vid":"m6S8YBAl-F4","ly":"君と手を繋ぎ、揺れる心\nシャインマスカットボンボンのように\n甘く弾ける余韻が胸に響く\nこの瞬間を永遠に感じたい","lk":1,"el":"土","atk":4,"def":2,"sk":5,"hp":12},{"no":148,"tier":"n","title":"推し活と私の夜","vid":"0nil-BghE7A","ly":"目を閉じれば、浮かぶあなたの姿\nこの想いは、どんな壁も越えて\n推し活という、小さな奇跡\nあなたがいるから、私は強くなれる","lk":1,"el":"土","atk":4,"def":2,"sk":4,"hp":9},{"no":149,"tier":"n","title":"月夜の街角","vid":"YKqhNfk7dnI","ly":"「月夜の街角」\n月光が染み込む夜の街角\n十五夜の影が浮かび上がる\n猫の瞳が夜の中で煌めく\n時計の針が囁く、止まったままの静けさ\n空を見上げれば、笑う月の輪郭\nどこか遠くから、三味線の呪文\n縁側で呑む老人のぼやきが","lk":1,"el":"水","atk":3,"def":2,"sk":3,"hp":7},{"no":150,"tier":"n","title":"クリスマスの夜に","vid":"682y0U5MsYM","ly":"クリスマスの夜　ひとり窓辺で\n街を包む鐘の音が　胸に響く\n灯りが揺れる　ガラス越しに\nあの日あなたと　見上げた星空が浮かぶ\n白い息を　ひとひら　空へ\n冷たい風が　頬を撫でるけど\n歩幅を合わせて　あなたと歩いた\nあの道の遠くから　声が聞こえる","lk":1,"el":"水","atk":4,"def":4,"sk":6,"hp":11},{"no":151,"tier":"n","title":"言えなかった言葉","vid":"0pnZb3rcy90","ly":"どうすればよかったの？\nThe words I couldn’t say,\nLike tears that fall and fade away,\n消えていく君の背中\n駅のホームに佇んで\nStanding at the station,\n手を伸ばしても届かない\nReaching out, but I can’t touch","lk":1,"el":"水","atk":3,"def":3,"sk":2,"hp":7},{"no":152,"tier":"n","title":"月下美人","vid":"fmgkpgZbduc","ly":"手を伸ばしても触れられず\n花は朝の光に消えてしまうけれど\n僕らは歩み続ける\n月下美人のように","lk":1,"el":"水","atk":2,"def":3,"sk":3,"hp":9},{"no":153,"tier":"n","title":"#クイックの日","vid":"ZbKD28YqxYk","ly":"セールの棚で迷い込んで\n君と二人、冒険の始まり\nChoosing treasures, we’re lost in time\n君の笑顔、まるで星のよう\nこの瞬間が、永遠に続くように","lk":1,"el":"土","atk":5,"def":0,"sk":1,"hp":11},{"no":154,"tier":"n","title":"夜勤明けの静けさ","vid":"-owX3PyWhl4","el":"水","atk":3,"def":4,"sk":2,"hp":8},{"no":155,"tier":"n","title":"Gのレコンギスタ～光の粒～地上編～","vid":"kj5GHmA1tq8","ly":"レコンギスタ、その名は希望\nOpen the door to a new world bright\n新世界の夜明け、瞳に映る\n若き魂が今、鼓動を打つ\n(Repeat)\nレコンギスタ、その名は希望\nOpen the door to a new world bright\n未来を照らせ、共に歩もう","lk":1,"el":"土","atk":3,"def":2,"sk":1,"hp":6},{"no":156,"tier":"n","title":"うまい棒のメロディ","vid":"a3UYpTk08w0","el":"土","atk":6,"def":0,"sk":4,"hp":13},{"no":157,"tier":"n","title":"面倒だ信じてしまおwikipedia","vid":"Bi3z0dyM-Tc","ly":"クリックひとつで新しい扉\n疑問符が感嘆符に変わる瞬間\nDive into the sea of knowledge,\nリンクの糸を辿って行こう","lk":1,"el":"風","atk":4,"def":2,"sk":5,"hp":12},{"no":158,"tier":"n","title":"けいおん～春風に揺れる始まりの歌～","vid":"ZjCwkIji_8o","ly":"あの校舎を二度と振り返らない\nでも心の中で微笑んでくれるのは\nあの日の誓い、君との約束\n今も胸の奥で響き続けてる","lk":1,"el":"風","atk":4,"def":2,"sk":4,"hp":9},{"no":159,"tier":"n","title":"ボール～鋼鉄の胎動～","vid":"MqyPS-0T3tU","el":"火","atk":6,"def":0,"sk":4,"hp":13},{"no":160,"tier":"n","title":"鬼丸国綱","vid":"U2dImGGtOGA","ly":"刃に宿る鬼の魂\nSlashing through the night, a comet's flight\n北条の夢路に　現れし小鬼\n悩ましき夜々　霧の中に","lk":1,"el":"火","atk":5,"def":1,"sk":5,"hp":6},{"no":161,"tier":"n","title":"どんぐりころころ～どんぐりのたび～","vid":"UEXSdU-sWsQ","ly":"秋の森に　落ち葉が舞う\nポトリと音が　小さく響く\n丸い茶色の　宝物\nどんぐりたちの　冒険が始まる\n風に乗って　ふわりと舞う\n木の枝から　身を投げるよ\n広がる空に　夢を乗せて\n大地に根を　しっかり下ろし","lk":1,"el":"土","atk":3,"def":2,"sk":3,"hp":7},{"no":162,"tier":"n","title":"コスモスの風","vid":"xcRf7OsQ2S8","ly":"秋風に揺れる、淡紅色の花びら\n儚さと強さ、同時に纏って\n大地に根を張り、空を見上げる\n小さな宇宙が、心を映す\n揺らめく茎に、希望の軌跡\n明日への道標、静かに指し示す\n「乙女の真心」花言葉\n純粋な想いが、風に乗って","lk":1,"el":"風","atk":2,"def":3,"sk":3,"hp":9},{"no":163,"tier":"n","title":"雪降る街角","vid":"boI9nXnVowU","ly":"あなたと過ごすこの時間\n世界中で一番大切だから\n何もいらない　ただこの手を握りしめて\nふたりだけの奇跡\nIn this moment, we are together,\n雪の夜に誓う　永遠の愛の歌","lk":1,"el":"土","atk":2,"def":3,"sk":3,"hp":9},{"no":164,"tier":"n","title":"雪夜の叫び","vid":"A0r5bd5RebM","ly":"ジングル ジングル　鳴り響け\n胸の奥まで届いて　揺らしてよ\nベル ベル　響かせて\n凍る心を　溶かしてみせて\n氷のような沈黙を裂いて。","lk":1,"el":"火","atk":5,"def":0,"sk":1,"hp":11},{"no":165,"tier":"n","title":"もみの木の詩","vid":"t4hg--pub00","ly":"もみの木の針が刺すような夜\n街灯の影に囁く孤独な魂\n冷えた風は古びた手紙のよう\n過ぎ去りし日々の香りを運ぶ\n緑の枝に絡む赤い糸の運命\n命の細い線、引かれた軌跡\n暗闇に咲いた夢の花弁が\nひとひらひとひら、地に落ちてゆく","lk":1,"el":"水","atk":4,"def":4,"sk":6,"hp":11},{"no":166,"tier":"n","title":"銀河鉄道999 ～星空の駅～","vid":"5QAa8YC7jXY","ly":"銀河鉄道は、時を超えて\n999の車両、それぞれの物語\nOur journey has just begun,\n星々の間に、夢を乗せて\n星空の駅で、切符を手に\n夜の静寂に、心が躍る\n窓の外には、無限の宇宙\n流れ星たちが、囁きかける","lk":1,"el":"風","atk":3,"def":2,"sk":1,"hp":6},{"no":167,"tier":"n","title":"リップ解禁～解き放たれた赤～","vid":"Pe_pw4zisn4","ly":"リップの色は　私だけの宝石\n誰にも奪えない　私という存在\n解禁の朝　街が目覚める音\n唇の色で　語る千の物語\n\"This color’s my gem, I’m shining on my own,\nWith every shade, I’m telling stories unknown.\"","lk":1,"el":"火","atk":6,"def":0,"sk":4,"hp":13},{"no":168,"tier":"n","title":"仮面の中の真実","vid":"GJUN_AZvGVo","ly":"拍手と歓声の渦の中で、\nピエロは微笑み続ける。\nUnder the mask, the truth remains,\n仮面の下に秘めた真実を、\n誰も見ることはできない。\n虚ろな笑みの舞台で、\n彼の心は孤独に沈む。","lk":1,"el":"火","atk":5,"def":1,"sk":5,"hp":6},{"no":169,"tier":"n","title":"月が導く異世界道中～スーパームーンの夜に～","vid":"kqeHAWwHxNI","ly":"ねえ、「大丈夫だ」って言って\n嘘みたいに月が強く、強く輝いているから\n\"Don't worry,\" the moon whispers to me,\n月の腕が、声が、背中に寄り添う\n私の乾いた地面を、銀色の雨が打つ\nその音が心に響き、思い出がよみがえる。","lk":1,"el":"水","atk":4,"def":2,"sk":5,"hp":12},{"no":170,"tier":"n","title":"雪降る街角～バラード～","vid":"3gdy2KNbNc0","ly":"あなたと過ごすこの時間\n世界中で一番大切だから\n何もいらない　ただこの手を握りしめて\nふたりだけの奇跡\nIn this moment, we are together,\n雪の夜に誓う　永遠の愛の歌","lk":1,"el":"土","atk":3,"def":4,"sk":2,"hp":8},{"no":171,"tier":"n","title":"言葉の刃","vid":"WTABa1lU_PY","ly":"静かな朝、コーヒーの香り\n心を溶かすその瞬間\nスマホを開ければ、荒れたSNS\nディスる言葉が、私を攻撃する\n小さな刃、心を切り裂く\n誰かの笑顔も夢も、全部がターゲット\n快感に溺れる、指先が止まらない\nでも、ここでふと気づくの","lk":1,"el":"火","atk":5,"def":0,"sk":1,"hp":11},{"no":172,"tier":"n","title":"ハートの秘密","vid":"zMAp1uzefuw","ly":"Heart of mine, deep inside, a secret I can't confide\n心の奥に隠した想い\n言葉にできず揺れる心\n両手で作る小さなハート\nその中に詰めた秘密\n(Interlude)","lk":1,"el":"風","atk":3,"def":2,"sk":3,"hp":7},{"no":173,"tier":"n","title":"大統領の椅子","vid":"2fYx0Rk5rjw","ly":"大統領の椅子、揺れる思い\nHope shines bright, 暗闇を照らせ\n誓いの言葉、胸に刻んで\nDemocracy's heartbeat, 響け、未来へ","lk":1,"el":"火","atk":6,"def":0,"sk":4,"hp":13},{"no":174,"tier":"n","title":"The President's Chair","vid":"8FM6Pdp_SGk","el":"火","atk":4,"def":2,"sk":5,"hp":12},{"no":0,"tier":"secret","title":"水槽の中で（グリちゃんとケイトちゃんの歌）","vid":"sRKZFpuJmJg","ly":"水槽の中で踊る君とケイト\n流れる音に心が揺れる\n透明な壁越しに交わす視線\nグッピーたちの世界は　夢のように広がる\n小さな命の鼓動　水面が震える\n君の指先が触れるたび　波紋が広がる\nガラス越しの景色は　いつだって儚くて\nそれでも二人で見つめてる　小さな宇宙","lk":1,"el":"水","atk":4,"def":4,"sk":19,"hp":12},{"no":1,"tier":"secret","title":"スーパームーンの夜に","vid":"a6oC7kRn-Q4","ly":"ねえ、「大丈夫だ」って言って\n嘘みたいに月が強く、強く輝いているから\n\"Don't worry,\" the moon whispers to me,\n月の腕が、声が、背中に寄り添う\n私の乾いた地面を、銀色の雨が打つ\nその音が心に響き、思い出がよみがえる。","lk":1,"kira":1,"el":"水","atk":4,"def":5,"sk":21,"hp":12},{"no":2,"tier":"secret","title":"ジムのうた","vid":"f2NpP6DPPYo","ly":"宇宙（そら）に輝く 鋼の戦士たち\nジムと呼ばれる 仲間たちの\n連邦の希望 背負って立つよ\n数多の戦場 命懸けで\nビーム・スプレーガン 握りしめて\n赤く光るビームサーベル 振り上げ\n大地を駆け 宙（そら）を舞う\n平和を守る 使命（しごと）さ","kira":1,"el":"火","atk":6,"def":1,"sk":20,"hp":12},{"no":3,"tier":"secret","title":"グッバイ宣言〜忖度なんかいらない〜","vid":"PgrEpUynzHI","ly":"自分の心に正直に\n周りの目なんか気にしない\n私は私らしく生きるの言いたいことを言わせて\nやりたいことをやらせて\n誰かの期待に応えるより\n自分の夢を追いかけたい","lk":1,"kira":1,"el":"火","atk":6,"def":1,"sk":20,"hp":12},{"no":4,"tier":"secret","title":"ボタニカルな風の歌","vid":"kwMT2vcZNxo","ly":"緑の葉が揺れる午後\n窓辺に座り、遠く見つめる\nハーブの香りがふわり、漂って\n夏の記憶、呼び覚ますよ\n鉢植えのバジル、日差し浴びて\n静かに成長、優しい時を刻む\n友達の鼠、今頃どうしてるかな\n植物に囲まれて、きっと笑ってる","lk":1,"kira":1,"el":"土","atk":4,"def":5,"sk":21,"hp":12},{"no":5,"tier":"secret","title":"鉄の花束","vid":"aZFA-zR9YMg","ly":"錆びた街の隙間に　祈りが静かに落ちていく\n壊れたネオンの灯が　夜を溶かし流す\n誰かの夢を踏みつけて　僕らは今日を歩く\n靴底に残る砂と血の匂い\n血のように赤い夕陽が　ビルの谷間に沈む\n手を繋いだ幻のような温もり\n笑ってた君の顔だけが　やけに遠く揺れて消える\n冷たい風が頬を裂く","lk":1,"kira":1,"el":"水","atk":4,"def":2,"sk":22,"hp":12},{"no":6,"tier":"secret","title":"星屑の巡礼","vid":"S_6a9NdXjUQ","kira":1,"el":"風","atk":4,"def":2,"sk":22,"hp":12},{"no":9,"tier":"secret","title":"夜の手","vid":"UR-MPm6u14s","ly":"夜の手が　背中をなでて\n街灯の下　煙草ふかす\nあの娘の肩が　少しだけ濡れて\n「エロいな」って　言えないまま\nカッコつけた　その一言で\nまたひとつ　嘘をついた\n電車の窓に　映る俺の顔\n疲れてるな　でもまあ","kira":1,"el":"水","atk":4,"def":3,"sk":18,"hp":12},{"no":10,"tier":"secret","title":"卒業の朝に","vid":"ioI25tY1Phs","ly":"君の涙が見えたその時\n僕も同じように涙が溢れた\n「ありがとう」じゃ足りないけど\nそのすべてを胸に抱いて\n「さよなら」を口にしても\nそれは新しい始まりだから\n手を取り合って歩こう\n君の夢、僕も信じてる","lk":1,"kira":1,"el":"土","atk":4,"def":4,"sk":19,"hp":12},{"no":11,"tier":"secret","title":"希望の羽根","vid":"SRCVyk7L7RY","ly":"弁当箱に詰めた自然の恵み\n小鳥の翼に力を与える\nアロマの香りが包み込んで\n心を癒す、優しい旋律\n孤独と差別の中で息をひそめ\n暗闇の中で感じていた\nでも今、心の中で見つけた光\nその先に広がる世界へ","lk":1,"kira":1,"el":"風","atk":4,"def":4,"sk":19,"hp":12},{"no":13,"tier":"secret","title":"Snow drop","vid":"qSJjnkicG_Y","kira":1,"el":"土","atk":4,"def":3,"sk":18,"hp":12}];</script>
+<script>const GSK={"1":{"n":"はげまし","m":"keep","l":"毎ターン","t":"場の味方全員の攻+1"},"2":{"n":"まもりび","m":"keep","l":"毎ターン","t":"場の味方全員の守+1"},"3":{"n":"いやし","m":"keep","l":"毎ターン","t":"毎ターンライフ+2"},"4":{"n":"いっぱつ","m":"use","l":"使った時","t":"相手に5ダメージ"},"5":{"n":"かわす","m":"keep","l":"毎ターン","t":"半分の確率で攻撃をかわす"},"6":{"n":"ひるみ","m":"use","l":"使った時","t":"相手の場の全員の攻-1"},"7":{"n":"するどい","m":"keep","l":"毎ターン","t":"この札の攻+2"},"8":{"n":"かためる","m":"keep","l":"毎ターン","t":"この札の守+3"},"9":{"n":"ちからこぶ","m":"use","l":"使った時","t":"場の味方全員の攻+3"},"10":{"n":"おおいやし","m":"use","l":"使った時","t":"ライフを7回復"},"11":{"n":"かばう","m":"use","l":"使った時","t":"相手の攻撃をこの札が受ける"},"12":{"n":"ささえ","m":"keep","l":"毎ターン","t":"毎ターン受けるダメージ-2"},"13":{"n":"ねらいうち","m":"use","l":"使った時","t":"攻+4・守0（このターン）"},"14":{"n":"かまえ","m":"use","l":"使った時","t":"守が2倍・後手になる"},"15":{"n":"はんげき","m":"use","l":"使った時","t":"受けたダメージの半分を返す"},"16":{"n":"みがわり","m":"once","l":"必殺技","t":"攻撃を100%かわす"},"17":{"n":"ふんばり","m":"once","l":"必殺技","t":"やられてもライフ5で残る"},"18":{"n":"にばい","m":"once","l":"必殺技","t":"味方全員の攻が2倍"},"19":{"n":"だいかいふく","m":"once","l":"必殺技","t":"ライフを12回復"},"20":{"n":"せんしゅ","m":"once","l":"必殺技","t":"必ず先手を取る"},"21":{"n":"とどめ","m":"once","l":"必殺技","t":"相手に9ダメージ"},"22":{"n":"ひかり","m":"use","l":"使った時","t":"ライフ+4・味方全員の攻+1"}};</script>
+<script>
+(() => {
+  'use strict';
+  // 記録はこの端末のブラウザの中だけに置く（サーバーへは送らない）
+  const DBG = /[?&]debug=1(&|$)/.test(location.search);   // 見本用のボタン・試験用の合図は ?debug=1 の時だけ
+  const KEY = 'fabas_gacha_sample_v6';   // 札を外して番号が変わったので、保存は新しく始める
+  const TIER = {
+    ssr:    {label: 'SSR',       star: '★★★', shout: 'SSR！！'},
+    r:      {label: 'SR',         star: '★★',   shout: 'SR！'},
+    n:      {label: 'R',     star: '★',     shout: ''},
+    secret: {label: 'SSSR', star: '？？？', shout: 'SSSR！！'}
+  };
+  const ORDER = ['ssr', 'r', 'n', 'secret'];
+  const NUMBERED = SONGS.filter(x => x.tier !== 'secret').length;   // 番号つきの枚数（シークレットを除く）
+  const $ = s => document.querySelector(s);
+  // 動きを減らす設定の人には待ち時間も短くする
+  const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 60) : ms));
+  const rnd = n => Math.floor(Math.random() * n);
+  const thumb = v => 'https://i.ytimg.com/vi/' + encodeURIComponent(v) + '/mqdefault.jpg';
+
+  let state = {owned: [], style: 'machine', sound: true, bgm: true, day: '', used: 0, streak: 0, bonus: 0, off: 0, win: 0, winpend: 0};   // win=今日、対戦の勝ちでもらった回数／winpend=ゲームが預けた、まだ数えていない回数
+  const LIMIT = 3;   // 1日に引ける回数（変える時はこの数字だけ）
+  const cells = [];
+  let busy = false, pendingComplete = false, pendingToast = '';
+
+  // 保存が使えない環境（プライベート表示など）でもページは動かす
+  function load() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s && Array.isArray(s.owned)) {
+        state.owned = s.owned.filter(i => Number.isInteger(i) && i >= 0 && i < SONGS.length);
+        if (s.style === 'reel' || s.style === 'machine') state.style = s.style;
+        state.sound = s.sound !== false;
+        state.bgm = s.bgm !== false;
+        if (typeof s.day === 'string') state.day = s.day;
+        if (Number.isInteger(s.used) && s.used >= 0) state.used = s.used;
+        ['streak', 'bonus', 'off', 'win', 'winpend'].forEach(k => { if (Number.isInteger(s[k]) && s[k] >= 0) state[k] = s[k]; });
+      }
+    } catch (e) { /* 読めない時は空の図鑑から始める */ }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 保存できなくても続ける */ }
+  }
+  // ---- 1日の回数（日付が変わったら戻す。日付はその人の端末の時計） ----
+  function today() {
+    const d = new Date(Date.now() + (state.off || 0) * 86400000);   // off は試験用の「次の日にする」
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function dayNum(str) { const p = str.split('-').map(Number); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 86400000); }
+  // おまけ3: ゲームで勝つと、ゲームが保存場所に winpend を1つ足す。ここで受け取って今日の分に足す（1日3回まで・受け取ったら0に戻す）
+  function pullWin() {
+    let p = 0;
+    try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Number.isInteger(s.winpend) && s.winpend > 0) p = s.winpend; } catch (e) { /* 読めない時は何もしない */ }
+    if (!p) return;
+    const add = Math.max(0, Math.min(p, 3 - (state.win || 0)));
+    state.win = (state.win || 0) + add;
+    state.winpend = 0;
+    if (add) pendingToast = '対戦に勝ったので、ガチャを' + add + '回おまけで回せます';
+    save();
+  }
+  function leftToday() {
+    const now = today();
+    if (state.day !== now) {
+      // 日付が変わった: 回数を戻し、続けて来た日数を数える（1日あいたら1日目からやり直し）
+      const cont = !!state.day && dayNum(now) - dayNum(state.day) === 1;
+      state.streak = cont ? (state.streak || 0) + 1 : 1;
+      state.day = now;
+      state.used = 0;
+      state.bonus = (state.streak % 3 === 0) ? 1 : 0;   // おまけ1: 3日続けて来るたびに1回
+      state.win = 0;                                    // 日がかわったので、対戦の勝ちの分も数え直す
+      if (state.bonus) pendingToast = '3日続けて来てくれたので、今日は1回おまけです';
+      save();
+    }
+    pullWin();
+    return Math.max(0, LIMIT + (state.bonus || 0) + (state.win || 0) - (state.used || 0));
+  }
+  function paintLeft() {
+    const n = leftToday(), el = $('#left'), done = state.owned.length >= SONGS.length;
+    el.textContent = '';
+    if (done) { el.textContent = '全部そろいました！'; }
+    else if (n === 0) { el.textContent = '今日の分は引き終わりました。また明日どうぞ。'; }
+    else {
+      el.appendChild(document.createTextNode('今日はあと'));
+      const b = document.createElement('b'); b.textContent = String(n); el.appendChild(b);
+      el.appendChild(document.createTextNode('回'));
+    }
+    $('#btn-draw').disabled = busy || (n === 0 && !done);
+    $('#streak').textContent = '続けて ' + (state.streak || 1) + '日目　｜　おまけ: 3日続けて来ると1回・図鑑10枚ごとに1回・対戦に勝つと1回';
+    if (pendingToast) { toast(pendingToast); pendingToast = ''; }
+  }
+
+  // ---- 音（ファイルを使わず、その場で鳴らす） ----
+  let ac = null, audioErr = '';
+  function tone(freq, dur, when, type, vol) {
+    if (!state.sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + (when || 0);
+      o.type = type || 'triangle';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(vol || 0.16, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    } catch (e) { audioErr = String(e); }   // 鳴らせない端末では無音で続ける
+  }
+  const tick = f => tone(f, 0.05, 0, 'square', 0.07);
+  const poron = () => { tone(784, 0.18); tone(1047, 0.25, 0.12); };
+  // 高さが動く音（ヒュッ・コロン）
+  function sweep(f1, f2, dur, when, type, vol) {
+    if (!state.sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + (when || 0);
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(f1, t0);
+      o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+      g.gain.setValueAtTime(vol || 0.12, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t0); o.stop(t0 + dur + 0.02);
+    } catch (e) { audioErr = String(e); }   // 鳴らせない端末では無音で続ける
+  }
+  // ザッ・カラッという雑音の粒（太鼓やカプセルの音のもと）
+  let noiseBuf = null;
+  function noise(dur, when, freq, q, vol, kind) {
+    if (!state.sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (!noiseBuf) {
+        noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+        const d = noiseBuf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), t0 = ac.currentTime + (when || 0);
+      src.buffer = noiseBuf;
+      f.type = kind || 'bandpass'; f.frequency.value = freq; f.Q.value = q || 1;
+      g.gain.setValueAtTime(vol, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(f); f.connect(g); g.connect(ac.destination);
+      src.start(t0, Math.random() * 0.5, dur + 0.05);
+    } catch (e) { audioErr = String(e); }   // 鳴らせない端末では無音で続ける
+  }
+  // 場面ごとの音
+  const sStart = () => { noise(0.05, 0, 2500, 2, 0.28); tone(220, 0.08, 0.02, 'square', 0.08); sweep(300, 900, 0.18, 0.06, 'triangle', 0.14); };   // 回し始め「カチャッ」
+  const sCrank = k => { noise(0.04, 0, 1800 + (k % 3) * 400, 3, 0.2); tone((160 + k * 22) * (0.96 + Math.random() * 0.08), 0.06, 0, 'square', 0.07); if (k === 0) sweep(200, 620, 1.1, 0, 'triangle', 0.05); };                         // 回している間「ガラ、ガラ」
+  const sRattle = () => { for (let j = 0; j < 3; j++) noise(0.03, j * 0.035 + Math.random() * 0.01, 3000 + Math.random() * 2500, 6, 0.12); };       // 中の玉がぶつかる「カラカラ」
+  const sDrop = () => { [0, 0.11, 0.2, 0.27].forEach((w, j) => sweep(700 - j * 90, 420 - j * 60, 0.07, w, 'sine', 0.18)); tone(988, 0.25, 0.36, 'triangle', 0.15); };  // 玉が出る「コロコロ、ポン」
+  const sShake = k => { tone(k % 2 ? 520 : 440, 0.07, 0, 'triangle', 0.11); noise(0.03, 0, 4000, 5, 0.07); };                                       // 玉がゆれる
+  const sOpen = () => { noise(0.09, 0, 1200, 0.8, 0.32); sweep(500, 1600, 0.12, 0.01, 'square', 0.07); };                                           // 玉が割れる「パカッ」
+  const sRoll = k => { noise(0.03, 0, 2600, 4, 0.2); tone((880 + (k % 2) * 220) * (0.97 + Math.random() * 0.06), 0.035, 0, 'triangle', 0.13); if (k === 0) sweep(180, 520, 3.6, 0, 'sine', 0.05); };                                      // 「ドゥルルル」（小太鼓）
+  const sStop = () => { noise(0.5, 0, 6000, 0.7, 0.18, 'highpass'); tone(196, 0.3, 0, 'sawtooth', 0.08); tone(392, 0.3, 0, 'triangle', 0.11); };    // 止まる「ジャン」
+  // 回している間の、緊張を高める音楽（鼓動がだんだん速くなり、細かくふるえる音が少しずつ高くなる）
+  function tension(sec) {
+    duck(sec + 0.3);
+    let w = 0, gap = 0.46;
+    while (w < sec - 0.15) {                 // 鼓動「ドッ・ドッ」
+      sweep(110, 48, 0.16, w, 'sine', 0.3);
+      sweep(100, 46, 0.14, w + 0.11, 'sine', 0.2);
+      w += gap;
+      gap = Math.max(0.2, gap * 0.86);
+    }
+    const n = Math.floor(sec / 0.09);
+    for (let k = 0; k < n; k++) {            // ふるえる音
+      tone(330 * Math.pow(2, (k / n) * 0.75) * (k % 2 ? 1.06 : 1), 0.08, k * 0.09, 'triangle', 0.035 + 0.05 * (k / n));
+    }
+  }
+  // 鈴のような澄んだ音（もとの音＋少し高い倍音）。当たりの音はこれを重ねて作る
+  function bell(f, when, dur, vol) {
+    tone(f, dur, when, 'sine', vol);
+    tone(f * 2.01, dur * 0.7, when, 'sine', vol * 0.35);
+    tone(f * 3.02, dur * 0.4, when, 'sine', vol * 0.12);
+  }
+  // きらきら（高い音を五音音階でばらまく。どう鳴っても濁らない）
+  function sparkle(n, start, span, vol) {
+    const sc = [1047, 1175, 1319, 1568, 1760, 2093, 2349, 2637, 3136];
+    for (let k = 0; k < n; k++) bell(sc[rnd(sc.length)], start + Math.random() * span, 0.35, vol);
+  }
+  function fanfare(tier) {
+    duck(tier === 'n' ? 1.2 : tier === 'r' ? 2.2 : 3.8);   // 当たりの音の間は、後ろの曲を小さくする
+    if (tier === 'n') {
+      // ノーマル: 「ピロン♪」短くて気持ちのいい2音と、小さなきらめき
+      bell(784, 0, 0.35, 0.2); bell(1047, 0.11, 0.5, 0.22); sparkle(3, 0.2, 0.3, 0.05);
+    } else if (tier === 'r') {
+      // レア: かけ上がる4音 → 和音と低い「ドン」 → きらきら
+      [659, 784, 988, 1319].forEach((f, k) => bell(f, k * 0.085, 0.45, 0.2));
+      [330, 494, 659, 988].forEach(f => tone(f, 1.0, 0.36, 'triangle', 0.09));
+      tone(165, 0.5, 0.36, 'sine', 0.2);
+      sparkle(10, 0.4, 0.9, 0.06);
+    } else if (tier === 'ssr') {
+      // 超レア: 下からうなり上がる → 一気に駆け上がる → 大きな和音と低い「ドーン」 → きらきらの雨 → しめの4音
+      sweep(90, 720, 0.5, 0, 'sawtooth', 0.1);
+      noise(0.5, 0, 800, 0.6, 0.12, 'lowpass');
+      [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760, 2093].forEach((f, k) => bell(f, 0.45 + k * 0.045, 0.3, 0.13));
+      [262, 392, 523, 659, 784, 1047].forEach(f => tone(f, 1.8, 0.98, 'sawtooth', 0.05));
+      [523, 659, 784, 1047, 1319].forEach(f => bell(f, 0.98, 1.6, 0.14));
+      tone(131, 0.9, 0.98, 'sine', 0.28);
+      noise(0.9, 0.98, 7000, 0.6, 0.12, 'highpass');
+      sparkle(26, 1.05, 2.2, 0.06);
+      [1047, 1319, 1568, 2093].forEach((f, k) => bell(f, 1.9 + k * 0.12, 0.6, 0.12));
+    } else {
+      // シークレット: ふしぎな音階で上がる → 金色の和音 → きらきら
+      [466, 523, 587, 659, 740, 831, 932, 1047].forEach((f, k) => bell(f, k * 0.07, 0.35, 0.12));
+      sweep(200, 1200, 0.6, 0, 'triangle', 0.06);
+      [294, 440, 587, 740, 880, 1175].forEach(f => bell(f, 0.68, 1.8, 0.12));
+      tone(147, 0.9, 0.68, 'sine', 0.26);
+      sparkle(18, 0.8, 2.0, 0.06);
+    }
+  }
+
+  // ---- 後ろで流れる曲（ファイルは使わず、その場で演奏する。水の中のオルゴールのような4つの和音のくり返し） ----
+  const CHORDS = [                                  // [低い音, 和音の4音]
+    [130.8, [261.6, 329.6, 392.0, 493.9]],          // ド・ミ・ソ・シ
+    [110.0, [261.6, 329.6, 392.0, 440.0]],          // ラの和音
+    [87.3,  [174.6, 220.0, 261.6, 329.6]],          // ファの和音
+    [98.0,  [196.0, 246.9, 293.7, 329.6]]           // ソの和音
+  ];
+  let bgmGain = null, bgmTimer = 0, bgmStep = 0;
+  function bnote(f, when, dur, vol, type, attack) {
+    const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + when;
+    o.type = type || 'sine';
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + (attack || 0.01));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(bgmGain);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function bgmBar() {                               // 1小節ぶん（約3.2秒）をまとめて鳴らす
+    if (!ac || !bgmGain) return;
+    try {
+      const c = CHORDS[bgmStep % CHORDS.length], beat = 0.4;
+      bnote(c[0], 0, 3.4, 0.5, 'sine', 0.6);                         // 低い音（やわらかく）
+      c[1].forEach(f => bnote(f, 0, 3.4, 0.12, 'triangle', 1.2));    // 和音のじゅうたん
+      [0, 2, 1, 3].forEach((p, k) => {                   // オルゴールの音
+        const f = c[1][p] * 2;
+        bnote(f, k * beat * 2, 1.4, 0.1, 'sine', 0.06);
+        bnote(f * 2.01, k * beat * 2, 0.7, 0.02, 'sine', 0.06);
+      });
+      if (bgmStep % 2 === 1) {                                       // ときどき泡の音「ポコッ」
+        const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + 0.6 + Math.random() * 2;
+        o.frequency.setValueAtTime(300, t0);
+        o.frequency.exponentialRampToValueAtTime(900, t0 + 0.09);
+        g.gain.setValueAtTime(0.2, t0);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.1);
+        o.connect(g); g.connect(bgmGain);
+        o.start(t0); o.stop(t0 + 0.12);
+      }
+      bgmStep++;
+    } catch (e) { audioErr = String(e); }   // 鳴らせない端末では無音で続ける
+  }
+  function bgmStart() {                             // ブラウザの決まりで、最初に画面を押した後からしか鳴らせない
+    if (!state.bgm || bgmTimer) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      if (!bgmGain) { bgmGain = ac.createGain(); bgmGain.gain.value = 0.12; bgmGain.connect(ac.destination); }
+      bgmBar();
+      bgmTimer = setInterval(bgmBar, 3200);
+    } catch (e) { audioErr = String(e); }   // 鳴らせない端末では無音で続ける
+  }
+  function bgmStop() { clearInterval(bgmTimer); bgmTimer = 0; }
+  function duck(sec) {                              // 当たりの音の間だけ曲を小さくして、あとで戻す
+    if (!bgmGain || !ac) return;
+    const t0 = ac.currentTime;
+    bgmGain.gain.cancelScheduledValues(t0);
+    bgmGain.gain.setTargetAtTime(0.03, t0, 0.05);
+    bgmGain.gain.setTargetAtTime(0.12, t0 + sec, 0.4);
+  }
+
+  // ---- 図鑑 ----
+  function buildGrid() {
+    SONGS.forEach((s, i) => {
+      const box = $('#grid-' + s.tier);
+      if (!box) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cell';
+      const n = document.createElement('span');
+      n.className = 'num';
+      n.textContent = s.tier === 'secret' ? '？' : String(s.no);
+      b.appendChild(n);
+      if (s.el) { const cs = mk('span', 'cs'); cs.appendChild(mk('i', 'seal sl-' + s.el, s.el)); cs.appendChild(mk('span', 'a', '攻' + s.atk)); cs.appendChild(mk('span', 'd', '守' + s.def)); b.appendChild(cs); }
+      b.addEventListener('click', () => onCell(i));
+      box.appendChild(b);
+      cells[i] = b;
+    });
+  }
+  function paint() {
+    const tot = {}, own = {};
+    ORDER.forEach(t => { tot[t] = 0; own[t] = 0; });
+    SONGS.forEach((s, i) => {
+      const has = state.owned.includes(i), b = cells[i];
+      tot[s.tier]++; if (has) own[s.tier]++;
+      if (!b) return;
+      b.classList.toggle('own', has);
+      // 当てた曲だけ絵を出す。まだの曲は絵を読み込まない（中身を見せない）
+      if (has) b.style.setProperty('--img', 'url("' + thumb(s.vid) + '")'); else b.style.removeProperty('--img');
+      const label = s.tier === 'secret' ? 'SSSR' : 'No.' + s.no;
+      b.setAttribute('aria-label', has ? label + ' ' + s.title : label + ' まだ当たっていません');
+    });
+    $('#cnt-own').textContent = String(state.owned.length);
+    $('#cnt-all').textContent = String(SONGS.length);
+    $('#bar').style.width = (SONGS.length ? state.owned.length / SONGS.length * 100 : 0) + '%';
+    ORDER.forEach(t => { $('#chip-' + t).textContent = TIER[t].label + ' ' + own[t] + '/' + tot[t]; });
+  }
+  function onCell(i) {
+    if (busy) return;
+    const s = SONGS[i];
+    if (state.owned.includes(i)) { bell(1319, 0, 0.18, 0.08); showCard(i, false); return; }
+    toast((s.tier === 'secret' ? 'SSSR' : 'No.' + s.no) + ' はまだ当たっていません');
+  }
+  function markNew(i) {
+    const b = cells[i];
+    if (!b) return;
+    b.classList.add('new');
+    setTimeout(() => b.classList.remove('new'), 6000);
+  }
+
+
+  // ---- v34: ゲームの札の数字（印・攻・守・HP・特性）。数字は SONGS / GSK に入っている（gacha_inject_stats.py が流し込む） ----
+  const MLAB = {keep: '毎ターン', use: '使った時', once: '必殺技'};
+  function mk(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+  function fillStats(s) {
+    const seal = $('#c-seal'), sb = $('#c-sb'), sk = $('#c-sk'), card = $('#card'), k = (typeof GSK !== 'undefined') && GSK[s.sk];
+    sb.textContent = ''; sk.textContent = '';
+    if (!s.el || !k) {   // 数字の無い札: 元の光る丸のまま・板も特性も出さない
+      seal.className = 'gem'; seal.textContent = ''; sb.hidden = true; sk.hidden = true; card.classList.remove('hasgs'); return;
+    }
+    seal.className = 'gem sl-' + s.el; seal.textContent = s.el;           // 右上の丸＝印
+    sb.appendChild(mk('span', 'a', '攻 ' + s.atk));
+    sb.appendChild(mk('span', 'd', '守 ' + s.def));
+    if (s.hp) sb.appendChild(mk('span', 'h', 'HP+' + s.hp));              // hp が無い札は出さない
+    sk.appendChild(mk('span', 'mdl ' + k.m, MLAB[k.m] || k.l));
+    sk.appendChild(mk('b', '', k.n));
+    sk.appendChild(document.createTextNode(k.t));
+    sb.hidden = false; sk.hidden = false; card.classList.add('hasgs');
+  }
+
+  // ---- カード ----
+  function showCard(i, isNew, force) {   // force='kira' は、超レアの曲をキラ版として見せる時
+    const s = SONGS[i], c = $('#card');
+    const kira = force === 'kira' || !!s.kira;   // キラ版（超レアの曲のシークレット）
+    c.className = 'fcard t-' + (kira ? 'kira' : s.tier);
+    fillStats(s);
+    $('#c-ribbon').textContent = kira ? 'SSSR' : TIER[s.tier].label;
+    const num = String(s.no).padStart(3, '0');
+    $('#c-fno').textContent = kira ? 'FILE No.S-' + num : s.tier === 'secret' ? 'FILE No.???' : 'FILE No.' + num;
+    $('#c-no').textContent = kira ? 'S-' + num : s.tier === 'secret' ? '???' : num + ' / ' + NUMBERED;
+    // 大きい絵は hqdefault（上下の黒い帯は、横長の窓に合わせて切れる）
+    $('#c-pic').style.backgroundImage = 'url("https://i.ytimg.com/vi/' + encodeURIComponent(s.vid) + '/hqdefault.jpg")';
+    $('#c-by').textContent = s.ly ? (s.lk ? 'サビより' : '歌詞より') : 'Fabas';
+    $('#c-lyric').textContent = s.ly || 'Three voices, one story.';
+    $('#c-ttl').textContent = s.title;
+    // 長い曲名は字を小さくして、札に収める
+    $('#c-ttl').className = s.title.length > 20 ? 's4' : s.title.length > 15 ? 's3' : s.title.length > 11 ? 's2' : '';
+    $('#c-star').textContent = kira ? '★★★★' : TIER[s.tier].star;
+    $('#c-got').textContent = isNew ? '図鑑に入りました（' + state.owned.length + ' / ' + SONGS.length + '）' : '';
+    $('#c-listen').href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(s.vid);
+    $('#c-listen').dataset.vid = s.vid; killPlayer();
+    // 押した人が自分のXで知らせる（送るかどうかは本人が決める）
+    $('#c-share').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent('Fabas 今日の1曲ガチャで【' + TIER[s.tier].label + '】「' + s.title + '」が当たりました！ #Fabas') + '&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + s.vid);
+    $('#modal').className = 'modal on t-' + (kira ? 'secret' : s.tier);   // カードの後ろの光も段の色にする
+    // 歌詞が箱に収まるまで、字を少しずつ小さくする（途中で切らずに全部見せるため）
+    fitCard();
+    const sp = $('#c-lyric'), box = sp.parentNode;
+    let fs = 5.1;
+    sp.style.fontSize = 'calc(var(--u)*' + fs + ')';
+    while (fs > 2.2 && box.scrollHeight > box.clientHeight + 1) { fs -= 0.2; sp.style.fontSize = 'calc(var(--u)*' + fs.toFixed(1) + ')'; }
+  }
+  // 字を1行に収める: 入れ物の幅におさまるまで縮める（折り返さない）
+  function fitLine(el, maxPx) {
+    const box = el.parentElement;
+    el.style.fontSize = maxPx + 'px';
+    for (let i = 0; i < 8 && el.offsetWidth > box.clientWidth; i++) {
+      maxPx = Math.floor(maxPx * box.clientWidth / el.offsetWidth * 0.985 * 10) / 10;
+      el.style.fontSize = maxPx + 'px';
+    }
+  }
+  function fitTitle() {
+    fitLine($('#ttl'), 38);
+    fitLine($('#lead2'), Math.min(34, parseFloat(getComputedStyle($('.lead')).fontSize) * 1.6));   // 今の約1.6倍（狭い画面では1行に入る大きさまで）
+  }
+  // 機械の大きさを画面に合わせる: 広い画面では大きく。「ガチャを回す」と「カードで対戦する」が画面の下に出てしまう時は、出なくなるまで機械だけ小さくする。それでも出る時は、周りも少し詰める（tight）
+  function fitMachine() {
+    const m = $('#machine'), st = $('#stage'), btn = $('#btn-draw'), bt = $('#go-battle'), vp = $('#vp');
+    fitTitle();
+    const cs = getComputedStyle(st);
+    const inner = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const top = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };   // ページの上からの位置
+    const pn = document.querySelector('.phonenote'), tail = () => (pn && pn.offsetHeight ? pn : bt);   // スマホでは、案内の1行まで画面に入れる
+    const room = () => vp.offsetHeight - 8 - (top(tail()) + tail().offsetHeight);   // 対戦ボタンの下から画面の下まで（負なら入っていない）
+    const ms0 = Math.max(1.05, Math.min(1.9, inner * 0.95 / 200));
+    let ms = ms0;
+    const set = () => m.style.setProperty('--ms', ms.toFixed(2));
+    btn.style.position = 'relative';          // 測る間だけ、付いてくる動きを止める
+    st.classList.remove('tight'); set();
+    while (ms > 1.05 && room() < 0) { ms -= 0.05; set(); }
+    if (room() < 0) {                         // 機械を最小にしても入らない: 周りを詰めて、さらに小さく
+      st.classList.add('tight');
+      while (ms > 0.3 && room() < 0) { ms -= 0.05; set(); }   // v38: 案内の1行が増えた分、小さい画面では機械をもう少し小さくする
+    }
+    btn.style.position = '';
+  }
+  // カードとボタンが画面の高さに収まらない時は、収まるところまでカードを小さくする（ボタンが隠れないように）
+  function fitCard() {
+    const box = document.querySelector('.cardbox'), wrap = $('#cardwrap'), modal = $('#modal'), card = $('#card');
+    wrap.style.width = '';
+    const avail = modal.clientHeight - 36, h = box.offsetHeight, ch = card.offsetHeight;
+    if (h > avail && ch > 0) {
+      const rest = h - ch;                       // ボタンなど、カード以外の高さ
+      const ratio = Math.max(0.5, (avail - rest) / ch);
+      wrap.style.width = (wrap.offsetWidth * ratio) + 'px';
+    }
+  }
+  function closeCard() {
+    killPlayer();
+    $('#modal').className = 'modal';
+    if (pendingComplete) { pendingComplete = false; celebrate(); }   // 最後の1枚を見終わってからお祝い
+  }
+
+  // ---- 抽選 ----
+  // 持っている曲は出さない。最初の1回だけはレア以上。
+  function pick() {
+    const un = t => SONGS.map((s, i) => i).filter(i => SONGS[i].tier === t && !state.owned.includes(i));
+    const r = Math.random() * 100;
+    let t;
+    if (state.owned.length === 0) t = r < 15 ? 'ssr' : 'r';
+    else t = r < 2 ? 'secret' : r < 10 ? 'ssr' : r < 32 ? 'r' : 'n';   // シークレット2%・超レア8%・レア22%・ノーマル68%
+    for (const k of [t, 'n', 'r', 'ssr', 'secret']) {   // その段が全部そろっていたら別の段から出す
+      const c = un(k);
+      if (c.length) return c[rnd(c.length)];
+    }
+    return -1;
+  }
+
+  // ---- 演出の小さな部品 ----
+  function flashOnce(tier) { const f = $('#flash'); f.className = 't-' + tier; void f.offsetWidth; f.classList.add('go'); }
+  function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* ふるえない端末ではそのまま */ } }
+  function quake() {                      // 画面を一瞬ゆらす
+    ['.wrap', '#reveal'].forEach(q => {
+      const w = document.querySelector(q);
+      w.classList.remove('quake'); void w.offsetWidth; w.classList.add('quake');
+      setTimeout(() => w.classList.remove('quake'), 400);
+    });
+  }
+  const sUp = j => { sweep(600, 1800 + j * 300, 0.18, 0, 'triangle', 0.14); bell(1568 + j * 525, 0.14, 0.45, 0.15); };   // 色が上がる「キュピーン」
+
+  // ---- 演出 ----
+  async function playMachine(s) {
+    const m = $('#machine'), oc = $('#outcap'), rv = $('#reveal');
+    // 昇格の演出: レア以上は、ときどき低い段の色の玉で出てきて、ゆれている間に本当の色へ変わる（下がることはない）
+    const steps = {
+      n: ['n'],
+      r: Math.random() < 0.5 ? ['n', 'r'] : ['r'],
+      ssr: Math.random() < 0.6 ? ['n', 'r', 'ssr'] : (Math.random() < 0.5 ? ['r', 'ssr'] : ['ssr']),
+      secret: Math.random() < 0.7 ? ['r', 'secret'] : ['secret']
+    }[s.tier];
+    sStart();
+    tension(2.6);
+    m.classList.add('spin');
+    for (let k = 0; k < 9; k++) { sCrank(k); if (k % 2) sRattle(); await sleep(125); }
+    m.classList.remove('spin');
+    oc.className = 'outcap t-' + steps[0] + ' drop';
+    sDrop();
+    await sleep(750);
+    oc.className = 'outcap';
+    rv.className = 'reveal on capmode t-' + steps[0];
+    await sleep(250);
+    for (let j = 0; j < steps.length; j++) {
+      if (j > 0) {                        // 色が変わる瞬間
+        rv.className = 'reveal on capmode t-' + steps[j];
+        flashOnce(steps[j]); sUp(j); buzz(40);
+      }
+      rv.classList.add('shake');
+      for (let k = 0; k < 3; k++) { sShake(k); await sleep(160); }
+      rv.classList.remove('shake');
+    }
+    // 開く直前: 玉が浮いて光がふくらむ「ため」→ 一瞬の静けさ → 自動で割れる（押して待たせない）
+    rv.classList.add('wait');
+    sweep(300, 1400, 0.45, 0, 'triangle', 0.08);
+    await sleep(480);
+    rv.classList.remove('wait');
+    await sleep(150);
+    rv.classList.add('open');
+    sOpen();
+    await sleep(420);
+  }
+  async function playReel(s) {
+    const rv = $('#reveal'), no = $('#reel-no');
+    const nums = SONGS.filter(x => x.tier !== 'secret').map(x => x.no);
+    sStart();
+    tension(3.7);
+    rv.className = 'reveal on reelmode';
+    let d = 45;
+    for (let k = 0; k < 22; k++) {            // だんだん遅くして止める（全部で約3.7秒）
+      no.textContent = String(nums[rnd(nums.length)]).padStart(3, '0');
+      sRoll(k);
+      await sleep(d);
+      d = Math.round(d * 1.09) + 2;
+    }
+    no.textContent = s.tier === 'secret' ? '？？？' : String(s.no).padStart(3, '0');
+    rv.classList.add('t-' + s.tier, 'stop');
+    sStop();
+    await sleep(650);
+  }
+  function burst(tier) {
+    const fx = $('#fx'), fl = $('#flash');
+    fl.className = 't-' + tier; void fl.offsetWidth; fl.classList.add('go');
+    if (tier !== 'n') quake();
+    buzz(tier === 'n' ? 30 : tier === 'r' ? [40, 40, 80] : [60, 40, 60, 40, 220]);
+    const big = tier === 'ssr' || tier === 'secret';
+    if (TIER[tier].shout) {
+      const sh = document.createElement('div');
+      sh.className = 'shout t-' + tier + (tier === 'ssr' ? ' rainbow' : '');
+      sh.textContent = TIER[tier].shout;
+      fx.appendChild(sh);
+      setTimeout(() => sh.remove(), 2000);
+    }
+    const nSpark = tier === 'n' ? 8 : tier === 'r' ? 18 : 30;
+    for (let k = 0; k < nSpark; k++) {        // 中心から飛び散る光
+      const p = document.createElement('i');
+      p.className = 'sp t-' + tier;
+      p.style.left = '50%'; p.style.top = '45%';
+      const a = Math.random() * Math.PI * 2, dist = 80 + Math.random() * 180;
+      p.style.setProperty('--dx', Math.cos(a) * dist + 'px');
+      p.style.setProperty('--dy', Math.sin(a) * dist + 'px');
+      fx.appendChild(p);
+      setTimeout(() => p.remove(), 1000);
+    }
+    if (big) confetti(70, 0.5);   // 超レアとシークレットだけ紙吹雪
+    fanfare(tier);
+  }
+  function confetti(n, spread) {
+    const fx = $('#fx'), colors = ['#ff5d5d', '#ffd24a', '#6dff8a', '#5ad1ff', '#b388ff', '#ff6ad5', '#ffffff'];
+    for (let k = 0; k < n; k++) {
+      const p = document.createElement('i');
+      p.className = 'pc';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.background = colors[rnd(colors.length)];
+      p.style.animationDuration = (1.6 + Math.random() * 1.6) + 's';
+      p.style.animationDelay = (Math.random() * spread) + 's';
+      fx.appendChild(p);
+      setTimeout(() => p.remove(), (spread + 3.4) * 1000);
+    }
+  }
+  // 全部そろった時: 画面が虹色に光り、図鑑のマスが一斉に点滅し、証が出る
+  function celebrate() {
+    const fx = $('#fx'), fl = $('#flash'), wrap = document.querySelector('.wrap');
+    fl.className = ''; void fl.offsetWidth; fl.className = 'party';
+    wrap.classList.add('party');
+    setTimeout(() => { fl.className = ''; wrap.classList.remove('party'); }, 5200);
+    const sh = document.createElement('div');
+    sh.className = 'shout t-ssr rainbow';
+    sh.style.animationDuration = '3.2s';
+    sh.textContent = 'コンプリート！！';
+    fx.appendChild(sh);
+    setTimeout(() => sh.remove(), 3300);
+    confetti(220, 3);
+    [523, 659, 784, 1047, 784, 1047, 1319, 1568].forEach((f, k) => tone(f, 0.35, k * 0.14, 'triangle', 0.18));
+    [523, 659, 784, 1047, 1319].forEach(f => tone(f, 1.6, 1.25, 'sawtooth', 0.06));
+    $('#cert-n').textContent = String(SONGS.length);
+    const d = new Date();
+    $('#cert-date').textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 達成';
+    setTimeout(() => $('#complete').classList.add('on'), 2600);
+  }
+
+  async function draw() {
+    if (busy) return;
+    killPlayer();
+    const i = pick();
+    if (i < 0) { celebrate(); return; }
+    if (leftToday() <= 0) { paintLeft(); toast('今日の分は引き終わりました'); return; }
+    busy = true;
+    const btn = $('#btn-draw');
+    btn.disabled = true;
+    try {
+      const s = SONGS[i];
+      if (state.style === 'reel') await playReel(s); else await playMachine(s);
+      burst(s.tier);
+      await sleep(s.tier === 'n' ? 300 : s.tier === 'r' ? 550 : 900);
+      $('#reveal').className = 'reveal';
+      state.owned.push(i);
+      state.used = (state.used || 0) + 1;
+      // おまけ2: 図鑑が10枚ふえるごとに、その場で1回
+      const gift = state.owned.length % 10 === 0 && state.owned.length < SONGS.length;
+      if (gift) state.bonus = (state.bonus || 0) + 1;
+      save(); paint(); markNew(i);
+      if (state.owned.length === SONGS.length) pendingComplete = true;
+      showCard(i, true);
+      if (gift) toast('図鑑が' + state.owned.length + '枚になりました。1回おまけです');
+    } finally {            // 途中で失敗してもボタンが押せないままにならないようにする
+      busy = false;
+      paintLeft();
+    }
+  }
+
+  // ---- 小物 ----
+  let toastTimer = 0;
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('on'), 1800);
+  }
+  function paintOpts() {
+    document.querySelectorAll('#seg-style button').forEach(b => b.classList.toggle('on', b.dataset.style === state.style));
+    $('#btn-sound').textContent = state.sound ? '音: 入' : '音: 切';
+    $('#btn-sound').classList.toggle('on', state.sound);
+    $('#btn-bgm').textContent = state.bgm ? '曲: 入' : '曲: 切';
+    $('#btn-bgm').classList.toggle('on', state.bgm);
+  }
+  function decorate() {
+    // 台の中のカプセルと、水槽らしい泡
+    const dome = $('#dome'), cs = ['var(--n)', 'var(--r)', 'var(--sec)', '#6dff8a', '#b388ff', '#ff8a5d'];
+    [[8,118],[44,128],[82,132],[118,126],[140,104],[26,92],[62,96],[98,94],[78,62]].forEach((p, k) => {
+      const c = document.createElement('i');
+      c.className = 'cap';
+      c.style.left = p[0] + 'px'; c.style.top = p[1] + 'px';
+      c.style.setProperty('--c', cs[k % cs.length]);
+      dome.appendChild(c);
+    });
+    const st = $('#stage');
+    for (let k = 0; k < 12; k++) {
+      const b = document.createElement('i');
+      const size = 6 + rnd(12);
+      b.className = 'bub';
+      b.style.left = rnd(100) + '%';
+      b.style.width = b.style.height = size + 'px';
+      b.style.animationDuration = (6 + Math.random() * 7) + 's';
+      b.style.animationDelay = (-Math.random() * 10) + 's';
+      st.insertBefore(b, $('#machine'));
+    }
+  }
+  function fill(n) {
+    // 見本用: 段ごとに少しずつ当てた状態を作る
+    const want = {ssr: Math.round(n * 0.07), r: Math.round(n * 0.23)};
+    want.n = n - want.ssr - want.r;
+    state.owned = [];
+    Object.keys(want).forEach(t => {
+      const pool = SONGS.map((s, i) => i).filter(i => SONGS[i].tier === t);
+      for (let k = 0; k < want[t] && pool.length; k++) state.owned.push(pool.splice(rnd(pool.length), 1)[0]);
+    });
+    save(); paint();
+  }
+
+  // ---- 始める ----
+  load();
+  decorate();
+  buildGrid();
+  // 確認用の合図（?demo=30 で30枚当てた状態、?show=ssr でその段のカードを開く）
+  const q = new URLSearchParams(DBG ? location.search : '');   // ?debug=1 でない時は demo・show・man・selftest・autodraw は読まない
+  if (DBG) { const dt = $('#dbgtools'); if (dt) dt.style.display = ''; }
+  const demo = parseInt(q.get('demo') || '', 10);
+  if (demo > 0 && state.owned.length === 0) fill(Math.min(demo, SONGS.length - 1));
+  paint();
+  paintOpts();
+  paintLeft();
+  const show = q.get('show');
+  if (show === 'kira') {   // 見た目の見本: 「ジムのうた」のキラ版
+    const ki = SONGS.findIndex(x => x.title === 'ジムのうた');
+    if (ki >= 0) { burst('secret'); showCard(ki, false, 'kira'); }
+  }
+  if (show === 'complete') { state.owned = SONGS.map((s, i) => i); paint(); paintLeft(); celebrate(); }
+  if (show && TIER[show]) {
+    const i = SONGS.findIndex(s => s.tier === show);
+    if (i >= 0) { if (!state.owned.includes(i)) { state.owned.push(i); paint(); } burst(show); showCard(i, true); }
+  }
+  // 確認用: ?autodraw=machine / ?autodraw=reel で、開いてすぐ1回引く（演出が最後まで通るかを見るため）
+  if (q.get('selftest') === '1') {   // 確認用: 音の部品を一通り呼び、失敗があれば data-audioerr に書く
+    ['n', 'r', 'ssr', 'secret'].forEach(fanfare);
+    tension(1); sStart(); sCrank(0); sRattle(); sDrop(); sShake(1); sOpen(); sRoll(0); sStop(); poron();
+    bgmStart(); bgmBar(); duck(1);
+    document.body.dataset.audioerr = audioErr || 'none';
+    document.body.dataset.bgm = bgmTimer ? 'running' : 'stopped';
+    document.body.dataset.ctx = ac ? ac.state : 'no-context';
+  }
+  const auto = q.get('autodraw');
+  if (auto === 'machine' || auto === 'reel') { state.style = auto; paintOpts(); setTimeout(draw, 300); }
+
+  $('#btn-draw').addEventListener('click', draw);
+  fitMachine();
+  window.addEventListener('resize', fitMachine);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMachine);   // 字が入れ替わって高さが変わった後にもう一度
+  // あそびかた（説明書）
+  const manual = $('#manual');
+  const openMan = () => { manual.classList.add('on'); manual.scrollTop = 0; };
+  const closeMan = () => manual.classList.remove('on');
+  $('#btn-man').addEventListener('click', openMan);
+  $('#man-x').addEventListener('click', closeMan);
+  $('#man-close').addEventListener('click', closeMan);
+  manual.addEventListener('click', e => { if (e.target === e.currentTarget) closeMan(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMan(); });
+  if (q.get('man') === '1') openMan();
+  // ゲームで勝った分は、ページに戻った時にも受け取る
+  window.addEventListener('pageshow', () => paintLeft());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) paintLeft(); });
+  // 「この曲を聴く」: スマホは今のまま（youtube.com/watch を新しいタブで開く＝自動で始まる）。パソコンだけ、新しいタブを開かずボタンの下にプレーヤーを出して音つきで始める（http/https で開いた時だけ）
+  function killPlayer() { const o = document.getElementById('c-player'); if (o) o.remove(); }
+  $('#c-listen').addEventListener('click', e => {
+    const vid = e.currentTarget.dataset.vid; if (!vid) return;
+    const ua = navigator.userAgent || '';
+    const mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    if (mobile || !/^https?:$/.test(location.protocol)) return;   // スマホ・file:// は今までどおりリンクの動き
+    e.preventDefault();
+    killPlayer();
+    const box = document.createElement('div'); box.id = 'c-player'; box.style.cssText = 'margin:10px 0 8px';
+    box.innerHTML = '<div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'
+      + '<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(vid) + '" target="_blank" rel="noopener" style="display:block;text-align:center;font-size:12px;color:#cfe6ff;margin-top:6px">YouTube のページで開く ↗</a>';
+    box.querySelector('iframe').src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&playsinline=1&rel=0';
+    e.currentTarget.insertAdjacentElement('afterend', box);
+  });
+  $('#c-close').addEventListener('click', closeCard);
+  $('#c-x').addEventListener('click', closeCard);
+  window.addEventListener('resize', () => { if ($('#modal').classList.contains('on')) fitCard(); });
+  $('#modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeCard(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
+  document.querySelectorAll('#seg-style button').forEach(b => b.addEventListener('click', () => {
+    state.style = b.dataset.style; save(); paintOpts();
+  }));
+  // カードを傾けて光を動かす（マウスでも指でも）
+  (() => {
+    const c = $('#card');
+    const move = e => {
+      const r = c.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      c.style.setProperty('--ry', ((x - 0.5) * 20) + 'deg');
+      c.style.setProperty('--rx', ((0.5 - y) * 20) + 'deg');
+      ['--hx', '--gx'].forEach(k => c.style.setProperty(k, (x * 100) + '%'));
+      ['--hy', '--gy'].forEach(k => c.style.setProperty(k, (y * 100) + '%'));
+    };
+    const reset = () => ['--rx', '--ry', '--hx', '--hy', '--gx', '--gy'].forEach(k => c.style.removeProperty(k));
+    c.addEventListener('pointermove', move);
+    c.addEventListener('pointerleave', reset);
+  })();
+  $('#btn-sound').addEventListener('click', () => { state.sound = !state.sound; save(); paintOpts(); if (state.sound) poron(); });
+  $('#btn-fill').addEventListener('click', () => { fill(30); paintLeft(); toast('30枚当てた状態にしました'); });
+  $('#btn-bgm').addEventListener('click', () => { state.bgm = !state.bgm; save(); paintOpts(); if (state.bgm) bgmStart(); else bgmStop(); });
+  document.addEventListener('pointerdown', bgmStart);   // 最初に画面を押した時に曲を始める
+  $('#btn-reset').addEventListener('click', () => { state.owned = []; state.used = 0; state.bonus = 0; state.win = 0; state.winpend = 0; state.streak = 0; state.off = 0; state.day = ''; save(); paint(); paintLeft(); toast('最初の状態に戻しました'); });
+  $('#btn-nextday').addEventListener('click', () => { state.off = (state.off || 0) + 1; save(); paintLeft(); toast('次の日にしました（続けて ' + state.streak + '日目）'); });
+  $('#btn-count').addEventListener('click', () => { state.used = 0; save(); paintLeft(); toast('今日の回数を戻しました'); });
+  $('#btn-complete').addEventListener('click', () => { state.owned = SONGS.map((s, i) => i); save(); paint(); paintLeft(); celebrate(); });
+  $('#cert-close').addEventListener('click', () => $('#complete').classList.remove('on'));
+  $('#complete').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('on'); });
+})();
+</script>
+<script>
+// 公式サイト（fabas-official.github.io）の最初の画面の絵を動かすプログラム。サイトのものをそのまま使っている
+  // ========== FABAS LOGO ANIMATION ENGINE ==========
+  (function() {
+    const svg = document.getElementById('fabas-logo');
+    if (!svg) return;
+
+    // Utility: animate element with Web Animations API
+    function animEl(id, keyframes, options) {
+      const el = svg.getElementById ? svg.getElementById(id) : document.getElementById(id);
+      if (!el) return null;
+      return el.animate(keyframes, options);
+    }
+
+    // Utility: set attribute after delay
+    function showAfter(id, delay, finalOpacity) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      setTimeout(() => {
+        el.setAttribute('opacity', finalOpacity || '1');
+      }, delay);
+    }
+
+    // === ANIMATION TIMELINE ===
+
+    // 0. Initial state - all hidden (already set in SVG)
+
+    // 1. Background glow fade in (0.3s delay, 2s duration)
+    setTimeout(() => {
+      const bg = document.getElementById('bg-glow');
+      if (bg) {
+        bg.animate([
+          { opacity: 0 },
+          { opacity: 1 }
+        ], { duration: 2000, easing: 'ease-out', fill: 'forwards' });
+      }
+    }, 300);
+
+    // 2. Mask symbol appears with scale (0.8s delay)
+    setTimeout(() => {
+      const mask = document.getElementById('mask-symbol');
+      if (mask) {
+        mask.animate([
+          { opacity: 0, transform: 'scale(0.3) translateY(20px)' },
+          { opacity: 0.9, transform: 'scale(1.1) translateY(-3px)', offset: 0.6 },
+          { opacity: 1, transform: 'scale(1) translateY(0)' }
+        ], { duration: 1500, easing: 'ease-out', fill: 'forwards' });
+      }
+    }, 800);
+
+    // 3. Main text dramatic burst (1.8s delay for left, 1.9s for right)
+    setTimeout(() => {
+      const left = document.getElementById('main-text-left');
+      if (left) {
+        left.animate([
+          { opacity: 0, transform: 'scale(1.8)', filter: 'blur(15px)' },
+          { opacity: 1, transform: 'scale(0.95)', filter: 'blur(0px)', offset: 0.4 },
+          { opacity: 1, transform: 'scale(1.03)', offset: 0.7 },
+          { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }
+        ], { duration: 1200, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
+      }
+    }, 1800);
+
+    setTimeout(() => {
+      const right = document.getElementById('main-text-right');
+      if (right) {
+        right.animate([
+          { opacity: 0, transform: 'scale(1.8)', filter: 'blur(15px)' },
+          { opacity: 1, transform: 'scale(0.95)', filter: 'blur(0px)', offset: 0.4 },
+          { opacity: 1, transform: 'scale(1.03)', offset: 0.7 },
+          { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }
+        ], { duration: 1200, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
+      }
+    }, 1900);
+
+    // 4. Shards fly in (2.2-2.8s)
+    const shardAnimations = [
+      { id: 'shard-1', delay: 2200, from: 'translate(-80px, -60px) rotate(-20deg)' },
+      { id: 'shard-2', delay: 2400, from: 'translate(80px, -60px) rotate(20deg)' },
+      { id: 'shard-3', delay: 2600, from: 'translate(-60px, 40px) rotate(-15deg)' },
+      { id: 'shard-4', delay: 2800, from: 'translate(60px, 40px) rotate(15deg)' },
+      { id: 'shard-5', delay: 2600, from: 'translate(0, 30px)' }
+    ];
+    shardAnimations.forEach(s => {
+      setTimeout(() => {
+        const el = document.getElementById(s.id);
+        if (el) {
+          el.animate([
+            { opacity: 0, transform: s.from },
+            { opacity: 1, transform: 'translate(0,0) rotate(0deg)' }
+          ], { duration: 1000, easing: 'ease-out', fill: 'forwards' });
+        }
+      }, s.delay);
+    });
+
+    // 5. Boundary lines draw in (2.5s)
+    setTimeout(() => {
+      const b1 = document.getElementById('boundary1');
+      const b2 = document.getElementById('boundary2');
+      if (b1) {
+        b1.setAttribute('stroke-dasharray', '720');
+        b1.setAttribute('stroke-dashoffset', '720');
+        b1.setAttribute('opacity', '1');
+        b1.animate([
+          { strokeDashoffset: 720 },
+          { strokeDashoffset: 0 }
+        ], { duration: 1000, easing: 'ease-out', fill: 'forwards' });
+      }
+      if (b2) {
+        setTimeout(() => {
+          b2.setAttribute('stroke-dasharray', '660');
+          b2.setAttribute('stroke-dashoffset', '660');
+          b2.setAttribute('opacity', '0.5');
+          b2.animate([
+            { strokeDashoffset: 660 },
+            { strokeDashoffset: 0 }
+          ], { duration: 800, easing: 'ease-out', fill: 'forwards' });
+        }, 200);
+      }
+    }, 2500);
+
+    // 6. Reflection fade in (2.8s)
+    setTimeout(() => {
+      const r = document.getElementById('reflection');
+      if (r) {
+        r.animate([
+          { opacity: 0 }, { opacity: 1 }
+        ], { duration: 1500, easing: 'ease-out', fill: 'forwards' });
+      }
+    }, 2800);
+
+    // 7. Glitch blocks flash (3s)
+    [('glitch-blocks'), ('glitch-blocks2')].forEach(id => {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.animate([
+            { opacity: 0 },
+            { opacity: 0.8, offset: 0.05 },
+            { opacity: 0, offset: 0.1 },
+            { opacity: 0.6, offset: 0.15 },
+            { opacity: 0.1, offset: 0.2 },
+            { opacity: 0.7, offset: 0.25 },
+            { opacity: 0.2, offset: 0.3 },
+            { opacity: 1 }
+          ], { duration: 3000, easing: 'ease-in-out', fill: 'forwards' });
+        }
+      }, 3000);
+    });
+
+    // 8. Corner frames (3.2s)
+    setTimeout(() => {
+      const c = document.getElementById('corners');
+      if (c) {
+        c.animate([
+          { opacity: 0 }, { opacity: 1 }
+        ], { duration: 800, easing: 'ease-out', fill: 'forwards' });
+      }
+    }, 3200);
+
+    // 9. Labels + tagline (3.5s)
+    setTimeout(() => {
+      const l = document.getElementById('labels');
+      if (l) {
+        l.animate([
+          { opacity: 0 }, { opacity: 1 }
+        ], { duration: 1200, easing: 'ease-out', fill: 'forwards' });
+      }
+    }, 3500);
+
+    // 10. Particles fade in (2s) + continuous twinkle
+    setTimeout(() => {
+      const p = document.getElementById('particles');
+      if (p) {
+        p.animate([
+          { opacity: 0 }, { opacity: 1 }
+        ], { duration: 1000, easing: 'ease-out', fill: 'forwards' });
+
+        // Continuous twinkle for each particle
+        const particles = p.querySelectorAll('.particle');
+        particles.forEach((dot, i) => {
+          dot.animate([
+            { opacity: 0.2 },
+            { opacity: 0.8 },
+            { opacity: 0.3 }
+          ], { duration: 3000, delay: i * 400, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+        });
+      }
+    }, 2000);
+
+    // 11. Scan lines (3s)
+    setTimeout(() => {
+      const s = document.getElementById('scanlines');
+      if (s) {
+        s.animate([
+          { opacity: 0 }, { opacity: 1 }
+        ], { duration: 1000, easing: 'ease-out', fill: 'forwards' });
+      }
+    }, 3000);
+
+    // === CONTINUOUS ANIMATIONS (after entrance) ===
+
+    // Shard floating
+    setTimeout(() => {
+      document.querySelectorAll('.shard').forEach((el, i) => {
+        const dur = 6000 + i * 1000;
+        const dist = i % 2 === 0 ? -8 : 6;
+        const rot = i % 2 === 0 ? 2 : -2;
+        el.animate([
+          { transform: 'translateY(0) rotate(0deg)' },
+          { transform: `translateY(${dist}px) rotate(${rot}deg)` }
+        ], { duration: dur, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+      });
+    }, 4000);
+
+    // Continuous glitch flicker on main text
+    setTimeout(() => {
+      const left = document.getElementById('main-text-left');
+      if (left) {
+        left.animate([
+          { opacity: 1, transform: 'translateX(0)' },
+          { opacity: 1, transform: 'translateX(0)', offset: 0.90 },
+          { opacity: 0.4, transform: 'translateX(2px)', offset: 0.92 },
+          { opacity: 0.9, transform: 'translateX(-1px)', offset: 0.94 },
+          { opacity: 0.5, transform: 'translateX(3px)', offset: 0.96 },
+          { opacity: 1, transform: 'translateX(0)', offset: 0.98 },
+          { opacity: 1, transform: 'translateX(0)' }
+        ], { duration: 8000, iterations: Infinity, easing: 'ease-in-out' });
+      }
+    }, 4500);
+
+  })();
+</script>
+</body>
+</html>
