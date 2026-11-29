@@ -326,8 +326,10 @@ THEMES_EN = [
     ('jpnews', 'Japan News', None, None,
      "Japan's news in English, straight from NHK WORLD-JAPAN, Nippon TV, The Japan Times and other newsrooms — "
      "the most-watched uploads of the last day or two."),
+    # 2026-11-29: 並びを「YouTube の急上昇の並び」から「公開からの時間あたりの再生数」（ここ数日の曲だけ）へ変えたので説明も合わせた
     ('jmusic', 'J-Music', None, None,
-     "What Japan is listening to right now. Official MVs, in YouTube's own trending order."),
+     "What Japan is listening to right now: the Japanese music trending chart plus fresh uploads from major labels "
+     "and THE FIRST TAKE — only songs from the last few days, fastest-rising first."),
     ('travel', 'Travel', ['japan travel vlog'], 'medium',
      'Real trips, real reactions — what it actually looks like to travel Japan right now.'),
     ('food', 'Food', ['japan food tour'], 'medium',
@@ -459,6 +461,13 @@ FRESH_EN = {
 # 英語の題名の日本の猫動画（NHK WORLD の「A Cat's-Eye View of Japan」など）は本数こそ少ないが英語版の看板に
 # いちばん合うので、6本ぶんの席を残す。
 FRESH_MAX_EN = {'anime': 10, 'cute': 14}
+# 🆕 2026-11-29 Travel / Food は公開から7日(168時間)より古い動画を棚に出さない（内田さん 2026-11-28「その日のやつを」
+#    「自分が毎日使いたくなるように」）。11/29 朝の公開面は Travel 20本中5本・Food 5本しか新顔が無く、Food の15位は公開30日前だった。
+#    検索の回数は変えない（31日の検索と7日の新着の検索はそのまま投げ、並べる前に7日で切るだけ）。
+#    7日以内で20本に届かない日は、古い動画で埋めずに少ない本数のまま出す（本数はログに出す）。
+#    ベスト3は3日以内→7日以内の順に選ぶ（EN_TIERS）。
+EN_MAX_AGE_H = {'travel': 168, 'food': 168}
+EN_TIERS = {'travel': (3, 7), 'food': (3, 7)}
 
 
 def on_topic_en(key, v):
@@ -997,13 +1006,15 @@ def theme_videos(queries, dur, window=None, key=None):
 _cat_key = ''           # いま処理中の棚のキー（CATEGORY_EXCLUDE の引き当てに使う）
 
 
-def category_videos(cats, dur):
+def category_videos(cats, dur, region=None):
     """カテゴリ別の「今日の急上昇」。**検索枠を一切使わず1ユニット**で、
     YouTube 自身が今日いちばん伸びていると判定した並びがそのまま返る。
 
     search.list(order=viewCount) との決定的な違いは、あちらが「期間内の再生数合計」で
     並ぶため古い動画ほど有利なのに対し、こちらは最初から「今日の勢い」で並んでいること。
     上の段が「今日の棚」である以上、取れるならこちらが常に正しい（2026-08-27 内田さん指摘）。
+    region を渡すとその地域の急上昇を取る（2026-11-29 追加。英語版 J-Music が US のビルド中に
+    日本の音楽の急上昇を取るため。渡さなければ今までどおりエディションの REGION）。
     """
     global _last_window
     _last_window = '今日の急上昇（カテゴリ別）'
@@ -1013,7 +1024,7 @@ def category_videos(cats, dur):
     for c in cats:
         try:
             v = api('videos', {'part': 'id', 'chart': 'mostPopular', 'videoCategoryId': c,
-                               'regionCode': REGION, 'maxResults': 50})
+                               'regionCode': region or REGION, 'maxResults': 50})
         except Exception as e:
             # 1カテゴリが落ちても他で続ける（旅行19のようにJPで404になるものがある）
             print('   └ カテゴリ%s は取得できず: %s' % (c, str(e)[:60]))
@@ -1627,9 +1638,10 @@ def channel_shelf_route(key, skip_top=frozenset(), now=None):
     since = max(float(cfg.get('max_hours', 48)), float(cfg.get('fill_hours', 0)))
     cands = channel_pool(cfg, since, now)
     merged = 0
-    for cat in cfg.get('merge_categories') or []:    # カテゴリ急上昇を候補へ混ぜる（エンタメ棚）
+    for cat in cfg.get('merge_categories') or []:    # カテゴリ急上昇を候補へ混ぜる（エンタメ棚・音楽棚）
         try:
-            extra = category_videos([cat], None)
+            # merge_region … 急上昇を取る地域（英語版 J-Music は日本の急上昇。書かなければエディションの地域）
+            extra = category_videos([cat], None, region=cfg.get('merge_region'))
         except Exception as e:
             print('   └ 急上昇(カテゴリ%s)は取得できず: %s' % (cat, str(e)[:60]))
             continue
@@ -1638,7 +1650,9 @@ def channel_shelf_route(key, skip_top=frozenset(), now=None):
             if v['videoId'] not in have:
                 cands.append(v)
                 merged += 1
-    if EDITION == 'en':
+    if EDITION == 'en' and not cfg.get('any_language'):
+        # any_language … 題名の言語で外さない棚（英語版 J-Music。日本の曲は日本語の題名のまま出す方針＝
+        # 以前の jmusic_videos() も言語では外していなかった。2026-11-29）
         cands = filter_lang(cands, key)
     pool = list(cands)
     vids, info = build_channel_shelf(cands, cfg, now, skip_top=skip_top)
@@ -1665,6 +1679,9 @@ def channel_shelf_route(key, skip_top=frozenset(), now=None):
                % (cfg.get('how_source', 'official channels'), n_ch, int(info['window_h']), int(round(info['top_max_h']))))
         if info['widened']:
             how += ' (widened from %dh because fewer than 3 videos qualified)' % int(cfg.get('top3_hours', 24))
+        if merged:
+            # 2026-11-29 英語版 J-Music: 急上昇も候補に混ぜた事実を英語で書く（日本語版の上の行と同じ考え）
+            how += " / YouTube's trending chart is mixed into the candidates"
     print('   └ 棚%s: 候補%d→条件通過%d→採用%d本・ベスト3最古%.1fh・窓%dh%s（検索0回）'
           % (key, len(pool), info['eligible'], len(vids), info['top_max_h'], int(info['window_h']),
              '・広げた' if info['widened'] else ''))
@@ -3398,10 +3415,26 @@ def main_en():
                 vids, pool, how = channel_shelf_route(key, skip_top=_blk)
                 alive = set(v['videoId'] for v in pool)
             elif key == 'jmusic':
-                # 🆕 日本の音楽カテゴリの急上昇を、YouTube の並びのまま（1ユニット・検索0回）。題名は日本語のまま出す
-                pool = jmusic_videos()
-                vids = pool[:LIST_N]
-                how = "source: YouTube's music trending chart for Japan / order: YouTube's own trending order"
+                # 🆕 2026-11-29 en/sources.json に jmusic があれば、日本の音楽の急上昇＋レーベル・THE FIRST TAKE の新着を
+                #    「公開からの時間あたりの再生数」で並べる（検索0回）。YouTube の急上昇の並びのままだと、同じ曲が
+                #    1〜2週間居すわる（11/29 朝: 20本中新顔2本・公開372時間前の曲が20位）。
+                #    作れなかった日・設定が無い日は、従来の「急上昇の並びのまま」へ戻す（棚を空にしない）。
+                chan = None
+                if source_cfg(key):
+                    _blk = set(vid for (k2, vid), st in prev_streak.items() if k2 == key and st >= TOP3_MAX_STREAK)
+                    _tir = set(vid for vid, n in prev_shelf.get(key, {}).items() if n >= SHELF_MAX_DAYS)
+                    try:
+                        chan = channel_shelf_route(key, skip_top=_blk | _tir)
+                    except Exception as e:
+                        print('   └ jmusic: channel route failed (%s) -> trending order' % str(e)[:100])
+                if chan is not None:
+                    vids, pool, how = chan
+                    alive = set(v['videoId'] for v in pool)
+                else:
+                    # 従来: 日本の音楽カテゴリの急上昇を、YouTube の並びのまま（1ユニット・検索0回）。題名は日本語のまま出す
+                    pool = jmusic_videos()
+                    vids = pool[:LIST_N]
+                    how = "source: YouTube's music trending chart for Japan / order: YouTube's own trending order"
             else:
                 # EN版は全タブ NORMAL_TIERS(7/14/30日)・FILL_DAYS(31日)固定。旬/通常の区別は無い。
                 block = set(vid for (k2, vid), s in prev_streak.items()
@@ -3420,11 +3453,20 @@ def main_en():
                     _b2 = len(pool)
                     pool = [v for v in pool if v.get('views', 0) >= _minv]
                     print('   └ drop %d under %d views for this shelf: %d -> %d' % (_b2 - len(pool), _minv, _b2, len(pool)))
+                # 🆕 2026-11-29 公開から EN_MAX_AGE_H 時間より古い動画は並べない（Travel / Food・理由は定数の注記）。
+                #    時刻(pubTs)が読めない動画は古い側に倒す（新しい扱いにすると古い動画が紛れ込むのを止められない）。
+                _maxh = EN_MAX_AGE_H.get(key)
+                if _maxh:
+                    _b3 = len(pool)
+                    pool = [v for v in pool if (hours_since(v) if hours_since(v) is not None else 10 ** 6) <= _maxh]
+                    print('   └ keep only the last %dh for this shelf: %d -> %d' % (_maxh, _b3, len(pool)))
+                _tiers = EN_TIERS.get(key, NORMAL_TIERS)
+                _fill_days = (_maxh // 24) if _maxh else FILL_DAYS
                 _lim = (_fresh_only.get(key, set()), FRESH_MAX[key]) if key in FRESH_MAX else None
-                vids = rank_today(pool, hist, set(), tiers=NORMAL_TIERS, block=block | tired, tired=tired,
+                vids = rank_today(pool, hist, set(), tiers=_tiers, block=block | tired, tired=tired,
                                   limit=_lim)
                 if pool:
-                    vids = topup(vids, pool, set(), max_age=FILL_DAYS, tired=tired)
+                    vids = topup(vids, pool, set(), max_age=_fill_days, tired=tired)
                 # 🆕 2026-11-28 信頼できる作り手・公式の新着を先頭へ（en/sources.json に載っている棚だけ）。
                 #    検索候補は後ろ。新着が取れない日は何も足さない＝従来どおりの棚になる。
                 boost = channel_boost(key, skip_top=block | tired)
@@ -3452,7 +3494,7 @@ def main_en():
                 vids = demote_used(vids, keep_head=3)
                 for v in vids:
                     _used_ids.add(v['videoId'])
-                _src = 'search, last %d days' % FILL_DAYS
+                _src = 'search, last %d days' % _fill_days
                 if boost:
                     _src = ('new uploads from %d trusted channels (last %d days) first, then ' %
                             (len(source_cfg(key)['channels']), int(source_cfg(key).get('max_hours', 240)) // 24)) + _src

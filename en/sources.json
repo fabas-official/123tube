@@ -4,9 +4,9 @@
   "how_source": "English-language newsrooms covering Japan",
   "top3_hours": 36,
   "max_hours": 72,
-  "fill_hours": 240,
+  "fill_hours": 72,
   "min_views": 500,
-  "per_channel": 6,
+  "per_channel": 8,
   "pages": 2,
   "ng_title": [
    "GRAND SUMO",
@@ -16,7 +16,8 @@
    "Cool Japan",
    "Dining with the Chef",
    "Begin Japanology",
-   "Japanology"
+   "Japanology",
+   "Meet Akari"
   ],
   "channels": [
    {
@@ -78,14 +79,15 @@
     "pages": 1
    }
   ],
-  "_note": "2026-11-28 夜: 日本の英語報道だけでは新着が少なく、ベスト3に4日前の動画が残った → 海外の報道機関を足し、題名に日本の語がある動画だけ載せる（チャンネルごとの require_title）。NHK は総合チャンネルなのでニュース枠だけ。"
+  "_note": "2026-11-28 夜: 日本の英語報道だけでは新着が少なく、ベスト3に4日前の動画が残った → 海外の報道機関を足し、題名に日本の語がある動画だけ載せる（チャンネルごとの require_title）。NHK は総合チャンネルなのでニュース枠だけ。",
+  "_note2": "2026-11-29 PM: 窓を240時間→72時間（足りなくても古いニュースで埋めない）。同じ局は8本まで。11/29 朝は17本中新顔2本・最古232時間だった"
  },
  "anime": {
   "how_source": "official anime channels",
-  "max_hours": 240,
+  "max_hours": 120,
   "boost_max": 20,
   "min_views": 1000,
-  "per_channel": 8,
+  "per_channel": 10,
   "pages": 2,
   "channels": [
    {
@@ -119,11 +121,12 @@
   ],
   "top3_hours": 72,
   "boost_only": true,
-  "boost_only_min": 10
+  "boost_only_min": 10,
+  "_note": "2026-11-29 PM: 窓を240時間→120時間・同じチャンネル8本→10本（Crunchyroll は1日に十数本上げるので、8本だと古い動画が残る）。11/29 朝は16本中新顔4本・最古199時間だった"
  },
  "travel": {
   "how_source": "trusted Japan travel creators",
-  "max_hours": 336,
+  "max_hours": 168,
   "boost_max": 8,
   "min_views": 5000,
   "per_channel": 2,
@@ -167,11 +170,12 @@
    }
   ],
   "top3_hours": 96,
-  "require_title": "japan|tokyo|kyoto|osaka|hokkaido|okinawa|fuji|shinkansen|onsen|ryokan|izakaya|nagoya|fukuoka|hiroshima|nara\\b|sapporo|kobe|yokohama"
+  "require_title": "japan|tokyo|kyoto|osaka|hokkaido|okinawa|fuji|shinkansen|onsen|ryokan|izakaya|nagoya|fukuoka|hiroshima|nara\\b|sapporo|kobe|yokohama",
+  "_note": "2026-11-29 PM: 作り手の新着は7日(168時間)まで（build.py EN_MAX_AGE_H と同じ線）"
  },
  "food": {
   "how_source": "trusted Japan food creators",
-  "max_hours": 336,
+  "max_hours": 168,
   "boost_max": 8,
   "min_views": 5000,
   "per_channel": 2,
@@ -206,6 +210,60 @@
     "name": "Cooking with Dog"
    }
   ],
-  "top3_hours": 168
+  "top3_hours": 96,
+  "_note": "2026-11-29 PM: 作り手の新着は7日(168時間)まで（build.py EN_MAX_AGE_H と同じ線）"
+ },
+ "jmusic": {
+  "_note": "2026-11-29 PM: 日本語版の音楽(ongaku)と同じ発信元。日本の音楽の急上昇(merge_region=JP)＋レーベルの新着。題名は日本語のまま(any_language)",
+  "how_source": "Japanese record labels and THE FIRST TAKE",
+  "top3_hours": 72,
+  "max_hours": 120,
+  "fill_hours": 168,
+  "min_views": 10000,
+  "per_channel": 2,
+  "pages": 2,
+  "merge_categories": [
+   "10"
+  ],
+  "merge_region": "JP",
+  "any_language": true,
+  "channels": [
+   {
+    "id": "UC9zY_E8mcAo_Oq772LEZq8Q",
+    "name": "THE FIRST TAKE"
+   },
+   {
+    "id": "UChQBrFzXf85v3qHCCk80oiA",
+    "name": "AVEX"
+   },
+   {
+    "id": "UCCy_q-N7F2FOIZ6ZggHIAKg",
+    "name": "Sony Music (Japan)"
+   },
+   {
+    "id": "UCl2aT0nRejTCQO_LHZAftBw",
+    "name": "UNIVERSAL MUSIC JAPAN"
+   },
+   {
+    "id": "UCfb-Ly0RXaUGxglFJmPji1g",
+    "name": "Warner Music Japan"
+   },
+   {
+    "id": "UC4YT50DP7hbMsor8FmyEPMw",
+    "name": "Victor Entertainment"
+   },
+   {
+    "id": "UC6KEU5-KSTszEOOnAl8ZwPQ",
+    "name": "KING RECORDS"
+   },
+   {
+    "id": "UCk0IUODXaAFr5gEFlZDbzmw",
+    "name": "ponycanyon"
+   },
+   {
+    "id": "UCpRh2xmGtaVhFVuyCB271pw",
+    "name": "Lantis Channel"
+   }
+  ]
  }
 }

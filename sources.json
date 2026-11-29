@@ -174,5 +174,56 @@
    }
   ],
   "per_topic": 2
+ },
+ "ongaku": {
+  "_note": "2026-11-29 PM: 音楽の棚。YouTube の音楽の急上昇(カテゴリ10)は1〜2週間同じ曲が並ぶ（11/29 朝 20本中新顔1本・公開303時間前の曲が残る）。急上昇＋レーベルの新着を、公開からの時間あたりの再生数で並べる。検索0回。ID は channels.list(forHandle) で照合済み",
+  "how_source": "音楽レーベル・THE FIRST TAKE の公式チャンネル",
+  "top3_hours": 72,
+  "max_hours": 120,
+  "fill_hours": 168,
+  "min_views": 10000,
+  "per_channel": 2,
+  "pages": 2,
+  "merge_categories": [
+   "10"
+  ],
+  "channels": [
+   {
+    "id": "UC9zY_E8mcAo_Oq772LEZq8Q",
+    "name": "THE FIRST TAKE"
+   },
+   {
+    "id": "UChQBrFzXf85v3qHCCk80oiA",
+    "name": "AVEX"
+   },
+   {
+    "id": "UCCy_q-N7F2FOIZ6ZggHIAKg",
+    "name": "Sony Music (Japan)"
+   },
+   {
+    "id": "UCl2aT0nRejTCQO_LHZAftBw",
+    "name": "UNIVERSAL MUSIC JAPAN"
+   },
+   {
+    "id": "UCfb-Ly0RXaUGxglFJmPji1g",
+    "name": "Warner Music Japan"
+   },
+   {
+    "id": "UC4YT50DP7hbMsor8FmyEPMw",
+    "name": "Victor Entertainment"
+   },
+   {
+    "id": "UC6KEU5-KSTszEOOnAl8ZwPQ",
+    "name": "KING RECORDS"
+   },
+   {
+    "id": "UCk0IUODXaAFr5gEFlZDbzmw",
+    "name": "ponycanyon"
+   },
+   {
+    "id": "UCpRh2xmGtaVhFVuyCB271pw",
+    "name": "Lantis Channel"
+   }
+  ]
  }
 }
