@@ -402,7 +402,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .autorow .big{flex:3;min-width:180px;height:clamp(46px,6dvh,66px);font-size:clamp(17px,2vw,24px)}
 .autorow .btn{flex:1;white-space:nowrap;font-size:clamp(13px,1.6vw,18px)}
 #dres{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid #ffe14a55;border-radius:16px;padding:8px;background:rgba(6,22,43,.55)}
-#dres .dcards{flex:none;--w:min(340px,calc((100vw - 56px)/3),calc((100dvh - 440px)/1.4));gap:10px}
+#dres .dcards{flex:none;--w:min(340px,calc((100vw - 56px)/3),calc((100dvh - 510px)/1.4));gap:10px}
 #dres .dcards .card{--w:inherit;width:var(--w)}
 #dres .editing .slotb{outline:3px dashed #ffe14a;outline-offset:3px;border-radius:12px}
 .lifeline{font-size:clamp(16px,2.4vw,28px);font-weight:900;color:#9dffb4;text-align:center}
@@ -490,6 +490,8 @@ i.who{font-style:normal}
  #battle .opile{min-width:0}
  #battle .opile .pc{font-size:10px;white-space:nowrap}
 }
+@media (min-height:801px){#deck:has(.trialbar) #dres .dcards{--w:min(340px,calc((100vw - 56px)/3),calc((100dvh - 585px)/1.4))}}.pkmsg{text-align:center;color:#ffe9a8;font-size:16px;font-weight:700;padding:18px 10px}
+@media (min-height:1000px) and (min-width:800px){.pdslots .card{--w:min(204px,calc((100vw - 76px)/5))}.pdl{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}.pdc .card{--w:150px}}
 .trialbar{text-align:center;font-size:13px;line-height:1.4;color:#fff3c4;background:#5a3a00;padding:6px 10px;margin:0 0 6px;border-radius:8px}
 .trialbar a{color:#ffd24a;font-weight:800;white-space:nowrap}
 @media(max-width:480px){.trialbar{font-size:11.5px;padding:4px 8px;margin:0 0 4px}.phonebar{font-size:11px;padding:3px 8px;margin:0 0 4px}#deck #dres{justify-content:flex-start}}
@@ -498,7 +500,7 @@ i.who{font-style:normal}
  #battle.late #cp{grid-template-areas:"opiles of ." "pA mid pD" "pA mf pD" "pA go pD"}
  #opiles{justify-self:end;align-self:center;margin-left:104px}#ohand{align-self:center}
  #hint2{display:none}
- #deck:has(.trialbar) #dres .dcards{--w:min(340px,calc((100vw - 56px)/3),calc((100dvh - 500px)/1.4))}
+ #deck:has(.trialbar) #dres .dcards{--w:min(340px,calc((100vw - 56px)/3),calc((100dvh - 500px)/1.4))}#deck:not(:has(.trialbar)) #dres .dcards{--w:min(340px,calc((100vw - 56px)/3),calc((100dvh - 440px)/1.4))}
 }
 .phonebar{display:none;text-align:center;font-size:12px;line-height:1.35;color:#cfe6ff;background:#17406b;padding:6px 10px;margin:0 0 6px;border-radius:8px}
 @media(max-width:480px){.phonebar{display:block}}
@@ -540,7 +542,7 @@ i.who{font-style:normal}
 <script>
 'use strict';
 const CARDS_RAW = [{"no":0,"tier":"secret","title":"水槽の中で（グリちゃんとケイトちゃんの歌）","vid":"sRKZFpuJmJg","el":"水","style":"守り","atk":4,"def":4,"skill":19,"hp":12},{"no":1,"tier":"ssr","title":"スーパームーンの夜に","vid":"a6oC7kRn-Q4","el":"水","style":"守り","atk":4,"def":5,"skill":14,"hp":12},{"no":1,"tier":"secret","title":"スーパームーンの夜に","vid":"a6oC7kRn-Q4","el":"水","style":"守り","atk":4,"def":5,"skill":21,"hp":12},{"no":2,"tier":"ssr","title":"ジムのうた","vid":"f2NpP6DPPYo","el":"火","style":"攻め","atk":5,"def":1,"skill":13,"hp":11},{"no":2,"tier":"secret","title":"ジムのうた","vid":"f2NpP6DPPYo","el":"火","style":"攻め","atk":6,"def":1,"skill":20,"hp":12},{"no":3,"tier":"ssr","title":"グッバイ宣言〜忖度なんかいらない〜","vid":"PgrEpUynzHI","el":"火","style":"攻め","atk":5,"def":1,"skill":15,"hp":11},{"no":3,"tier":"secret","title":"グッバイ宣言〜忖度なんかいらない〜","vid":"PgrEpUynzHI","el":"火","style":"攻め","atk":6,"def":1,"skill":20,"hp":12},{"no":4,"tier":"ssr","title":"ボタニカルな風の歌","vid":"kwMT2vcZNxo","el":"土","style":"守り","atk":4,"def":5,"skill":16,"hp":11},{"no":4,"tier":"secret","title":"ボタニカルな風の歌","vid":"kwMT2vcZNxo","el":"土","style":"守り","atk":4,"def":5,"skill":21,"hp":12},{"no":5,"tier":"ssr","title":"鉄の花束","vid":"aZFA-zR9YMg","el":"水","style":"ほどほど","atk":5,"def":2,"skill":13,"hp":7},{"no":5,"tier":"secret","title":"鉄の花束","vid":"aZFA-zR9YMg","el":"水","style":"ほどほど","atk":4,"def":2,"skill":22,"hp":12},{"no":6,"tier":"ssr","title":"星屑の巡礼","vid":"S_6a9NdXjUQ","el":"風","style":"ほどほど","atk":3,"def":3,"skill":17,"hp":11},{"no":6,"tier":"secret","title":"星屑の巡礼","vid":"S_6a9NdXjUQ","el":"風","style":"ほどほど","atk":4,"def":2,"skill":22,"hp":12},{"no":7,"tier":"ssr","title":"仮面マスカレイド","vid":"eAW9G7a_MIo","el":"火","style":"ほどほど","atk":3,"def":3,"skill":17,"hp":11},{"no":8,"tier":"ssr","title":"Step by step","vid":"A3b2G1g6vgM","el":"風","style":"攻め","atk":5,"def":1,"skill":13,"hp":11},{"no":9,"tier":"ssr","title":"夜の手","vid":"UR-MPm6u14s","el":"水","style":"ほどほど","atk":4,"def":3,"skill":16,"hp":11},{"no":9,"tier":"secret","title":"夜の手","vid":"UR-MPm6u14s","el":"水","style":"ほどほど","atk":4,"def":3,"skill":18,"hp":12},{"no":10,"tier":"ssr","title":"卒業の朝に","vid":"ioI25tY1Phs","el":"土","style":"守り","atk":4,"def":5,"skill":14,"hp":12},{"no":10,"tier":"secret","title":"卒業の朝に","vid":"ioI25tY1Phs","el":"土","style":"守り","atk":4,"def":4,"skill":19,"hp":12},{"no":11,"tier":"ssr","title":"希望の羽根","vid":"SRCVyk7L7RY","el":"風","style":"守り","atk":4,"def":5,"skill":14,"hp":12},{"no":11,"tier":"secret","title":"希望の羽根","vid":"SRCVyk7L7RY","el":"風","style":"守り","atk":4,"def":4,"skill":19,"hp":12},{"no":12,"tier":"ssr","title":"永遠の花 Eternal Flower","vid":"3cNIwaSC7jU","el":"水","style":"守り","atk":4,"def":5,"skill":16,"hp":11},{"no":13,"tier":"ssr","title":"Snow drop","vid":"qSJjnkicG_Y","el":"土","style":"ほどほど","atk":5,"def":2,"skill":13,"hp":7},{"no":13,"tier":"secret","title":"Snow drop","vid":"qSJjnkicG_Y","el":"土","style":"ほどほど","atk":4,"def":3,"skill":18,"hp":12},{"no":14,"tier":"ssr","title":"だんだだん","vid":"uXLG2jsKa40","el":"火","style":"攻め","atk":5,"def":0,"skill":13,"hp":14},{"no":15,"tier":"ssr","title":"蛙の都市","vid":"S4h-W0z1jMo","el":"土","style":"ほどほど","atk":4,"def":3,"skill":16,"hp":11},{"no":16,"tier":"ssr","title":"人生の軌跡 〜果てしなき旅路〜","vid":"qD0-JzWZK1A","el":"風","style":"攻め","atk":5,"def":1,"skill":15,"hp":11},{"no":17,"tier":"r","title":"モンキーターン","vid":"cm1M5cbZ6K8","el":"火","style":"攻め","atk":6,"def":0,"skill":9,"hp":10},{"no":18,"tier":"r","title":"ピンク・バレンタインの夜に","vid":"7LU1hvQZ3oU","el":"土","style":"ほどほど","atk":3,"def":2,"skill":7,"hp":10},{"no":19,"tier":"r","title":"Snowman Cha Cha Cha","vid":"i4hWwTDOQsM","el":"土","style":"攻め","atk":6,"def":0,"skill":9,"hp":10},{"no":20,"tier":"r","title":"per person","vid":"XCU2mTpGaV8","el":"土","style":"ほどほど","atk":5,"def":2,"skill":10,"hp":10},{"no":21,"tier":"r","title":"影の重み","vid":"1rAC5zKdbS8","el":"水","style":"守り","atk":4,"def":5,"skill":11,"hp":10},{"no":22,"tier":"r","title":"ぼくは、ずんだもん","vid":"YT1Dqp4XfY8","el":"土","style":"ほどほど","atk":4,"def":2,"skill":12,"hp":5},{"no":23,"tier":"r","title":"雪のあとで","vid":"IZVGm7K0gjM","el":"水","style":"守り","atk":4,"def":4,"skill":8,"hp":11},{"no":24,"tier":"r","title":"A Sea of Milk","vid":"WSeK-eZBVNQ","el":"土","style":"守り","atk":4,"def":4,"skill":8,"hp":12},{"no":25,"tier":"r","title":"-Reign of Rain-","vid":"eJhkpgVOLtM","el":"水","style":"ほどほど","atk":3,"def":2,"skill":7,"hp":10},{"no":26,"tier":"r","title":"君のいない夏","vid":"ilhcOuyql-k","el":"水","style":"守り","atk":4,"def":4,"skill":8,"hp":12},{"no":27,"tier":"r","title":"グフ～蒼き鋼鉄の闘志～","vid":"epUINV1PD48","el":"火","style":"攻め","atk":6,"def":1,"skill":10,"hp":10},{"no":28,"tier":"r","title":"MBTIの概念～孤独な夜～","vid":"JBhbiigkMjo","el":"水","style":"ほどほど","atk":5,"def":2,"skill":10,"hp":10},{"no":29,"tier":"r","title":"機動戦士ガンダム 逆襲のシャア","vid":"Ibw1vVU6O_o","el":"火","style":"攻め","atk":5,"def":0,"skill":12,"hp":13},{"no":30,"tier":"r","title":"再生","vid":"3MOPs5uJT1Y","el":"風","style":"ほどほど","atk":5,"def":2,"skill":10,"hp":10},{"no":31,"tier":"r","title":"Transparent Room","vid":"csTR51_fC3Q","el":"水","style":"守り","atk":4,"def":5,"skill":11,"hp":10},{"no":32,"tier":"r","title":"デジタルの風","vid":"miZCkL3p6X4","el":"風","style":"攻め","atk":6,"def":0,"skill":9,"hp":10},{"no":33,"tier":"r","title":"チーム友達","vid":"uugs7ZIID7Y","el":"土","style":"ほどほど","atk":3,"def":2,"skill":7,"hp":10},{"no":34,"tier":"r","title":"The Hundred Years of Solitude","vid":"IwLTpegY15Q","el":"水","style":"守り","atk":4,"def":4,"skill":8,"hp":11},{"no":35,"tier":"r","title":"All in on the vibes","vid":"tg7MRxQ3NWw","el":"風","style":"攻め","atk":6,"def":1,"skill":10,"hp":10},{"no":36,"tier":"r","title":"風呂キャンセルの夜","vid":"fFIcgPEG6_8","el":"土","style":"守り","atk":4,"def":5,"skill":11,"hp":10},{"no":37,"tier":"r","title":"ウォッカの波、ラムの風","vid":"ajdOyUPQilc","el":"火","style":"攻め","atk":6,"def":0,"skill":9,"hp":10},{"no":38,"tier":"r","title":"透明な部屋","vid":"jyeiDwZqnw8","el":"水","style":"守り","atk":4,"def":4,"skill":8,"hp":12},{"no":39,"tier":"r","title":"新しい朝のステップ","vid":"r88a4JgPpKc","el":"風","style":"ほどほど","atk":4,"def":2,"skill":12,"hp":5},{"no":40,"tier":"r","title":"迷宮の百年","vid":"H5TbcEsI2tc","el":"土","style":"守り","atk":4,"def":4,"skill":8,"hp":11},{"no":41,"tier":"r","title":"なぜなぜの夜に","vid":"V2pQjeOVOQA","el":"水","style":"ほどほど","atk":4,"def":2,"skill":12,"hp":5},{"no":42,"tier":"r","title":"バカで何が悪い？","vid":"grgDvFqNUtg","el":"土","style":"攻め","atk":6,"def":1,"skill":10,"hp":10},{"no":43,"tier":"r","title":"バイブス全振り","vid":"-48jKIrO3rQ","el":"火","style":"攻め","atk":6,"def":1,"skill":10,"hp":10},{"no":44,"tier":"r","title":"僕のヒーローアカデミア","vid":"Ni5L6H2V2yw","el":"火","style":"攻め","atk":5,"def":0,"skill":12,"hp":13},{"no":45,"tier":"r","title":"Why Why Night","vid":"LHujv9vNlYg","el":"水","style":"ほどほど","atk":3,"def":2,"skill":7,"hp":10},{"no":46,"tier":"r","title":"Me in the Sea","vid":"_aF7p1U4uLU","el":"水","style":"守り","atk":4,"def":5,"skill":11,"hp":10},{"no":47,"tier":"r","title":"Shoelace","vid":"MCzuhsed8nE","el":"風","style":"ほどほど","atk":3,"def":2,"skill":7,"hp":10},{"no":48,"tier":"r","title":"重MSドム～宇宙の戦士たち～","vid":"kllRymEDl3U","el":"火","style":"攻め","atk":6,"def":0,"skill":9,"hp":10},{"no":49,"tier":"r","title":"限界の向こう側","vid":"hwBFoG4wDzI","el":"風","style":"攻め","atk":5,"def":0,"skill":12,"hp":13},{"no":50,"tier":"r","title":"シャアザク～赤の鋼鉄～","vid":"Ec40a-1b8ig","el":"火","style":"攻め","atk":6,"def":1,"skill":10,"hp":10},{"no":51,"tier":"r","title":"最悪の先","vid":"YG1AQE_jElE","el":"火","style":"守り","atk":4,"def":4,"skill":8,"hp":12},{"no":52,"tier":"r","title":"靴ひも","vid":"F2FC46mQGJs","el":"風","style":"ほどほど","atk":5,"def":2,"skill":10,"hp":10},{"no":53,"tier":"r","title":"春よ、どうか来て","vid":"5g5kodYTFdM","el":"風","style":"守り","atk":4,"def":4,"skill":8,"hp":11},{"no":54,"tier":"r","title":"ギャン～赤き独眼～","vid":"5AGGig1Z2TQ","el":"火","style":"攻め","atk":5,"def":0,"skill":12,"hp":13},{"no":55,"tier":"r","title":"旅立ち～On the Day of Departure～","vid":"DeCeDqrlWkY","el":"風","style":"ほどほど","atk":4,"def":2,"skill":12,"hp":5},{"no":56,"tier":"n","title":"こたつの中で","vid":"eLYhJt8qZeQ","el":"土","style":"守り","atk":3,"def":4,"skill":2,"hp":8},{"no":57,"tier":"n","title":"呪術廻戦 ～ 宿命の戦舞～","vid":"dbjpNxlmtZU","el":"火","style":"攻め","atk":5,"def":1,"skill":5,"hp":6},{"no":58,"tier":"n","title":"迷路の中のチーズ","vid":"a9yN_JwRIa0","el":"土","style":"ほどほど","atk":4,"def":2,"skill":5,"hp":12},{"no":59,"tier":"n","title":"影の中で","vid":"omWTkpxArbY","el":"水","style":"ほどほど","atk":4,"def":2,"skill":4,"hp":9},{"no":60,"tier":"n","title":"さつまいもタイム","vid":"WwwTL_vllcw","el":"土","style":"ほどほど","atk":4,"def":2,"skill":4,"hp":9},{"no":61,"tier":"n","title":"雪舞う街角 メリークリスマス","vid":"z668fUmWKLQ","el":"土","style":"守り","atk":4,"def":4,"skill":6,"hp":11},{"no":62,"tier":"n","title":"推しの子 ～雪舞う夜の星屑～","vid":"RG9hGsdtt0s","el":"火","style":"攻め","atk":5,"def":0,"skill":1,"hp":11},{"no":63,"tier":"n","title":"恵方の夜","vid":"8tpIYMXkrjA","el":"土","style":"守り","atk":3,"def":3,"skill":2,"hp":7},{"no":64,"tier":"n","title":"ホリミヤ～春風に揺れる始まりの歌～","vid":"zERL-jXVo9Q","el":"風","style":"ほどほど","atk":4,"def":2,"skill":4,"hp":9},{"no":65,"tier":"n","title":"きのこの山～夜の森のきのこたち～","vid":"DEABhEqrGi8","el":"土","style":"ほどほど","atk":3,"def":2,"skill":1,"hp":6},{"no":66,"tier":"n","title":"PRhythm of Fate","vid":"B0HoipAfP1g","el":"火","style":"攻め","atk":6,"def":0,"skill":4,"hp":13},{"no":67,"tier":"n","title":"運命の糸","vid":"dkYnxPpdZlQ","el":"火","style":"攻め","atk":5,"def":1,"skill":5,"hp":6},{"no":68,"tier":"n","title":"RX-76ボール～鋼鉄の胎動～","vid":"eEJKCGmU740","el":"火","style":"攻め","atk":5,"def":0,"skill":1,"hp":11},{"no":69,"tier":"n","title":"ミクの夢","vid":"b7Ve8Aj7rUY","el":"風","style":"ほどほど","atk":3,"def":2,"skill":1,"hp":6},{"no":70,"tier":"n","title":"牛乳の海","vid":"cy20LQSNe0g","el":"水","style":"守り","atk":3,"def":3,"skill":2,"hp":7},{"no":71,"tier":"n","title":"BLEACH～黒き刃よ～","vid":"OHKtMeeOYqM","el":"火","style":"攻め","atk":6,"def":0,"skill":4,"hp":13},{"no":72,"tier":"n","title":"アムロレイ～宇宙の果てに響く声～","vid":"3TlagnA-l00","el":"火","style":"攻め","atk":5,"def":1,"skill":5,"hp":6},{"no":73,"tier":"n","title":"失われた季節","vid":"1raxdmUgn7k","el":"水","style":"守り","atk":2,"def":3,"skill":3,"hp":9},{"no":74,"tier":"n","title":"ずんだもん","vid":"TcFW0RpvvTg","el":"土","style":"ほどほど","atk":3,"def":2,"skill":3,"hp":7},{"no":75,"tier":"n","title":"ドラえもん～未来の夢～","vid":"WHGkJV1hLtc","el":"風","style":"ほどほど","atk":3,"def":2,"skill":3,"hp":7},{"no":76,"tier":"n","title":"雑草ヒント","vid":"m5Hh6nMKO0Q","el":"火","style":"攻め","atk":5,"def":0,"skill":1,"hp":11},{"no":77,"tier":"n","title":"シャア専用ズゴック～赤き海の幻影～","vid":"TIigkCUSoOU","el":"火","style":"攻め","atk":6,"def":0,"skill":4,"hp":13},{"no":78,"tier":"n","title":"呪術廻戦 ～ 宿命の静舞～","vid":"J-P2yS3wY-U","el":"水","style":"守り","atk":3,"def":4,"skill":2,"hp":8},{"no":79,"tier":"n","title":"Station platform","vid":"4m7-Ua8PKGQ","el":"水","style":"ほどほど","atk":3,"def":2,"skill":1,"hp":6},{"no":80,"tier":"n","title":"NARUTO  ナルト 閃光のカカシ","vid":"sNYRLekN74s","el":"火","style":"攻め","atk":5,"def":1,"skill":5,"hp":6},{"no":81,"tier":"n","title":"桜の枝垂れる夜に","vid":"NesKKo6sLi0","el":"水","style":"守り","atk":4,"def":4,"skill":6,"hp":11},{"no":82,"tier":"n","title":"自分にやさしく","vid":"H60x2kS_eh0","el":"土","style":"守り","atk":2,"def":3,"skill":3,"hp":9},{"no":83,"tier":"n","title":"ザクII～宇宙の砂漠を行く～","vid":"Xgy4dbX1N_g","el":"火","style":"攻め","atk":5,"def":0,"skill":1,"hp":11},{"no":84,"tier":"n","title":"ゆるキャン△～焚き火の歌～","vid":"PQnUWvXFiIs","el":"土","style":"守り","atk":3,"def":4,"skill":2,"hp":8},{"no":85,"tier":"n","title":"現代の将軍","vid":"Qvai9YSXY_s","el":"火","style":"攻め","atk":6,"def":0,"skill":4,"hp":13},{"no":86,"tier":"n","title":"三度の恋","vid":"QQL2n7YNkDo","el":"水","style":"ほどほど","atk":3,"def":2,"skill":3,"hp":7},{"no":87,"tier":"n","title":"記憶の中で","vid":"Uy8UHWA10so","el":"水","style":"守り","atk":3,"def":3,"skill":2,"hp":7},{"no":88,"tier":"n","title":"愛の風が吹くバレンタイン～ヨル～","vid":"MgVxQ0pi-lc","el":"風","style":"ほどほど","atk":4,"def":2,"skill":5,"hp":12},{"no":89,"tier":"n","title":"北風小僧の寒太郎～寒太郎の旅～","vid":"2SF4sITxtho","el":"水","style":"ほどほど","atk":4,"def":2,"skill":5,"hp":12},{"no":90,"tier":"n","title":"涙の旋律","vid":"b7hE3h_cKUo","el":"水","style":"守り","atk":2,"def":3,"skill":3,"hp":9},{"no":91,"tier":"n","title":"春の雪","vid":"a3q1oLkblds","el":"水","style":"守り","atk":3,"def":4,"skill":2,"hp":8},{"no":92,"tier":"n","title":"Feathers of Hope","vid":"MWnmvv-CcqU","el":"風","style":"守り","atk":3,"def":3,"skill":2,"hp":7},{"no":93,"tier":"n","title":"The Boat of Words","vid":"G4IL-RNZ3yA","el":"水","style":"守り","atk":4,"def":4,"skill":6,"hp":11},{"no":94,"tier":"n","title":"百年の孤独","vid":"tX6rIYAQx08","el":"水","style":"守り","atk":3,"def":3,"skill":2,"hp":7},{"no":95,"tier":"n","title":"羽ばたきの先に","vid":"LeOJK1oAvbI","el":"風","style":"攻め","atk":5,"def":1,"skill":5,"hp":6},{"no":96,"tier":"n","title":"春のうららに揺れる荒川","vid":"PyQ5EtAT4r8","el":"風","style":"ほどほど","atk":4,"def":2,"skill":4,"hp":9},{"no":97,"tier":"n","title":"Neo Universe","vid":"fEpSpiVZ5AE","el":"風","style":"攻め","atk":5,"def":0,"skill":1,"hp":11},{"no":98,"tier":"n","title":"大丈夫、大丈夫、私なら","vid":"3nxYzXwwGG0","el":"風","style":"守り","atk":2,"def":3,"skill":3,"hp":9},{"no":99,"tier":"n","title":"ザクの日！","vid":"AczFqx7-HN8","el":"火","style":"攻め","atk":5,"def":1,"skill":5,"hp":6},{"no":100,"tier":"n","title":"幻想の桜夜曲","vid":"DRFp3-1QHJA","el":"水","style":"守り","atk":2,"def":3,"skill":3,"hp":9},{"no":101,"tier":"n","title":"なぁぜなぁぜ","vid":"rDL7XoAk0D0","el":"風","style":"ほどほど","atk":3,"def":2,"skill":1,"hp":6},{"no":102,"tier":"n","title":"雪だるまのチャチャチャ","vid":"vv4Ir0smuhM","el":"土","style":"攻め","atk":5,"def":1,"skill":5,"hp":6},{"no":103,"tier":"n","title":"歌の地平線","vid":"j8y15PNnQ7k","el":"火","style":"攻め","atk":5,"def":0,"skill":1,"hp":11},{"no":104,"tier":"n","title":"マチルダの声","vid":"0-UmdID0W9o","el":"水","style":"守り","atk":3,"def":4,"skill":2,"hp":8},{"no":105,"tier":"n","title":"証言（あかし）","vid":"2S7Yrnr9f_0","el":"火","style":"ほどほど","atk":4,"def":2,"skill":4,"hp":9},{"no":106,"tier":"n","title":"永遠の花 Eternal Flower花青","vid":"g7mHOeCCSbU","el":"水","style":"守り","atk":4,"def":4,"skill":6,"hp":11},{"no":107,"tier":"n","title":"ひとりごと","vid":"h2yR2nbs8ZQ","el":"水","style":"守り","atk":3,"def":3,"skill":2,"hp":7},{"no":108,"tier":"n","title":"言葉の舟","vid":"K17qxO0ZHCY","el":"水","style":"守り","atk":2,"def":3,"skill":3,"hp":9},{"no":109,"tier":"n","title":"桜舞う空","vid":"xMkyH6qf6mM","el":"風","style":"ほどほど","atk":3,"def":2,"skill":3,"hp":7},{"no":110,"tier":"n","title":"クリスマスの魔法","vid":"VlT4KsO9QBQ","el":"土","style":"守り","atk":4,"def":4,"skill":6,"hp":11},{"no":111,"tier":"n","title":"On Valentine's Night","vid":"7rYulkTTTyI","el":"風","style":"ほどほど","atk":4,"def":2,"skill":5,"hp":12},{"no":112,"tier":"n","title":"Labyrinth Door","vid":"GCAY59xZX24","el":"水","style":"ほどほど","atk":4,"def":2,"skill":4,"hp":9},{"no":113,"tier":"n","title":"The Magic of Christmas","vid":"dtB8E6JyFMk","el":"土","style":"守り","atk":3,"def":3,"skill":2,"hp":7},{"no":114,"tier":"n","title":"優しさの処方","vid":"vg466rsUkeg","el":"土","style":"守り","atk":2,"def":3,"skill":3,"hp":9},{"no":115,"tier":"n","title":"スマホを落としただけで","vid":"iyh6_1xdohE","el":"風","style":"ほどほど","atk":4,"def":2,"skill":4,"hp":9},{"no":116,"tier":"n","title":"家の不思議","vid":"sFZO1U3hG2A","el":"土","style":"ほどほど","atk":4,"def":2,"skill":5,"hp":12},{"no":117,"tier":"n","title":"パーソナルカラー～色彩の詩～","vid":"mgMjeOIPX0w","el":"土","style":"ほどほど","atk":4,"def":2,"skill":4,"hp":9},{"no":118,"tier":"n","title":"セミリタイヤの光","vid":"PlbHA30JpWg","el":"風","style":"ほどほど","atk":3,"def":2,"skill":1,"hp":6},{"no":119,"tier":"n","title":"風に舞う桜の道で","vid":"UvUvhfk6NXA","el":"風","style":"ほどほど","atk":3,"def":2,"skill":3,"hp":7},{"no":120,"tier":"n","title":"ラブライフ～春風に揺れる始まりの歌～","vid":"v27C3TAkkLg","el":"風","style":"ほどほど","atk":4,"def":2,"skill":5,"hp":12},{"no":121,"tier":"n","title":"旅立ちの日に","vid":"1znhoVmFGDY","el":"風","style":"守り","atk":3,"def":4,"skill":2,"hp":8},{"no":122,"tier":"n","title":"バレンタインの夜にt","vid":"is-18AKmMJY","el":"風","style":"ほどほど","atk":4,"def":2,"skill":4,"hp":9},{"no":123,"tier":"n","title":"春が来た","vid":"45yUMmXSpv0","el":"風","style":"攻め","atk":6,"def":0,"skill":4,"hp":13},{"no":124,"tier":"n","title":"迷宮の正解","vid":"Mfq2rUl3JmA","el":"風","style":"ほどほど","atk":3,"def":2,"skill":1,"hp":6},{"no":125,"tier":"n","title":"愛の風が吹くバレンタイン～ロイド～","vid":"Sc8eHHscz6E","el":"風","style":"ほどほど","atk":3,"def":2,"skill":3,"hp":7},{"no":126,"tier":"n","title":"駅のホーム","vid":"DdMpvxV8EHk","el":"水","style":"守り","atk":3,"def":4,"skill":2,"hp":8},{"no":127,"tier":"n","title":"In the shadows","vid":"IdnqFnEDMts","el":"火","style":"ほどほど","atk":3,"def":2,"skill":1,"hp":6},{"no":128,"tier":"n","title":"春の足音","vid":"PH06NzNbgTU","el":"土","style":"ほどほど","atk":3,"def":2,"skill":1,"hp":6},{"no":129,"tier":"n","title":"夜の舟","vid":"pAUq_7bCbV8","el":"水","style":"守り","atk":4,"def":4,"skill":6,"hp":11},{"no":130,"tier":"n","title":"Eight Million Gods","vid":"-aArJ1Ms9V8","el":"火","style":"攻め","atk":6,"def":0,"skill":4,"hp":13},{"no":131,"tier":"n","title":"海の中の私","vid":"Ee0q3vgKxlw","el":"水","style":"守り","atk":3,"def":3,"skill":2,"hp":7},{"no":132,"tier":"n","title":"ねむい朝","vid":"OCKJ-qV9a8o","el":"土","style":"守り","atk":3,"def":4,"skill":2,"hp":8},{"no":133,"tier":"n","title":"赤鬼の涙","vid":"rmqo2KrR6qY","el":"水","style":"守り","atk":2,"def":3,"skill":3,"hp":9},{"no":134,"tier":"n","title":"エルメスの舞","vid":"-dxXdbDLXks","el":"火","style":"攻め","atk":5,"def":1,"skill":5,"hp":6},{"no":135,"tier":"n","title":"Three Loves","vid":"yGK1CaypsoA","el":"水","style":"ほどほど","atk":3,"def":2,"skill":1,"hp":6},{"no":136,"tier":"n","title":"Vodka Waves, Rum Winds","vid":"EIUvxSAd74Y","el":"火","style":"攻め","atk":5,"def":0,"skill":1,"hp":11},{"no":137,"tier":"n","title":"手を洗う物語","vid":"vst2tgBFQBk","el":"土","style":"守り","atk":4,"def":4,"skill":6,"hp":11},{"no":138,"tier":"n","title":"新しい扉～新生活の始まり～","vid":"t-LQGCBMja8","el":"風","style":"攻め","atk":5,"def":1,"skill":5,"hp":6},{"no":139,"tier":"n","title":"吉野の桜~SAKURA~","vid":"wCzyeOtej8o","el":"風","style":"守り","atk":4,"def":4,"skill":6,"hp":11},{"no":140,"tier":"n","title":"シンプルな幸せ","vid":"z_JKOQN6Wig","el":"土","style":"守り","atk":3,"def":3,"skill":2,"hp":7},{"no":141,"tier":"n","title":"Spring, please come","vid":"M9NyB3N0pN8","el":"風","style":"守り","atk":3,"def":3,"skill":2,"hp":7},{"no":142,"tier":"n","title":"甘美な夜","vid":"sJze9l3w_oc","el":"土","style":"ほどほど","atk":3,"def":2,"skill":3,"hp":7},{"no":143,"tier":"n","title":"レオン","vid":"euE9lqDutD4","el":"火","style":"ほどほど","atk":3,"def":2,"skill":3,"hp":7},{"no":144,"tier":"n","title":"バレエコアの舞台","vid":"PG4HvCs3Hoc","el":"風","style":"攻め","atk":5,"def":0,"skill":1,"hp":11},{"no":145,"tier":"n","title":"スライム～青いしずく～","vid":"5QfNplLD5ME","el":"水","style":"守り","atk":3,"def":4,"skill":2,"hp":8},{"no":146,"tier":"n","title":"Gのレコンギスタ～光の粒～宇宙編～","vid":"poL7MrUemks","el":"風","style":"攻め","atk":6,"def":0,"skill":4,"hp":13},{"no":147,"tier":"n","title":"シャインマスカットボンボン","vid":"m6S8YBAl-F4","el":"土","style":"ほどほど","atk":4,"def":2,"skill":5,"hp":12},{"no":148,"tier":"n","title":"推し活と私の夜","vid":"0nil-BghE7A","el":"土","style":"ほどほど","atk":4,"def":2,"skill":4,"hp":9},{"no":149,"tier":"n","title":"月夜の街角","vid":"YKqhNfk7dnI","el":"水","style":"ほどほど","atk":3,"def":2,"skill":3,"hp":7},{"no":150,"tier":"n","title":"クリスマスの夜に","vid":"682y0U5MsYM","el":"水","style":"守り","atk":4,"def":4,"skill":6,"hp":11},{"no":151,"tier":"n","title":"言えなかった言葉","vid":"0pnZb3rcy90","el":"水","style":"守り","atk":3,"def":3,"skill":2,"hp":7},{"no":152,"tier":"n","title":"月下美人","vid":"fmgkpgZbduc","el":"水","style":"守り","atk":2,"def":3,"skill":3,"hp":9},{"no":153,"tier":"n","title":"#クイックの日","vid":"ZbKD28YqxYk","el":"土","style":"攻め","atk":5,"def":0,"skill":1,"hp":11},{"no":154,"tier":"n","title":"夜勤明けの静けさ","vid":"-owX3PyWhl4","el":"水","style":"守り","atk":3,"def":4,"skill":2,"hp":8},{"no":155,"tier":"n","title":"Gのレコンギスタ～光の粒～地上編～","vid":"kj5GHmA1tq8","el":"土","style":"ほどほど","atk":3,"def":2,"skill":1,"hp":6},{"no":156,"tier":"n","title":"うまい棒のメロディ","vid":"a3UYpTk08w0","el":"土","style":"攻め","atk":6,"def":0,"skill":4,"hp":13},{"no":157,"tier":"n","title":"面倒だ信じてしまおwikipedia","vid":"Bi3z0dyM-Tc","el":"風","style":"ほどほど","atk":4,"def":2,"skill":5,"hp":12},{"no":158,"tier":"n","title":"けいおん～春風に揺れる始まりの歌～","vid":"ZjCwkIji_8o","el":"風","style":"ほどほど","atk":4,"def":2,"skill":4,"hp":9},{"no":159,"tier":"n","title":"ボール～鋼鉄の胎動～","vid":"MqyPS-0T3tU","el":"火","style":"攻め","atk":6,"def":0,"skill":4,"hp":13},{"no":160,"tier":"n","title":"鬼丸国綱","vid":"U2dImGGtOGA","el":"火","style":"攻め","atk":5,"def":1,"skill":5,"hp":6},{"no":161,"tier":"n","title":"どんぐりころころ～どんぐりのたび～","vid":"UEXSdU-sWsQ","el":"土","style":"ほどほど","atk":3,"def":2,"skill":3,"hp":7},{"no":162,"tier":"n","title":"コスモスの風","vid":"xcRf7OsQ2S8","el":"風","style":"守り","atk":2,"def":3,"skill":3,"hp":9},{"no":163,"tier":"n","title":"雪降る街角","vid":"boI9nXnVowU","el":"土","style":"守り","atk":2,"def":3,"skill":3,"hp":9},{"no":164,"tier":"n","title":"雪夜の叫び","vid":"A0r5bd5RebM","el":"火","style":"攻め","atk":5,"def":0,"skill":1,"hp":11},{"no":165,"tier":"n","title":"もみの木の詩","vid":"t4hg--pub00","el":"水","style":"守り","atk":4,"def":4,"skill":6,"hp":11},{"no":166,"tier":"n","title":"銀河鉄道999 ～星空の駅～","vid":"5QAa8YC7jXY","el":"風","style":"ほどほど","atk":3,"def":2,"skill":1,"hp":6},{"no":167,"tier":"n","title":"リップ解禁～解き放たれた赤～","vid":"Pe_pw4zisn4","el":"火","style":"攻め","atk":6,"def":0,"skill":4,"hp":13},{"no":168,"tier":"n","title":"仮面の中の真実","vid":"GJUN_AZvGVo","el":"火","style":"攻め","atk":5,"def":1,"skill":5,"hp":6},{"no":169,"tier":"n","title":"月が導く異世界道中～スーパームーンの夜に～","vid":"kqeHAWwHxNI","el":"水","style":"ほどほど","atk":4,"def":2,"skill":5,"hp":12},{"no":170,"tier":"n","title":"雪降る街角～バラード～","vid":"3gdy2KNbNc0","el":"土","style":"守り","atk":3,"def":4,"skill":2,"hp":8},{"no":171,"tier":"n","title":"言葉の刃","vid":"WTABa1lU_PY","el":"火","style":"攻め","atk":5,"def":0,"skill":1,"hp":11},{"no":172,"tier":"n","title":"ハートの秘密","vid":"zMAp1uzefuw","el":"風","style":"ほどほど","atk":3,"def":2,"skill":3,"hp":7},{"no":173,"tier":"n","title":"大統領の椅子","vid":"2fYx0Rk5rjw","el":"火","style":"攻め","atk":6,"def":0,"skill":4,"hp":13},{"no":174,"tier":"n","title":"The President's Chair","vid":"8FM6Pdp_SGk","el":"火","style":"ほどほど","atk":4,"def":2,"skill":5,"hp":12}];
-const RULES = {"life":33,"max_turns":12,"elem_bonus":2,"star_limits":[4,5,6,7,8,9,10],"stars":{"n":1,"r":2,"ssr":3,"secret":4},"helper":{"attack_damage_mult":1.0,"guard_skill_scale":2.0,"block_return_ratio":0.5,"borrow_penalty":1,"attack_helper":"追い打ち: 相手のライフへ、その札の攻×attack_damage_mult のダメージ（列・守りと関係なし）。特性も働く。","guard_helper":"受け止め: 相手が攻めの助っ人（追い打ち）を出していたら止めて、止めた分の半分（切り上げ）を相手に返す。特性は2倍。","borrow_note":"持っていない札（借りた札）は攻−1・守−1（0未満にならない）。特性はそのまま。","rotate_note":"山の上の札は、使わなければターンの終わりに山の下へ回る。使った札は山から無くなる。両方の山のいちばん上は両方から見える。"},"computer_pick":{"攻め重視":{"F":0.25,"A":0.55,"D":0.2},"守り重視":{"F":0.3,"A":0.2,"D":0.5},"特性重視":{"F":0.55,"A":0.25,"D":0.2},"note":"コンピューターが4ターン目以降に選ぶ種類の割合（F=場の札の使い直し A=攻めの山 D=守りの山）。1〜3ターン目は未出しの札から一様ランダム。型は自分の3枚の向きの多い方（予告は画面に出さない）。"},"opp_life_bonus":[5,5,6,6,5,5,6],"life_base":33,"pile_deck":{"size":10,"star_cap":12,"fill":"borrow","computer_own_rate":[0.3,0.3,0.3,0.3,0.3,0.3,0.3],"note":"コンピューターの山も同じ作り方で、computer_own_rate=持っている札の率（面ごと）。自分の山=自分で選んだ札（攻めの山・守りの山それぞれ10枚まで・どの札でも入れられる・デッキの3枚とは重ねない）＋足りない分は持っていない札から借りた札で埋める。対戦ごとにまぜる。star_cap=山1つの星の合計の上限（null=なし）。"},"elem":{"strong_per_same":1.5,"strong_cap":3,"weak":1,"note":"印が相手の札に強い時、自分の場の同じ印の札の数（自分を含む・最大3）×1.5（小数は切り捨て＝1枚+1・2枚+3・3枚+4）を攻に足す（濃度）。弱い時は−1。"},"aim":true,"computer_target_greedy":{"攻め重視":0.8,"守り重視":0.4,"特性重視":0.6,"note":"コンピューターがねらう札を、ダメージ最大の札にする確率。それ以外はでたらめ。"},"computer_think_rate":0.8,"computer_open":"random","min_damage_ratio":0.5,"skills":[{"id":1,"name":"はげまし","tier":"n","text":"場の味方全員の攻+1","rule":"場にいる間ずっと、場の味方全員の攻が+1。使い直したターンは、もう1回ぶん上乗せ。","p":{"k_tat":1},"mode":"keep","mode_label":"毎ターン"},{"id":2,"name":"まもりび","tier":"n","text":"場の味方全員の守+1","rule":"場にいる間ずっと、場の味方全員の守が+1。使い直したターンは上乗せ。","p":{"k_tdef":1},"mode":"keep","mode_label":"毎ターン"},{"id":3,"name":"いやし","tier":"n","text":"毎ターンライフ+2","rule":"場にいる間、毎ターンの攻撃の前にライフが2回復する。使い直したターンは上乗せ。","p":{"k_heal":2},"mode":"keep","mode_label":"毎ターン"},{"id":4,"name":"いっぱつ","tier":"n","text":"相手に5ダメージ","rule":"出した時・使い直した時に、守りと関係なく相手のライフへ5ダメージ。","p":{"direct":5},"mode":"use","mode_label":"使った時"},{"id":5,"name":"かわす","tier":"n","text":"半分の確率で攻撃をかわす","rule":"この札がねらわれた攻撃は、札1枚ごとに半分の確率で0になる。","p":{"evade":0.5},"mode":"keep","mode_label":"毎ターン"},{"id":6,"name":"ひるみ","tier":"n","text":"相手の場の全員の攻-1","rule":"出した時・使い直した時に、このターンだけ相手の場の全員の攻が1下がる。","p":{"foe":1},"mode":"use","mode_label":"使った時"},{"id":7,"name":"するどい","tier":"r","text":"この札の攻+2","rule":"場にいる間ずっと、この札の攻が+2。使い直したターンは上乗せ。","p":{"k_atk":2},"mode":"keep","mode_label":"毎ターン"},{"id":8,"name":"かためる","tier":"r","text":"この札の守+3","rule":"場にいる間ずっと、この札の守が+3。使い直したターンは上乗せ。","p":{"k_def":3},"mode":"keep","mode_label":"毎ターン"},{"id":9,"name":"ちからこぶ","tier":"r","text":"場の味方全員の攻+3","rule":"出した時・使い直した時に、このターンだけ場の味方全員の攻が+3。","p":{"tat":3},"mode":"use","mode_label":"使った時"},{"id":10,"name":"おおいやし","tier":"r","text":"ライフを7回復","rule":"出した時・使い直した時に、ライフが7回復する。","p":{"heal":7},"mode":"use","mode_label":"使った時"},{"id":11,"name":"かばう","tier":"r","text":"相手の攻撃をこの札が受ける","rule":"このターン、相手の攻撃はこの札がぜんぶ受ける（ねらいが決まる）。","p":{"guard":1},"mode":"use","mode_label":"使った時"},{"id":12,"name":"ささえ","tier":"r","text":"毎ターン受けるダメージ-2","rule":"場にいる間、毎ターンの受けるダメージの合計が2減る。使い直したターンは上乗せ。","p":{"k_red":2},"mode":"keep","mode_label":"毎ターン"},{"id":13,"name":"ねらいうち","tier":"ssr","text":"攻+4・守0（このターン）","rule":"出した時・使い直した時に、このターンだけ自分の場の全員の攻が+4、守が0になる。","p":{"rage":4},"mode":"use","mode_label":"使った時"},{"id":14,"name":"かまえ","tier":"ssr","text":"守が2倍・後手になる","rule":"このターンだけ自分の守が2倍になるが、攻撃は後手になる。","p":{"slow":1},"mode":"use","mode_label":"使った時"},{"id":15,"name":"はんげき","tier":"ssr","text":"受けたダメージの半分を返す","rule":"このターン受けた場の札のダメージの半分（切り上げ）を、相手に返す。","p":{"refl":0.5},"mode":"use","mode_label":"使った時"},{"id":16,"name":"みがわり","tier":"ssr","text":"攻撃を100%かわす","rule":"このターン、相手の場の札の攻撃ダメージが全部0になる（直接ダメージは別）。","p":{"dodge":1},"mode":"once","mode_label":"必殺技"},{"id":17,"name":"ふんばり","tier":"ssr","text":"やられてもライフ5で残る","rule":"場にいる間、やられる瞬間に1回だけライフ5で残る（対戦で1回）。","p":{"guts":5},"mode":"once","mode_label":"必殺技"},{"id":18,"name":"にばい","tier":"secret","text":"味方全員の攻が2倍","rule":"このターンだけ、自分の場の全員の攻が2倍になる。","p":{"dbl":1},"mode":"once","mode_label":"必殺技"},{"id":19,"name":"だいかいふく","tier":"secret","text":"ライフを12回復","rule":"ライフが12回復する。","p":{"heal":12},"mode":"once","mode_label":"必殺技"},{"id":20,"name":"せんしゅ","tier":"secret","text":"必ず先手を取る","rule":"このターンだけ必ず先手で攻撃する。","p":{"first":1},"mode":"once","mode_label":"必殺技"},{"id":21,"name":"とどめ","tier":"secret","text":"相手に9ダメージ","rule":"守りと関係なく相手のライフへ9ダメージ。","p":{"direct":9},"mode":"once","mode_label":"必殺技"},{"id":22,"name":"ひかり","tier":"secret","text":"ライフ+4・味方全員の攻+1","rule":"出した時・使い直した時に、ライフが4回復し、このターンだけ場の味方全員の攻が+1。","p":{"heal":4,"tat":1},"mode":"use","mode_label":"使った時"}]};
+const RULES = {"life":33,"max_turns":12,"elem_bonus":2,"star_limits":[4,5,6,7,8,9,10],"stars":{"n":1,"r":2,"ssr":3,"secret":4},"helper":{"attack_damage_mult":1.0,"guard_skill_scale":2.0,"block_return_ratio":0.5,"borrow_penalty":1,"attack_helper":"追い打ち: 相手のライフへ、その札の攻×attack_damage_mult のダメージ（列・守りと関係なし）。特性も働く。","guard_helper":"受け止め: 相手が攻めの助っ人（追い打ち）を出していたら止めて、止めた分の半分（切り上げ）を相手に返す。特性は2倍。","borrow_note":"持っていない札（借りた札）は攻−1・守−1（0未満にならない）。特性はそのまま。","rotate_note":"山の上の札は、使わなければターンの終わりに山の下へ回る。使った札は山から無くなる。両方の山のいちばん上は両方から見える。"},"computer_pick":{"攻め重視":{"F":0.25,"A":0.55,"D":0.2},"守り重視":{"F":0.3,"A":0.2,"D":0.5},"特性重視":{"F":0.55,"A":0.25,"D":0.2},"note":"コンピューターが4ターン目以降に選ぶ種類の割合（F=場の札の使い直し A=攻めの山 D=守りの山）。1〜3ターン目は未出しの札から一様ランダム。型は自分の3枚の向きの多い方（予告は画面に出さない）。"},"opp_life_bonus":[0,0,0,1,1,2,4],"life_base":33,"pile_deck":{"size":10,"star_cap":13,"fill":"borrow","computer_own_rate":[0,0.05,0.1,0.2,0.3,0.4,0.5],"note":"コンピューターの山も同じ作り方で、computer_own_rate=持っている札の率（面ごと）。自分の山=自分で選んだ札（攻めの山・守りの山それぞれ10枚まで・どの札でも入れられる・デッキの3枚とは重ねない）＋足りない分は持っていない札から借りた札で埋める。対戦ごとにまぜる。star_cap=山1つの星の合計の上限（null=なし）。","starter":{"2":1,"1":1,"0":8}},"elem":{"strong_per_same":1.5,"strong_cap":3,"weak":1,"note":"印が相手の札に強い時、自分の場の同じ印の札の数（自分を含む・最大3）×1.5（小数は切り捨て＝1枚+1・2枚+3・3枚+4）を攻に足す（濃度）。弱い時は−1。"},"aim":true,"computer_target_greedy":{"攻め重視":0.8,"守り重視":0.4,"特性重視":0.6,"note":"コンピューターがねらう札を、ダメージ最大の札にする確率。それ以外はでたらめ。"},"computer_think_rate":0.8,"computer_open":"random","lent_bonus":-4,"min_damage_ratio":0.5,"skills":[{"id":1,"name":"はげまし","tier":"n","text":"場の味方全員の攻+1","rule":"場にいる間ずっと、場の味方全員の攻が+1。使い直したターンは、もう1回ぶん上乗せ。","p":{"k_tat":1},"mode":"keep","mode_label":"毎ターン"},{"id":2,"name":"まもりび","tier":"n","text":"場の味方全員の守+1","rule":"場にいる間ずっと、場の味方全員の守が+1。使い直したターンは上乗せ。","p":{"k_tdef":1},"mode":"keep","mode_label":"毎ターン"},{"id":3,"name":"いやし","tier":"n","text":"毎ターンライフ+2","rule":"場にいる間、毎ターンの攻撃の前にライフが2回復する。使い直したターンは上乗せ。","p":{"k_heal":2},"mode":"keep","mode_label":"毎ターン"},{"id":4,"name":"いっぱつ","tier":"n","text":"相手に5ダメージ","rule":"出した時・使い直した時に、守りと関係なく相手のライフへ5ダメージ。","p":{"direct":5},"mode":"use","mode_label":"使った時"},{"id":5,"name":"かわす","tier":"n","text":"半分の確率で攻撃をかわす","rule":"この札がねらわれた攻撃は、札1枚ごとに半分の確率で0になる。","p":{"evade":0.5},"mode":"keep","mode_label":"毎ターン"},{"id":6,"name":"ひるみ","tier":"n","text":"相手の場の全員の攻-1","rule":"出した時・使い直した時に、このターンだけ相手の場の全員の攻が1下がる。","p":{"foe":1},"mode":"use","mode_label":"使った時"},{"id":7,"name":"するどい","tier":"r","text":"この札の攻+2","rule":"場にいる間ずっと、この札の攻が+2。使い直したターンは上乗せ。","p":{"k_atk":2},"mode":"keep","mode_label":"毎ターン"},{"id":8,"name":"かためる","tier":"r","text":"この札の守+3","rule":"場にいる間ずっと、この札の守が+3。使い直したターンは上乗せ。","p":{"k_def":3},"mode":"keep","mode_label":"毎ターン"},{"id":9,"name":"ちからこぶ","tier":"r","text":"場の味方全員の攻+3","rule":"出した時・使い直した時に、このターンだけ場の味方全員の攻が+3。","p":{"tat":3},"mode":"use","mode_label":"使った時"},{"id":10,"name":"おおいやし","tier":"r","text":"ライフを7回復","rule":"出した時・使い直した時に、ライフが7回復する。","p":{"heal":7},"mode":"use","mode_label":"使った時"},{"id":11,"name":"かばう","tier":"r","text":"相手の攻撃をこの札が受ける","rule":"このターン、相手の攻撃はこの札がぜんぶ受ける（ねらいが決まる）。","p":{"guard":1},"mode":"use","mode_label":"使った時"},{"id":12,"name":"ささえ","tier":"r","text":"毎ターン受けるダメージ-2","rule":"場にいる間、毎ターンの受けるダメージの合計が2減る。使い直したターンは上乗せ。","p":{"k_red":2},"mode":"keep","mode_label":"毎ターン"},{"id":13,"name":"ねらいうち","tier":"ssr","text":"攻+4・守0（このターン）","rule":"出した時・使い直した時に、このターンだけ自分の場の全員の攻が+4、守が0になる。","p":{"rage":4},"mode":"use","mode_label":"使った時"},{"id":14,"name":"かまえ","tier":"ssr","text":"守が2倍・後手になる","rule":"このターンだけ自分の守が2倍になるが、攻撃は後手になる。","p":{"slow":1},"mode":"use","mode_label":"使った時"},{"id":15,"name":"はんげき","tier":"ssr","text":"受けたダメージの半分を返す","rule":"このターン受けた場の札のダメージの半分（切り上げ）を、相手に返す。","p":{"refl":0.5},"mode":"use","mode_label":"使った時"},{"id":16,"name":"みがわり","tier":"ssr","text":"攻撃を100%かわす","rule":"このターン、相手の場の札の攻撃ダメージが全部0になる（直接ダメージは別）。","p":{"dodge":1},"mode":"once","mode_label":"必殺技"},{"id":17,"name":"ふんばり","tier":"ssr","text":"やられてもライフ5で残る","rule":"場にいる間、やられる瞬間に1回だけライフ5で残る（対戦で1回）。","p":{"guts":5},"mode":"once","mode_label":"必殺技"},{"id":18,"name":"にばい","tier":"secret","text":"味方全員の攻が2倍","rule":"このターンだけ、自分の場の全員の攻が2倍になる。","p":{"dbl":1},"mode":"once","mode_label":"必殺技"},{"id":19,"name":"だいかいふく","tier":"secret","text":"ライフを12回復","rule":"ライフが12回復する。","p":{"heal":12},"mode":"once","mode_label":"必殺技"},{"id":20,"name":"せんしゅ","tier":"secret","text":"必ず先手を取る","rule":"このターンだけ必ず先手で攻撃する。","p":{"first":1},"mode":"once","mode_label":"必殺技"},{"id":21,"name":"とどめ","tier":"secret","text":"相手に9ダメージ","rule":"守りと関係なく相手のライフへ9ダメージ。","p":{"direct":9},"mode":"once","mode_label":"必殺技"},{"id":22,"name":"ひかり","tier":"secret","text":"ライフ+4・味方全員の攻+1","rule":"出した時・使い直した時に、ライフが4回復し、このターンだけ場の味方全員の攻が+1。","p":{"heal":4,"tat":1},"mode":"use","mode_label":"使った時"}]};
 /* ===== 音の土台（ファミコン風: 四角い波2本・三角の波・ノイズ。ファイルは使わず、その場で作る） ===== */
 const E = { c: null, bus: null, master: null, out: null, waves: {}, nb: {} };
 const mf = m => 440 * Math.pow(2, (m - 69) / 12);   // MIDI番号→周波数
@@ -1005,23 +1007,36 @@ function fillBorrow(cur, stars, cap, pool, rng, size, used) {
   }
   return stars;
 }
-function buildPlayerPiles(rng, deckIdx, q, cap) {
-  const dk = new Set(deckIdx), owned = ALLI.filter(i => !dk.has(i) && rng() < q), size = PILE_N;
-  const A = [], D = [], used = new Set();
-  [['A', c => CARDS[c].atk, A], ['D', c => CARDS[c].def, D]].forEach(x => {
-    const tag = x[0], key = x[1], cur = x[2]; let stars = 0;
-    const so = owned.slice().sort((a, b) => (key(b) - key(a)) || (CARDS[b].t - CARDS[a].t));
-    for (const i of so) {
-      if (used.has(i)) continue;
-      if (cur.length >= size) break;
-      if (cap !== null && stars + STAR[CARDS[i].t] + (size - cur.length - 1) > cap) continue;
-      cur.push(ownedObj(i)); used.add(i); stars += STAR[CARDS[i].t];
-    }
-    const ow = new Set(owned);
-    const pool = ALLI.filter(i => !dk.has(i) && !used.has(i) && CARDS[i].si === (tag === 'A' ? 0 : 1) && !ow.has(i));
-    fillBorrow(cur, stars, cap, pool, rng, size, used);
+const STF = PDR.starter || { 2: 1, 1: 1, 0: 8 };            // 借りた札の内訳（段ごとの枚数）
+function drawStarter(rng, nm, ban) {                         // その山の向き（攻め／守り）の札から、内訳どおりに引く
+  const si = nm === 'A' ? 0 : 1, out = [];
+  [2, 1, 0].forEach(tt => {
+    const p = ALLI.filter(i => CARDS[i].t === tt && CARDS[i].si === si && !ban.has(i));
+    for (let k = 0; k < (STF[tt] || 0) && p.length; k++) { const i = p.splice(rint(rng, p.length), 1)[0]; out.push(i); ban.add(i); }
   });
-  return { A, D };
+  return out;
+}
+const pileVal = (nm, i, own) => (nm === 'A' ? CARDS[i].atk : CARDS[i].def) - (own ? 0 : BORROW) + STAR[CARDS[i].t] * .2;
+// own（持っている札）と st（借りた札）から、星の上限 cap の中で強い順に PILE_N 枚。残りの枠が R で埋まるだけの星を必ず残す
+function strongest(nm, own, st, used, cap, jit) {
+  const cand = own.filter(i => !used.has(i)).map(i => ({ i, o: true, v: pileVal(nm, i, true) + jit(i) }))
+    .concat(st.filter(i => !used.has(i) && own.indexOf(i) < 0).map(i => ({ i, o: false, v: pileVal(nm, i, false) }))).sort((a, b) => b.v - a.v);
+  const cur = []; let s = 0;
+  for (const x of cand) {
+    if (cur.length >= PILE_N) break;
+    const w = STAR[CARDS[x.i].t];
+    if (cap !== null && s + w + (PILE_N - cur.length - 1) > cap) continue;
+    cur.push(x); used.add(x.i); s += w;
+  }
+  return cur;
+}
+function buildPlayerPiles(rng, deckIdx, q, cap) {
+  const dk = new Set(deckIdx), own = ALLI.filter(i => !dk.has(i) && rng() < q), used = new Set(deckIdx), out = {};
+  ['A', 'D'].forEach(nm => {
+    const st = drawStarter(rng, nm, new Set([...used, ...own]));
+    out[nm] = strongest(nm, own, st, used, cap, () => 0).map(x => x.o ? ownedObj(x.i) : borrowed(x.i));
+  });
+  return out;
 }
 class Piles {
   constructor(rng, lists) { this.d = lists.map(l => ({ A: shuffled(l.A, rng), D: shuffled(l.D, rng) })); }
@@ -1107,7 +1122,7 @@ function selftest() {
       for (let g = 0; g < n; g++) {
         try {
           const A = draw(L), Bd = draw(L);
-          const r = playSim4(A, Bd, SPEC[pn], comp, rng, L, [.3, null], PDR.star_cap === undefined ? null : PDR.star_cap, OPPB[L - 4] || 0);
+          const r = playSim4(A, Bd, SPEC[pn], comp, rng, L, [.05, null], PDR.star_cap === undefined ? null : PDR.star_cap, OPPB[L - 4] || 0);
           if (r[0] === 0) a[0]++; else if (r[0] === 1) a[1]++; else a[2]++;
           a[3] += r[1]; a[4]++;
           a[5] += r[0] === r[4] ? 1 : (r[0] === -1 ? .5 : 0);
@@ -1175,7 +1190,7 @@ let EDIT = false;
 function autoDeck(d, cap) { return drawDeck(Math.random, cap, d === 0 ? '攻め' : d === 1 ? '守り' : null, true); }
 function defState() {
   const cap = CAPS[0];
-  return { v: 2, level: 1, sel: 0, decks: [0, 1, 2].map(d => ({ ids: autoDeck(d, cap) })), day: { date: today(), plays: 0, losses: 0 }, snd: SND, own: 'half' };
+  return { v: 2, level: 1, sel: 0, decks: [0, 1, 2].map(d => ({ ids: autoDeck(d, cap) })), day: { date: today(), plays: 0, losses: 0 }, snd: SND, own: 'gacha' };
 }
 let S;
 function load() {
@@ -1189,7 +1204,7 @@ function load() {
     s.day = { date: today(), plays: 0, losses: 0 };
   }
   if (s.snd) SND = s.snd; s.snd = SND;
-  if (s.own !== 'all' && s.own !== 'gacha') s.own = 'half';
+  if (!DBG || (s.own !== 'all' && s.own !== 'half')) s.own = 'gacha';   // 公開では、持っている札＝ガチャの記録だけ
   s.sel = Math.max(0, Math.min(2, s.sel | 0));
   s.decks.forEach(dk => { if (!dk.piles || !Array.isArray(dk.piles.A) || !Array.isArray(dk.piles.D)) dk.piles = null; });
   Object.defineProperty(s, 'piles', { get() { return this.decks[this.sel].piles || null; }, set(v) { this.decks[this.sel].piles = v; }, enumerable: false, configurable: true });   // 山のデッキは、型（デッキ）ごとに1つずつ保存
@@ -1249,51 +1264,47 @@ function lifeLine(ids) {
   return 'あなたのライフ <b>' + startLifeIdx(ids) + '</b>　（' + LIFE_BASE + '＋' + hs.join('＋') + '＝' + startLifeIdx(ids) + '）';
 }
 function pileSummary() {
-  const P = S.piles || { A: [], D: [] }, cap = PD_CAP;
-  const part = (k, nm) => nm + ' ' + P[k].length + '枚（星 ' + pileStars(k) + (cap !== null ? '／' + cap : '') + '）' + (P[k].length < PILE_N ? ' ＋借りた札 ' + (PILE_N - P[k].length) + '枚' : '');
-  const nm = k => P[k].slice(0, 3).map(i => CARDS[i].title.slice(0, 7)).join('・');
-  return '<b>山のデッキ</b>　' + part('A', '攻めの山') + '　／　' + part('D', '守りの山') + '<br><small>' + (nm('A') ? '攻め：' + nm('A') + '…' : '攻め：すべて借りた札') + '　' + (nm('D') ? '守り：' + nm('D') + '…' : '守り：すべて借りた札') + '</small>';
+  const L = pileLists();
+  const part = (k, nm) => { const b = L[k].filter(x => x.b).length; return '<b>' + nm + '</b> 当てた札 ' + (L[k].length - b) + '枚・借りた札 ' + b + '枚'; };
+  return part('A', '攻めの山') + '　／　' + part('D', '守りの山') + '<br><small>白黒は借りた札（攻・守が−1）。その曲をガチャで当てると、カラーになって強くなります。</small>';
 }
 function pileStrips() {
-  const P = S.piles || { A: [], D: [] };
-  const one = (k, nm) => '<div class="pstrip"><div class="pst">' + nm + '（先頭5枚）</div><div class="psc">' + (P[k].length ? P[k].slice(0, 5).map(i => cardHTML(i, { info: false })).join('') : '<span class="pnone">すべて借りた札で埋まります</span>') + '</div></div>';
+  const L = pileLists();
+  const one = (k, nm) => '<div class="pstrip"><div class="pst">' + nm + '（10枚のうち5枚）</div><div class="psc">' + L[k].slice(0, 5).map(pcard).join('') + '</div></div>';
   return '<div class="pstrips">' + one('A', '攻めの山') + one('D', '守りの山') + '</div>';
 }
 function renderDeck() {
   refreshOwn(); if (!S.piles) autoPiles();
-  const cap = CAPS[S.level - 1], left = 3 - S.day.plays, di = S.sel, d = S.decks[di], s = deckStars(d.ids), ok = s <= cap;
-  let h = (!OWNSET || OWNSET.size === 0 ? '<div class="trialbar">いまはお試し用のカードです。ガチャを回すと、当たったカードで戦えます → <a href="index.html">ガチャを回す</a></div>' : '') + '<div class="phonebar">カード対戦はパソコンでどうぞ。スマホ版はいま開発中です</div><header><h1>Fabas カードバトル</h1><div class="lvs"><span class="lvt">面（相手の強さ）</span> ' + CAPS.map((c, i) => '<button class="lvb' + (S.level === i + 1 ? ' on' : '') + '" data-act="lv" data-i="' + (i + 1) + '">' + (i + 1) + '</button>').join('')
-    + '</div><div class="capt">星の上限 ' + cap + '</div><span class="sp"></span><div class="snd"><button class="btn sm snb" data-act="snd"></button><input class="vol volr" type="range" min="0" max="100"></div></header>';
-  h += '<div class="lvdesc">面' + S.level + '：デッキ3枚の星の合計は' + cap + 'まで。相手も同じ上限で組みます（星は R＝1・SR＝2・SSR＝3・SSSR＝4）</div>';
+  const cap = CAPS[S.level - 1], left = 3 - S.day.plays, di = S.sel, d = S.decks[di], s = deckStars(d.ids);
+  const no = ownedList().length;
+  let h = (no < 3 ? '<div class="trialbar">' + (no ? 'デッキの足りない分は、借りた札（白黒）です。' : 'いまはお試しの、借りた札（白黒）です。') + 'ガチャを回すと、当たったカードで戦えます → <a href="index.html">ガチャを回す</a></div>' : '') + '<div class="phonebar">カード対戦はパソコンでどうぞ。スマホ版はいま開発中です</div><header><h1>Fabas カードバトル</h1><div class="lvs"><span class="lvt">面（相手の強さ）</span> ' + CAPS.map((c, i) => '<button class="lvb' + (S.level === i + 1 ? ' on' : '') + '" data-act="lv" data-i="' + (i + 1) + '">' + (i + 1) + '</button>').join('')
+    + '</div><div class="capt">当てたカード ' + no + ' ／ ' + CARDS.length + '</div><span class="sp"></span><div class="snd"><button class="btn sm snb" data-act="snd"></button><input class="vol volr" type="range" min="0" max="100"></div></header>';
+  h += '<div class="lvdesc">面' + S.level + '：相手のデッキは星' + cap + '。面が進むほど、相手の札・山・ライフが強くなります。あなたのデッキに星の上限はありません（星は R＝1・SR＝2・SSR＝3・SSSR＝4）</div>';
   if (S.note) h += '<div class="warn">' + S.note + '</div>';
   h += '<div id="kinds">' + DNAMES.map((n, i) => '<button class="btn' + (S.sel === i ? ' on' : '') + '" data-act="use" data-d="' + i + '">' + n + '</button>').join('') + '</div>';
   h += '<div class="autorow"><button class="big go" data-act="auto2">おまかせで組む（' + DNAMES[di] + '）</button><button class="btn' + (EDIT ? ' on' : '') + '" data-act="edit">' + (EDIT ? '選び終わる' : '自分で選ぶ') + '</button><button class="btn" data-act="pdeck">山のデッキを組む</button></div>';
   h += '<section id="dres"><div class="dcards' + (EDIT ? ' editing' : '') + '">';
   d.ids.forEach((id, j) => {
-    h += '<div class="dcol"><div class="slotb" role="button"' + (EDIT ? ' data-act="slot" data-d="' + di + '" data-j="' + j + '"' : '') + '>' + cardHTML(id, { info: true, cta: EDIT ? '押して入れ替え' : '' }) + '</div></div>';
+    h += '<div class="dcol"><div class="slotb" role="button"' + (EDIT ? ' data-act="slot" data-d="' + di + '" data-j="' + j + '"' : '') + '>' + dcard(id, { info: true, cta: EDIT ? '押して入れ替え' : '' }) + '</div></div>';
   });
-  h += '</div><div class="lifeline">' + lifeLine(d.ids) + '　<span class="' + (ok ? 'ok' : 'ng') + '">星 ' + s + ' / ' + cap + '</span></div>'
-    + (ok ? '' : '<div class="warn">星が上限を超えています。「おまかせで組む」か「自分で選ぶ」で直してください。</div>')
+  h += '</div><div class="lifeline">' + lifeLine(d.ids) + '　<span class="ok">星 あなた ' + s + ' ／ 相手 ' + cap + '</span></div>'
     + '<div class="psum">' + pileSummary() + '</div>' + pileStrips() + '</section>';
   h += '<div class="bar"><button class="big pr" data-act="play" data-m="practice">練習</button><button class="big ma" data-act="play" data-m="match"' + (left <= 0 ? ' disabled' : '') + '>勝負（あと' + Math.max(0, left) + '回）</button><a class="big gb" href="index.html">ガチャ・図鑑へ戻る</a>'
     + (DBG ? '<button class="btn sm" data-act="reset">今日の回数を戻す（見本用）</button>'
     + '<button class="btn sm" data-act="own">持っている札：' + OWNLAB[S.own] + (OWNSET ? '' : '（ガチャの記録は読めません）') + '</button>' : '') + '</div>';
-  h += '<p class="how" style="padding-bottom:6px">水は火・火は風・風は土・土は水に強い。毎ターン相手の札を1枚ねらって攻めます（先手・後手は毎ターン交代）。1〜3ターン目は手札を出し、4ターン目からは場の札の使い直し・攻めの山・守りの山から1つえらびます。特性は毎ターン／使った時／必殺技（1回だけ）。山の「借りた札」は白黒で攻・守が−1。最初のライフ＝基本＋デッキ3枚の HP。</p>';
+  h += '<p class="how" style="padding-bottom:6px">水は火・火は風・風は土・土は水に強い。毎ターン相手の札を1枚ねらって攻めます（先手・後手は毎ターン交代）。1〜3ターン目は手札を出し、4ターン目からは場の札の使い直し・攻めの山・守りの山から1つえらびます。特性は毎ターン／使った時／必殺技（1回だけ）。攻めの山の「追い打ち」は、相手の守りを無視してライフに直接ダメージ。守りの山の「受け止め」は、相手の追い打ちを止めて半分返します。「借りた札」は白黒で攻・守が−1。最初のライフ＝基本＋デッキ3枚の HP。</p>';
   $('#deck').innerHTML = h;
   sndUI();
 }
 // 持っている札から、えらんだ型でデッキ3枚を組む（星は面の上限まで）。続けて山のデッキも組む
 function autoBuild() {
   refreshOwn();
-  const di = S.sel, cap = CAPS[S.level - 1];
-  let pool = CARDS.filter(c => isOwned(c.i));
-  if (pool.length < 8) pool = CARDS.slice();
+  const di = S.sel, own = ownedList();
   let best = null, bs = -1e9;
-  for (let t = 0; t < 900; t++) {
-    const ids = [];
-    while (ids.length < 3) { const c = pool[Math.floor(Math.random() * pool.length)]; if (!ids.includes(c.i) && !ids.some(x => CARDS[x].no === c.no)) ids.push(c.i); }
-    const st = deckStars(ids); if (st > cap) continue;
-    const cs = ids.map(i => CARDS[i]);
+  for (let k = 0; own.length >= 3 && k < 900; k++) {
+    const p = own.slice(), ids = [];
+    while (ids.length < 3) ids.push(p.splice(Math.floor(Math.random() * p.length), 1)[0]);
+    const cs = ids.map(i => CARDS[i]), st = deckStars(ids);
     const A = cs.reduce((x, c) => x + c.atk, 0), D = cs.reduce((x, c) => x + c.def, 0), hp = cs.reduce((x, c) => x + (c.hp || 0), 0);
     let sc = st * 2 + hp * .15 + Math.random();
     if (di === 0) sc += A * 3 + cs.filter(c => c.style === '攻め').length * 3;
@@ -1301,8 +1312,7 @@ function autoBuild() {
     else sc += cs.filter(c => c.style === 'ほどほど').length * 5 + cs.filter(c => PRM[c.skill].mode !== 'keep').length * 2 + (A + D) * .5;
     if (sc > bs) { bs = sc; best = ids; }
   }
-  if (!best) best = autoDeck(di, cap);
-  S.decks[di].ids = best; S.decks[di].piles = null;
+  S.decks[di].ids = fitDeck(best || []); S.decks[di].piles = null;
   autoPiles();
   save();
 }
@@ -1311,8 +1321,8 @@ $('#deck').addEventListener('click', e => {
   const act = t.dataset.act, d = +t.dataset.d, cap = CAPS[S.level - 1];
   SFX.button();
   if (act === 'lv') { S.level = +t.dataset.i; save(); renderDeck(); }
-  else if (act === 'use') { S.sel = d; EDIT = false; refreshOwn(); if (!S.piles) autoPiles(); sanitizePiles(); save(); renderDeck(); }
-  else if (act === 'auto2') { autoBuild(); toast('持っている札から、' + DNAMES[S.sel] + 'で組みました'); renderDeck(); }
+  else if (act === 'use') { S.sel = d; EDIT = false; refreshOwn(); if (!S.piles) autoPiles(); save(); renderDeck(); }
+  else if (act === 'auto2') { autoBuild(); const l = lentDeck(S.decks[S.sel].ids); toast(l ? '当てたカードが足りないので、借りた札を' + l + '枚入れました' : '当てたカードから、' + DNAMES[S.sel] + 'で組みました'); renderDeck(); }
   else if (act === 'edit') { EDIT = !EDIT; if (EDIT) toast('入れ替えたい札を押してください'); renderDeck(); }
   else if (act === 'auto') { S.decks[d].ids = autoDeck(d, cap); S.sel = d; save(); renderDeck(); }
   else if (act === 'slot') openPicker(d, +t.dataset.j);
@@ -1320,7 +1330,7 @@ $('#deck').addEventListener('click', e => {
   else if (act === 'pdeck') openPdeck();
   else if (act === 'own') {
     const modes = OWNSET ? ['gacha', 'half', 'all'] : ['half', 'all'];
-    S.own = modes[(modes.indexOf(S.own) + 1) % modes.length]; sanitizePiles(); save(); renderDeck();
+    S.own = modes[(modes.indexOf(S.own) + 1) % modes.length]; syncOwned(); save(); renderDeck();
     toast('持っている札：' + OWNLAB[S.own] + (S.own === 'gacha' ? '（' + (OWNSET ? OWNSET.size : 0) + '枚）' : ''));
   }
   else if (act === 'reset') { S.day = { date: today(), plays: 0, losses: 0 }; save(); renderDeck(); }
@@ -1332,18 +1342,15 @@ document.addEventListener('input', e => { if (e.target.classList.contains('volr'
 let PK = { d: 0, j: 0, el: '全部', tier: '全部' };
 function openPicker(d, j) { PK = { d, j, el: PK.el, tier: PK.tier }; renderPicker(); $('#picker').hidden = false; }
 function renderPicker() {
-  const cap = CAPS[S.level - 1], ids = S.decks[PK.d].ids, cur = ids[PK.j];
-  const others = ids.filter((x, k) => k !== PK.j), os = deckStars(others), room = cap - os;
-  let h = '<div class="ph"><span class="pcap">' + DNAMES[PK.d] + ' の ' + (PK.j + 1) + '枚目　星：他の2枚 ' + os + ' ／ 上限 ' + cap + '　→　この札は星 ' + Math.max(0, room) + ' まで</span><span class="sp" style="flex:1"></span><button class="btn sm" data-p="close">閉じる</button></div>'
+  const ids = S.decks[PK.d].ids, cur = ids[PK.j], others = ids.filter((x, k) => k !== PK.j), n = ownedList().length;
+  let h = '<div class="ph"><span class="pcap">' + DNAMES[PK.d] + ' の ' + (PK.j + 1) + '枚目をえらぶ　当てたカード ' + n + '枚</span><span class="sp" style="flex:1"></span><button class="btn sm" data-p="close">閉じる</button></div>'
     + '<div class="ph"><div class="chips">印 ' + ['全部', '火', '水', '風', '土'].map(x => '<button class="btn sm' + (PK.el === x ? ' on' : '') + '" data-p="el" data-v="' + x + '">' + x + '</button>').join('')
     + '</div><div class="chips">段 ' + ['全部', 'R', 'SR', 'SSR', 'SSSR'].map(x => '<button class="btn sm' + (PK.tier === x ? ' on' : '') + '" data-p="tier" data-v="' + x + '">' + x + '</button>').join('') + '</div></div><div id="pg">';
-  const order = [3, 2, 1, 0];
-  const list = CARDS.filter(c => (PK.el === '全部' || c.el === PK.el) && (PK.tier === '全部' || TL[c.tier] === PK.tier)).sort((a, b) => ((STAR[a.t] > room || others.some(x => CARDS[x].no === a.no)) - (STAR[b.t] > room || others.some(x => CARDS[x].no === b.no))) || order.indexOf(a.t) - order.indexOf(b.t) || a.no - b.no);
+  const list = CARDS.filter(c => isOwned(c.i) && (PK.el === '全部' || c.el === PK.el) && (PK.tier === '全部' || TL[c.tier] === PK.tier)).sort((a, b) => (others.some(x => x === a.i) - others.some(x => x === b.i)) || b.t - a.t || a.no - b.no);
   list.forEach(c => {
-    const st = STAR[c.t], taken = others.some(x => CARDS[x].no === c.no), over = st > room;
-    h += '<div class="pb" role="button" data-p="card" data-i="' + c.i + '">' + cardHTML(c.i, { cls: (over || taken ? 'dim' : '') + (c.i === cur ? ' same' : '') }) + '</div>';
+    h += '<div class="pb" role="button" data-p="card" data-i="' + c.i + '">' + cardHTML(c.i, { cls: (others.indexOf(c.i) >= 0 ? 'dim' : '') + (c.i === cur ? ' same' : '') }) + '</div>';
   });
-  h += '</div>';
+  h += '</div>' + (n <= 3 ? '<p class="pkmsg">ガチャを回すと、ここにえらべるカードが増えます。</p>' : (list.length ? '' : '<p class="pkmsg">この組み合わせのカードは、まだ当てていません。</p>'));
   $('#picker').innerHTML = h;
 }
 $('#picker').addEventListener('click', e => {
@@ -1354,8 +1361,8 @@ $('#picker').addEventListener('click', e => {
   else if (p === 'el' || p === 'tier') { PK[p] = t.dataset.v; renderPicker(); }
   else if (p === 'card') {
     const i = +t.dataset.i, ids = S.decks[PK.d].ids, others = ids.filter((x, k) => k !== PK.j);
-    if (others.some(x => CARDS[x].no === CARDS[i].no)) return toast('同じ曲の札はデッキに2枚入れられません');
-    if (STAR[CARDS[i].t] > CAPS[S.level - 1] - deckStars(others)) return toast('星が上限を超えます');
+    if (!isOwned(i)) return;
+    if (others.indexOf(i) >= 0) return toast('同じ札はデッキに2枚入れられません');
     ids[PK.j] = i; S.sel = PK.d; sanitizePiles(); save(); $('#picker').hidden = true; renderDeck();
   }
 });
@@ -1392,45 +1399,99 @@ function readGacha() {                       // ガチャの記録（fabas_gacha
     return set;
   } catch (e) { return null; }
 }
-function refreshOwn() { OWNSET = readGacha(); document.body.dataset.gacha = OWNSET ? String(OWNSET.size) : 'none'; if (S && S.own === 'gacha' && !OWNSET) S.own = 'half'; if (!DBG && S && S.own === 'all') S.own = OWNSET ? 'gacha' : 'half'; }   // 公開ではボタンが無いので、前に試験で選んだ「ぜんぶ」は引き継がない
+function refreshOwn() { OWNSET = readGacha(); document.body.dataset.gacha = OWNSET ? String(OWNSET.size) : 'none'; if (S) { if (!DBG) S.own = 'gacha'; syncOwned(); } }   // 持っている札が変わったら、デッキと山を合わせ直す
 
 const isOwned = i => S.own === 'all' || (S.own === 'gacha' && !!OWNSET && OWNSET.has(i)) || (S.own === 'half' && i % 2 === 0);   // 「半分だけ」は番号が偶数の札（見本用・毎回同じ）
 const OWNLAB = { gacha: 'ガチャの記録', half: '半分だけ', all: 'ぜんぶ' };
+const ownedList = () => ALLI.filter(isOwned);
+// 借りた札（人ごとに1回だけ決める。当てるとカラーに変わる）: 攻めの山10枚・守りの山10枚・デッキの代わりの R 3枚
+function ensureStarter() {
+  const z = S.starter, good = a => Array.isArray(a) && a.every(i => i >= 0 && i < CARDS.length);
+  if (z && good(z.A) && good(z.D) && good(z.T) && z.A.length === PILE_N && z.D.length === PILE_N && z.T.length === 3) return;
+  const ban = new Set(ownedList()), r = Math.random;         // 始めはぜんぶ「まだ当てていない札」から
+  const A = drawStarter(r, 'A', ban), D = drawStarter(r, 'D', ban);
+  const p = POOL[0].filter(i => !ban.has(i)), T = [];
+  while (T.length < 3 && p.length) T.push(p.splice(rint(r, p.length), 1)[0]);
+  const fill = a => { for (const i of POOL[0]) { if (a.length >= PILE_N) break; if (A.indexOf(i) < 0 && D.indexOf(i) < 0) a.push(i); } };
+  fill(A); fill(D); while (T.length < 3) T.push(POOL[0][T.length]);
+  S.starter = { A, D, T };
+}
+// デッキの札は、持っている札だけ。3枚に足りない時だけ、借りた R（白黒・−1）で埋める
+function fitDeck(ids) {
+  const own = ownedList(), out = [];
+  ids.forEach(i => { if (isOwned(i) && out.indexOf(i) < 0) out.push(i); });
+  own.slice().sort((a, b) => CARDS[b].t - CARDS[a].t).forEach(i => { if (out.length < 3 && out.indexOf(i) < 0) out.push(i); });
+  S.starter.T.concat(POOL[0]).forEach(i => { if (out.length < 3 && out.indexOf(i) < 0) out.push(i); });
+  return out.slice(0, 3);
+}
+function syncOwned() {
+  ensureStarter();
+  S.decks.forEach(dk => { dk.ids = fitDeck(dk.ids); });
+  sanitizePiles();
+}
+const lentDeck = ids => ids.filter(i => !isOwned(i)).length;
+const deckT = i => isOwned(i) ? TUP[i] : borrowed(i).t;
+const dcard = (i, o) => cardHTML(i, isOwned(i) ? o : Object.assign({ borrow: true, atk: Math.max(0, CARDS[i].atk - BORROW), def: Math.max(0, CARDS[i].def - BORROW) }, o || {}));   // デッキの札の絵（借りた札は白黒・−1）
 const PD = RULES.pile_deck || {};
 const PD_CAP = PD.star_cap === undefined ? null : PD.star_cap;
 const activeDeckIds = () => S.decks[S.sel].ids;
 function sanitizePiles() {
   if (!S.piles) return;
-  const dk = new Set(activeDeckIds());
-  ['A', 'D'].forEach(k => { const seen = new Set(); S.piles[k] = (S.piles[k] || []).filter(i => { const ok = i >= 0 && i < CARDS.length && isOwned(i) && !dk.has(i) && !seen.has(i); seen.add(i); return ok; }).slice(0, PILE_N); });
+  const dk = new Set(activeDeckIds()), seen = new Set();
+  ['A', 'D'].forEach(k => {
+    const out = []; let s = 0;
+    (S.piles[k] || []).forEach(i => {
+      if (!(i >= 0 && i < CARDS.length) || !isOwned(i) || dk.has(i) || seen.has(i) || out.length >= PILE_N) return;
+      const w = STAR[CARDS[i].t];
+      if (PD_CAP !== null && s + w + (PILE_N - out.length - 1) > PD_CAP) return;
+      out.push(i); seen.add(i); s += w;
+    });
+    S.piles[k] = out;
+  });
+}
+// えらんだ札（カラー）＋借りた札。借りた札のうち、もう当てた札はカラーになる。戻り {A:[{i,b}],D:[…]}（b=借りた札）
+function pileLists() {
+  if (!S.piles) S.piles = { A: [], D: [] };
+  sanitizePiles();
+  const used = new Set(activeDeckIds()), out = { A: [], D: [] };
+  ['A', 'D'].forEach(k => (S.piles[k] || []).forEach(i => { out[k].push({ i, b: false }); used.add(i); }));
+  const cap = PD_CAP, sum = a => a.reduce((x, c) => x + STAR[CARDS[c.i].t], 0);
+  const put = (k, i) => {
+    const a = out[k];
+    if (a.length >= PILE_N || used.has(i)) return;
+    if (cap !== null && sum(a) + STAR[CARDS[i].t] + (PILE_N - a.length - 1) > cap) return;
+    a.push({ i, b: !isOwned(i) }); used.add(i);
+  };
+  ['A', 'D'].forEach(k => S.starter[k].slice().sort((a, b) => (isOwned(b) - isOwned(a)) || (CARDS[b].t - CARDS[a].t)).forEach(i => put(k, i)));
+  ['A', 'D'].forEach(k => POOL[0].forEach(i => { if (CARDS[i].si === (k === 'A' ? 0 : 1)) put(k, i); }));   // デッキに入れて空いた分
+  ['A', 'D'].forEach(k => out[k].sort((a, b) => (CARDS[b.i].t - CARDS[a.i].t) || (a.b - b.b)));
+  return out;
 }
 function autoPiles() {
   refreshOwn();
-  const dk = new Set(activeDeckIds()), pool = CARDS.filter(c => isOwned(c.i) && !dk.has(c.i));
-  const pick = (key, ex) => {
-    const arr = pool.filter(c => !ex.has(c.i)).map(c => ({ c, s: c[key] + Math.random() * 1.5 })).sort((a, b) => b.s - a.s);
-    const out = []; let stars = 0;
-    for (const x of arr) { if (out.length >= PILE_N) break; const st = STAR[x.c.t]; if (PD_CAP !== null && stars + st > PD_CAP) continue; out.push(x.c.i); stars += st; }
-    return out;
-  };
-  const A = pick('atk', new Set()), D = pick('def', new Set(A));
-  S.piles = { A, D };
+  const used = new Set(activeDeckIds()), own = ownedList().filter(i => !used.has(i));
+  const jit = i => Math.random() * .6 + STAR[CARDS[i].t] * .4, P = {};   // 当てた強い段の札が山に入りやすいように（勝率は変わらないことを確かめた）
+  ['A', 'D'].forEach(k => { P[k] = strongest(k, own, S.starter[k], used, PD_CAP, jit).filter(x => x.o).map(x => x.i); });
+  S.piles = P;
 }
-const pileStars = k => S.piles[k].reduce((s, i) => s + STAR[CARDS[i].t], 0);
+const pcard = x => cardHTML(x.i, x.b ? { info: false, borrow: true, atk: Math.max(0, CARDS[x.i].atk - BORROW), def: Math.max(0, CARDS[x.i].def - BORROW) } : { info: false });
 let PDT = 'A';
 function openPdeck() { refreshOwn(); if (!S.piles) autoPiles(); sanitizePiles(); renderPdeck(); $('#pdeck').hidden = false; }
+const pdFits = (sel, i) => sel.length < PILE_N && (PD_CAP === null || sel.reduce((s, x) => s + STAR[CARDS[x].t], 0) + STAR[CARDS[i].t] + (PILE_N - sel.length - 1) <= PD_CAP);
 function renderPdeck() {
-  const dk = new Set(activeDeckIds()), cur = S.piles[PDT];
+  const L = pileLists(), dk = new Set(activeDeckIds()), cur = L[PDT], sel = S.piles[PDT];
   const cand = CARDS.filter(c => isOwned(c.i) && !dk.has(c.i)).sort((a, b) => b.t - a.t || a.no - b.no);
-  const miss = k => PILE_N - S.piles[k].length;
+  const lent = k => L[k].filter(x => x.b).length;
   let h = '<div class="pdh"><b class="pdt">山のデッキ</b><span class="sp" style="flex:1"></span><button class="btn" data-pd="auto">おまかせで組む</button><button class="btn lg" data-pd="close">閉じる</button></div>'
-    + '<div class="pdi">対戦で引く「攻めの山」「守りの山」を、持っている札から選びます（どの札でもどちらにも入れられます・いまのデッキの3枚とは重ねられません）。足りない分は<b>借りた札</b>（攻−1・守−1）で埋まります。持っている札：' + OWNLAB[S.own] + '（' + cand.length + '枚えらべます）'
-    + (PD_CAP !== null ? '　星の合計は ' + PD_CAP + ' まで' : '') + '</div>'
-    + '<div class="pdtabs">' + ['A', 'D'].map(k => '<button class="btn' + (PDT === k ? ' on' : '') + '" data-pd="tab" data-k="' + k + '">' + (k === 'A' ? '攻めの山（追い打ち）' : '守りの山（受け止め）') + ' ' + S.piles[k].length + '/' + PILE_N
-      + (PD_CAP !== null ? '<small>星 ' + pileStars(k) + '／' + PD_CAP + '　' : '<small>') + (miss(k) > 0 ? 'あと' + miss(k) + '枚は借りた札で埋まります</small>' : '全部、持っている札</small>') + '</button>').join('') + '</div>'
-    + '<div class="pdslots">' + Array.from({ length: PILE_N }, (x, j) => cur[j] !== undefined ? '<div class="pds" data-pd="tg" data-i="' + cur[j] + '">' + cardHTML(cur[j], { info: false }) + '</div>' : '<div class="pds empty"><span>借りた札で<br>埋まります</span></div>').join('') + '</div>'
-    + '<div class="pdl-h">持っている札（押すと山に入る・もう一度押すと外れる）</div>' + (PD_CAP !== null ? '<div class="pdlim">この山の星は ' + pileStars(PDT) + ' ／ ' + PD_CAP + '。超える札（うすい札）は、今は選べません（星の上限のため）。</div>' : '') + '<div class="pdl">'
-    + cand.map(c => '<div class="pdc' + (cur.indexOf(c.i) >= 0 ? ' in' : '') + (cur.indexOf(c.i) < 0 && PD_CAP !== null && pileStars(PDT) + STAR[c.t] > PD_CAP ? ' over' : '') + '" data-pd="tg" data-i="' + c.i + '">' + cardHTML(c.i, { info: false }) + (cur.indexOf(c.i) >= 0 ? '<div class="pdin">入っている</div>' : '') + '</div>').join('') + '</div>';
+    + '<div class="pdi">対戦で引く「攻めの山」「守りの山」は10枚ずつ。当てたカード（カラー）を入れるほど強くなります。足りない分は<b>借りた札</b>（白黒・攻−1・守−1）で、その曲を当てるとカラーに変わります。デッキの3枚は山には入りません。</div>'
+    + '<div class="pdtabs">' + ['A', 'D'].map(k => '<button class="btn' + (PDT === k ? ' on' : '') + '" data-pd="tab" data-k="' + k + '">' + (k === 'A' ? '攻めの山（追い打ち）' : '守りの山（受け止め）') + '<small>当てた札 ' + (PILE_N - lent(k)) + '枚・借りた札 ' + lent(k) + '枚</small></button>').join('') + '</div>'
+    + '<div class="pdslots">' + cur.map(x => '<div class="pds"' + (x.b ? '' : ' data-pd="tg" data-i="' + x.i + '"') + '>' + pcard(x) + '</div>').join('') + '</div>'
+    + '<div class="pdl-h">当てたカード（押すと山に入る・もう一度押すと外れる）</div>' + (PD_CAP !== null && cand.length ? '<div class="pdlim" style="color:#cfe3ff">強い札は入れられる数に限りがあります（山1つの星は ' + PD_CAP + ' まで。たとえば SSR1枚・SR1枚・R8枚）。うすい札は、今は入りません。</div>' : '')
+    + (cand.length ? '' : '<p class="pkmsg">デッキの3枚のほかに、当てたカードがまだありません。ガチャを回すと、ここに増えます。</p>') + '<div class="pdl">'
+    + cand.map(c => {
+      const inn = cur.some(x => x.i === c.i), other = !inn && L[PDT === 'A' ? 'D' : 'A'].some(x => x.i === c.i);
+      return '<div class="pdc' + (inn ? ' in' : '') + (!inn && sel.length < PILE_N && !pdFits(sel, c.i) ? ' over' : '') + '" data-pd="tg" data-i="' + c.i + '">' + cardHTML(c.i, { info: false }) + (inn ? '<div class="pdin">入っている</div>' : other ? '<div class="pdin">' + (PDT === 'A' ? '守りの山に' : '攻めの山に') + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
   const sc = $('#pdeck').scrollTop;
   $('#pdeck').innerHTML = h; $('#pdeck').scrollTop = sc;
 }
@@ -1442,11 +1503,14 @@ $('#pdeck').addEventListener('click', e => {
   if (a === 'auto') { autoPiles(); save(); renderPdeck(); return; }
   if (a === 'tab') { PDT = t.dataset.k; renderPdeck(); return; }
   if (a === 'tg') {
-    const i = +t.dataset.i, cur = S.piles[PDT], at = cur.indexOf(i);
-    if (at >= 0) cur.splice(at, 1);
+    const i = +t.dataset.i, cur = S.piles[PDT], at = cur.indexOf(i), ok = PDT === 'A' ? 'D' : 'A';
+    if (at >= 0) { cur.splice(at, 1); if (S.starter[PDT].indexOf(i) >= 0) toast('この札は、はじめから山に入っている札です'); }
+    else if (pileLists()[PDT].some(x => x.i === i)) return toast('この札は、はじめから山に入っています');
     else {
       if (cur.length >= PILE_N) return toast('この山は ' + PILE_N + ' 枚までです（外してから入れてください）');
-      if (PD_CAP !== null && pileStars(PDT) + STAR[CARDS[i].t] > PD_CAP) return toast('星の合計が ' + PD_CAP + ' を超えます');
+      if (!pdFits(cur, i)) return toast('強い札の数がいっぱいです（星の合計は ' + PD_CAP + ' まで）');
+      const ob = S.piles[ok].indexOf(i);
+      if (ob >= 0) { S.piles[ok].splice(ob, 1); toast((ok === 'A' ? '攻めの山' : '守りの山') + 'から移しました'); }
       cur.push(i);
     }
     save(); renderPdeck();
@@ -1604,7 +1668,7 @@ function renderPiles() {
     const pc = B.piles.topCard(0, nm), left = B.piles.left(0, nm), el = $('#p' + nm);
     const sel = B.sel && B.sel.kind === nm;
     el.className = 'pilebox ' + nm + (an ? ' pf' : '') + (active ? '' : ' dis') + (sel ? ' sel' : '') + (pc ? '' : ' empty');
-    const cap = '<b><i class="who">あなたの</i>' + (nm === 'A' ? '攻め' : '守り') + 'の山</b><span>' + (nm === 'A' ? '追い打ち' : '受け止め（特性' + GSC + '倍）') + '</span>';
+    const cap = '<b><i class="who">あなたの</i>' + (nm === 'A' ? '攻め' : '守り') + 'の山</b><span>' + (nm === 'A' ? '追い打ち（直接 ' + i0(pc.t[2] * ADM) + '）' : '受け止め（特性' + GSC + '倍）') + '</span>';
     el.innerHTML = '<div class="pc">' + cap + '</div><div class="stack">' + (pc ? cardHTML(pc.i, pileCardOpts(pc, nm, { attrs: active ? ' data-choice="' + nm + '"' : '' })) : '<div class="card"><div class="cin" style="background:#0a1c33"></div></div>')
       + '</div><div class="left">残り ' + left + '枚</div>';
   });
@@ -1758,11 +1822,11 @@ function renderBoard() {
     const placed = S0[2 + c], isr = late && S0[9] === c, sel = B.sel && B.sel.kind === 'F' && B.sel.col === c;
     const once = skMode(B.ids[c]) === 'once', used = placed && S0[5 + c] && once;
     return slotHTML((placed && late && !isr ? 'pickable' : '') + (isr ? ' isrest' : '') + (sel ? ' picked' : ''),
-      placed ? cardHTML(B.ids[c], { info: true, rest: isr, usedOnce: used, vs: vsOf(c, aim), cta: late && !isr ? (once && !used ? '必殺技を使う' : used ? '使用済み' : 'もう一度使う') : '', ctaCls: once && !used ? 'once' : '' }) : '', c, 'm',
+      placed ? dcard(B.ids[c], { info: true, rest: isr, usedOnce: used, vs: vsOf(c, aim), cta: late && !isr ? (once && !used ? '必殺技を使う' : used ? '使用済み' : 'もう一度使う') : '', ctaCls: once && !used ? 'once' : '' }) : '', c, 'm',
       placed && late && !isr ? ' data-choice="F" data-col="' + c + '"' + (once && !used ? ' data-once="1"' : '') + (once && used ? ' data-onceused="1"' : '') : '');
   }).join('');
   $('#mhand').innerHTML = [0, 1, 2].map(c => '<div class="cell" data-c="' + c + '">' + (S0[2 + c] ? '<div class="hslot"></div>'
-    : cardHTML(B.ids[c], { cls: B.sel && B.sel.kind === 'H' && B.sel.col === c ? 'pick' : '', attrs: ' data-h="' + c + '"' })) + '</div>').join('');
+    : dcard(B.ids[c], { cls: B.sel && B.sel.kind === 'H' && B.sel.col === c ? 'pick' : '', attrs: ' data-h="' + c + '"' })) + '</div>').join('');
   renderPiles();
   setFirstLine();
   fit();
@@ -1779,7 +1843,7 @@ function afterPick() {
   let lab = '使う';
   if (B.t < 3) lab = '出す';
   else if (s && s.kind === 'F') { const used = B.S[0][5 + s.col] && skMode(B.ids[s.col]) === 'once'; lab = skMode(B.ids[s.col]) === 'once' && !used ? '必殺技を使う' : (used ? 'もう一度使う（必殺技は使用済み）' : 'もう一度使う'); }
-  else if (s && s.kind === 'A') lab = '追い打ちを使う';
+  else if (s && s.kind === 'A') lab = '追い打ちを使う（ライフに直接）';
   else if (s && s.kind === 'D') lab = '受け止めを使う';
   $('#go').textContent = lab;
   $('#go').disabled = !s || B.busy || B.over;
@@ -1793,14 +1857,14 @@ function commit() {
   playTurn(B.sel).catch(fail);
 }
 function startBattle(mode) {
+  refreshOwn();
   const cap = CAPS[S.level - 1], ids = S.decks[S.sel].ids.slice();
-  if (deckStars(ids) > cap) return toast('星が上限を超えています。札を変えてください');
   if (mode === 'match') { if (S.day.plays >= 3) return toast('今日の勝負は3回までです'); S.day.plays++; save(); }
   const oids = drawDeck(Math.random, cap, null, true);
-  const ob = OPPB[S.level - 1] || 0;
+  const ob = (OPPB[S.level - 1] || 0) + (RULES.lent_bonus || 0) * lentDeck(ids);   // 借りた札で戦う人には、相手のライフを少なくする
   refreshOwn(); if (!S.piles) autoPiles();
   const cor = PDR.computer_own_rate, orate = Array.isArray(cor) && cor[S.level - 1] !== undefined ? cor[S.level - 1] : .3;
-  B = { mode, cap, ids, oids, C: [ids.map(i => TUP[i]), oids.map(i => TUP[i])], S: [newState(startLifeIdx(ids)), newState(startLifeIdx(oids) + ob)], t: 0, sel: null, busy: true, over: false, fast: !!(B && B.fast), fastBgm: false,
+  B = { mode, cap, ids, oids, C: [ids.map(deckT), oids.map(i => TUP[i])], S: [newState(startLifeIdx(ids)), newState(startLifeIdx(oids) + ob)], t: 0, sel: null, busy: true, over: false, fast: !!(B && B.fast), fastBgm: false,
     seen: 0, aim: null, first0: rint(Math.random, 2), max: [startLifeIdx(ids), startLifeIdx(oids) + ob], auto: /[?&]autoplay=1/.test(Q), ui: /[?&]autoplay=ui/.test(Q), anim: false };
   B.kinds = [kindOfCards(B.C[0]), kindOfCards(B.C[1])];
   B.tg = B.kinds.map(k => k >= 0 ? TGREED[KINDKEY[k]] : .5);
@@ -1815,7 +1879,7 @@ function startBattle(mode) {
   $('#bfast').textContent = '早送り：' + (B.fast ? '入' : '切'); $('#bfast').classList.toggle('on', B.fast);
   renderBoard();
   fit();   // v37: 盤に札が並んでから大きさを決める（並ぶ前に測ると大きすぎて、境目もずれていた）
-  logAdd('対戦開始（星 ' + cap + ' の面・' + (mode === 'match' ? '勝負' : '練習') + '）　あなたのライフ ' + B.max[0] + '、相手 ' + B.max[1] + '、' + MAXT + 'ターンまで', 'ef');
+  logAdd('対戦開始（面' + S.level + '・相手の星 ' + cap + '・' + (mode === 'match' ? '勝負' : '練習') + '）　あなたのライフ ' + B.max[0] + '、相手 ' + B.max[1] + '、' + MAXT + 'ターンまで', 'ef');
   SFX.start(); bgmStart(false);
   rouletteFirst().then(() => { B.busy = false; fit(); nextPrompt(); refitSoon(); setTimeout(refitSoon, 350); setTimeout(refitSoon, 1500); });
 }
@@ -1998,7 +2062,7 @@ async function playTurn(sel) {
     const opIsCard = !!(opEl && opEl.classList.contains('card') && opEl.getBoundingClientRect().width);
     if (!opIsCard) opEl = $('#opiles');
     const mSlot = $('#mfield').children[na].firstChild, oSlot = $('#ofield').children[nb].firstChild;
-    const fl0 = flyIn(mSlot, cardHTML(B.ids[na], { info: false }), myEl), fl1 = flyIn(oSlot, cardHTML(B.oids[nb], { info: false }), opEl);
+    const fl0 = flyIn(mSlot, dcard(B.ids[na], { info: false }), myEl), fl1 = flyIn(oSlot, cardHTML(B.oids[nb], { info: false }), opEl);
     myEl.style.visibility = 'hidden'; if (opIsCard) opEl.style.visibility = 'hidden';
     await sleep(300); SFX.set(); await sleep(450);
     SFX.flip(); fl0.classList.add('on'); fl1.classList.add('on');
@@ -2094,7 +2158,7 @@ async function playTurn(sel) {
       const hc = CARDS[pcs[k].i];
       particles($(k ? '#opiles .opile' : '#pA .card') || lbs[k], lbs[o], hc.e, 10);
       if (A.blocked) { SFX.dodge(); await banner('止めた！', (o ? '相手' : 'あなた') + 'が追い打ちを止めて、' + A.ret + ' はね返した', '#9fe8ff'); logAdd((o ? '相手' : 'あなた') + 'の受け止めが追い打ちを止めた　' + A.ret + ' はね返し', o ? 'op' : 'me'); }
-      else logAdd(who + 'の追い打ち　' + A.hd + ' ダメージ', k ? 'op' : 'me');
+      else { await banner('追い打ち！', who + 'の山の札が、守りを無視して直接 ' + A.hd, '#ffb27a'); logAdd(who + 'の追い打ち　守りを無視して直接 ' + A.hd + ' ダメージ', k ? 'op' : 'me'); }
     }
     if (A.direct) logAdd(who + 'の特性で直接 ' + A.direct + ' ダメージ', k ? 'op' : 'me');
     if (A.total > 0) {
@@ -2139,7 +2203,7 @@ function finish() {
   setTimeout(() => SFX[res](), 250);
   let note = '', gift = '';
   if (B.mode === 'match') {
-    if (w === 0) { if (S.level < CAPS.length) { S.level++; note = '勝ち！ 次の面（星の上限 ' + CAPS[S.level - 1] + '）へ進みます。'; } else note = '勝ち！ いちばん上の面です。'; }
+    if (w === 0) { if (S.level < CAPS.length) { S.level++; note = '勝ち！ 次の面（相手の星 ' + CAPS[S.level - 1] + '）へ進みます。'; } else note = '勝ち！ いちばん上の面です。'; }
     else if (w === 1) { S.day.losses++; note = '負けは今日 ' + S.day.losses + ' 回目。'; }
     else note = '引き分けは勝ち負けに数えません。';
     if (w === 0 && awardWin(B)) gift = '<p style="color:#ff9bdc;font-weight:800;font-size:19px">🎁 ガチャを1回まわせます</p>';
@@ -2160,15 +2224,7 @@ function finish() {
   if (B.ui) { UIT.over = true; UIT.result = res; UIT.endTurn = B.t; document.body.dataset.ui = JSON.stringify(UIT); }
 }
 // 対戦で使う自分の山: えらんだ札（持っている・星の上限まで）＋足りない分の借りた札（持っていない札から・今の重みで）をまぜる
-function buildMyPile(nm) {
-  const dk = new Set(activeDeckIds()), cap = PDR.star_cap === undefined ? null : PDR.star_cap;
-  const sel = []; let stars = 0;
-  (S.piles && S.piles[nm] || []).forEach(i => { if (sel.length < PILE_N && isOwned(i) && !dk.has(i) && sel.indexOf(i) < 0 && (cap === null || stars + STAR[CARDS[i].t] + 0 <= cap)) { sel.push(i); stars += STAR[CARDS[i].t]; } });
-  const cur = sel.map(ownedObj), used = new Set(sel);
-  const pool = ALLI.filter(i => !dk.has(i) && !used.has(i) && CARDS[i].si === (nm === 'A' ? 0 : 1) && !isOwned(i));
-  fillBorrow(cur, stars, cap, pool, Math.random, PILE_N, used);
-  return cur;
-}
+function buildMyPile(nm) { return pileLists()[nm].map(x => x.b ? borrowed(x.i) : ownedObj(x.i)); }
 function setPhase(txt) {
   $('#phase').textContent = txt;
   $('#hint2').textContent = !B || B.over ? '' : (B.t < 3 ? '手札の札を押して「出す」。相手の場の札を押すと、その札をねらいます' : '自分の場の札＝もう一度使う（前に使った札は1回休み・必殺技は1回だけ）／あなたの山の札＝追い打ち・受け止め／相手の札を押すとねらう札が変わります');
@@ -2180,7 +2236,7 @@ window.addEventListener('unhandledrejection', e => { document.body.dataset.err =
 if (!document.body.dataset.err) document.body.dataset.err = 'none';
 S = load();
 drawElmdg();
-refreshOwn(); if (!S.piles) autoPiles();
+refreshOwn(); if (!S.piles) autoPiles(); save();
 if (/[?&]lv=(\d)/.test(Q)) S.level = Math.max(1, Math.min(CAPS.length, +/[?&]lv=(\d)/.exec(Q)[1]));
 sndUI();
 renderDeck();
