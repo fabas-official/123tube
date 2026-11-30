@@ -1352,7 +1352,7 @@ function autoBuild() {
   save();
 }
 // 遊び方の動画: デッキ画面に重ねて再生。閉じると枠ごと消す（音も止まる）
-const VIDS = [{ v: '3KwGefaaJxA', t: '1分半' }, { v: '7lp6apR-FCE', t: '5分', from: Date.UTC(2026, 11, 3, 9, 5) }].filter(x => !x.from || Date.now() >= x.from);   // 5分の動画は 12/03 18:05（日本時間）から並ぶ
+const VIDS = [{ v: '7lp6apR-FCE', t: '5分・ガチャから対戦まで' }, { v: '3KwGefaaJxA', t: '1分半・対戦だけ' }];
 const VURL = v => 'https://www.youtube.com/watch?v=' + v;
 const VINLINE = () => { const ua = navigator.userAgent || ''; return /^https?:$/.test(location.protocol) && !(/Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)); };   // その場で再生できるのは、パソコンで http/https の時だけ
 const VFRAME = v => '<div class="vfr"><iframe src="https://www.youtube.com/embed/' + v + '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="遊び方の動画"></iframe></div>';
@@ -1361,7 +1361,7 @@ function openVid(v) {
   if (!VINLINE()) { window.open(VURL(v), '_blank', 'noopener'); return; }
   closeVid();
   const o = document.createElement('div'); o.id = 'mvbox';
-  o.innerHTML = '<div class="vin">' + VFRAME(v) + '</div><div class="vrow">' + VIDS.filter(x => x.v !== v).map(x => '<button class="btn" data-vid="' + x.v + '">▶ ' + x.t + 'のほうを見る</button>').join('') + '<button class="btn lg" data-vid="">とじて、デッキへ戻る</button></div>';
+  o.innerHTML = '<div class="vin">' + VFRAME(v) + '</div><div class="vrow">' + VIDS.filter(x => x.v !== v).map(x => '<button class="btn" data-vid="' + x.v + '">▶ ほかの動画（' + x.t + '）</button>').join('') + '<button class="btn lg" data-vid="">とじて、デッキへ戻る</button></div>';
   o.addEventListener('click', e => { const b = e.target.closest('[data-vid]'); if (b && b.dataset.vid) openVid(b.dataset.vid); else if (b || e.target === o) closeVid(); });
   document.body.appendChild(o);
 }
