@@ -352,6 +352,15 @@ h1{font-size:38px;white-space:nowrap;margin:0}
 .man summary{font-weight:800;font-size:17px;color:#0d3a6e;cursor:pointer;padding:4px 0}
 .man .mend{margin-top:12px;font-weight:800;color:#12305a;font-size:15px;text-align:center}
 .man .close{margin-top:12px;background:#17406b;color:#fff;border:0}
+.mvid{margin:8px auto 4px;max-width:460px}
+.mvid .vth{display:block;border-radius:14px;overflow:hidden;background:#0b2340;box-shadow:0 4px 14px rgba(10,40,90,.35);text-decoration:none}
+.mvid .vth img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.mvid .vth b{display:block;background:#cc1f2b;color:#fff;padding:8px 6px;font-size:18px;font-weight:900;text-align:center;line-height:1.3}
+.mvid .vth:hover b{background:#e5141f}
+.mvid .vfr{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.mvid .vfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mvid .vmore{display:block;margin:8px auto 0;text-align:center;font-size:15px;font-weight:800;color:#1f5fb8}
+.man .mvid p{margin:6px 0 0;text-align:center;font-size:14px}
 @media (orientation:landscape) and (max-height:800px){header{padding:12px 0 2px}h1{font-size:30px}.lead{margin:2px 0 8px}.lead .l1,.lead .lead3{display:none}.lead a.lead2{font-size:20px;margin-top:0}.stage .hero-bg{width:30%;margin-bottom:-12%}.stage.tight .hero-bg{width:30%;margin-bottom:-12%}.stage.tight .draw{padding:8px 8px;font-size:22px}.stage.tight .battle{margin-top:5px;padding:5px 8px;font-size:17px}.stage.tight .battle small{display:none}.stage.tight .left{margin-top:3px;font-size:12px}.stage{padding-bottom:10px}}
 .phonenote{display:none;margin:3px 0 0;text-align:center;font-size:11px;line-height:1.3;color:#cfe6ff;opacity:.92}
 @media(max-width:480px){.phonenote{display:block}}
@@ -673,6 +682,7 @@ h1{font-size:38px;white-space:nowrap;margin:0}
   <button type="button" class="xclose" id="man-x" aria-label="とじる">×</button>
   <div class="man">
     <h2 class="mt">Fabas カードバトル あそびかた</h2>
+    <div class="mvid" id="man-vid"></div>
     <section><h3><i>1</i>どんなゲーム？</h3>
       <p>ガチャで当てた曲のカード3枚で、コンピューターと対戦します（足りない分は白黒の「借りた札」で遊べます）。相手のライフを先に0にしたら勝ち。12ターンで決まらなければ、ライフが多い方の勝ちです。</p></section>
     <section><h3><i>2</i>カードの見かた</h3>
@@ -1474,8 +1484,24 @@ h1{font-size:38px;white-space:nowrap;margin:0}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMachine);   // 字が入れ替わって高さが変わった後にもう一度
   // あそびかた（説明書）
   const manual = $('#manual');
-  const openMan = () => { manual.classList.add('on'); manual.scrollTop = 0; };
-  const closeMan = () => manual.classList.remove('on');
+  const VIDS = [{ v: '3KwGefaaJxA', t: '1分半' }, { v: '7lp6apR-FCE', t: '5分', from: Date.UTC(2026, 11, 3, 9, 5) }].filter(x => !x.from || Date.now() >= x.from);   // 5分の動画は 12/03 18:05（日本時間）から並ぶ
+  const VURL = v => 'https://www.youtube.com/watch?v=' + v;
+  const VINLINE = () => { const ua = navigator.userAgent || ''; return /^https?:$/.test(location.protocol) && !(/Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)); };   // その場で再生できるのは、パソコンで http/https の時だけ
+  const VFRAME = v => '<div class="vfr"><iframe src="https://www.youtube.com/embed/' + v + '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="遊び方の動画"></iframe></div>';
+  const mvid = $('#man-vid');
+  const paintVid = () => {   // 絵は「あそびかた」を開いた時に読む（閉じると再生も止まる）
+    mvid.innerHTML = '<a class="vth" href="' + VURL(VIDS[0].v) + '" target="_blank" rel="noopener" data-v="' + VIDS[0].v + '"><img src="https://i.ytimg.com/vi/' + VIDS[0].v + '/maxresdefault.jpg" alt="対戦の動画"><b>▶ 動画で見る（' + VIDS[0].t + '）</b></a>'
+      + VIDS.slice(1).map(x => '<a class="vmore" href="' + VURL(x.v) + '" target="_blank" rel="noopener" data-v="' + x.v + '">▶ 長いほうの動画（' + x.t + '）</a>').join('')
+      + '<p>見たら、あとは<b>「練習」</b>。何回でもできて、勝負の回数は減りません。</p>';
+  };
+  mvid.addEventListener('click', e => {
+    const a = e.target.closest('[data-v]'); if (!a || !VINLINE()) return;
+    e.preventDefault();
+    const now = mvid.querySelector('.vfr,.vth'), tmp = document.createElement('div'); tmp.innerHTML = VFRAME(a.dataset.v);
+    now.replaceWith(tmp.firstChild);
+  });
+  const openMan = () => { paintVid(); manual.classList.add('on'); manual.scrollTop = 0; };
+  const closeMan = () => { manual.classList.remove('on'); mvid.innerHTML = ''; };
   $('#btn-man').addEventListener('click', openMan);
   $('#man-x').addEventListener('click', closeMan);
   $('#man-close').addEventListener('click', closeMan);

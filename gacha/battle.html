@@ -78,6 +78,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lvb{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:#0e2238;font-weight:900;font-size:16px}
 .lvb.on{background:#2a8cff;border-color:#9fd0ff}
 .capt{font-size:14px;color:#ffe9a8;font-weight:800}
+.btn.mvb{background:linear-gradient(180deg,#ff6a5e,#d21f2b);border-color:#ffb3ad;color:#fff;white-space:nowrap}
+#mvbox{position:fixed;inset:0;z-index:90;background:rgba(3,8,20,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}
+#mvbox .vin{width:min(1180px,96vw,calc((100dvh - 130px)*16/9))}
+#mvbox .vfr{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+#mvbox .vfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#mvbox .vrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .warn{color:#ff9d9d;font-size:13px;font-weight:700}
 #deck .sp{flex:1}
 #tabs{display:none;gap:6px;margin:8px 0 0}
@@ -1307,7 +1313,7 @@ function renderDeck() {
   const cap = CAPS[S.level - 1], left = 3 - S.day.plays, di = S.sel, d = S.decks[di], s = deckStars(d.ids);
   const no = ownedList().length;
   let h = (no < 3 ? '<div class="trialbar">' + (no ? 'デッキの足りない分は、借りた札（白黒）です。' : 'いまはお試しの、借りた札（白黒）です。') + 'ガチャを回すと、当たったカードで戦えます → <a href="index.html">ガチャを回す</a></div>' : '') + '<div class="phonebar">カード対戦はパソコンでどうぞ。スマホ版はいま開発中です</div><header><h1>Fabas カードバトル</h1><div class="lvs"><span class="lvt">面（相手の強さ）</span> ' + CAPS.map((c, i) => '<button class="lvb' + (S.level === i + 1 ? ' on' : '') + '" data-act="lv" data-i="' + (i + 1) + '">' + (i + 1) + '</button>').join('')
-    + '</div><div class="capt">当てたカード ' + no + ' ／ ' + CARDS.length + '</div><span class="sp"></span><div class="snd"><button class="btn sm snb" data-act="snd"></button><input class="vol volr" type="range" min="0" max="100"></div></header>';
+    + '</div><div class="capt">当てたカード ' + no + ' ／ ' + CARDS.length + '</div><span class="sp"></span><div class="snd"><button class="btn sm mvb" data-act="mv">▶ 遊び方の動画</button><button class="btn sm snb" data-act="snd"></button><input class="vol volr" type="range" min="0" max="100"></div></header>';
   h += '<div class="lvdesc">面' + S.level + '：相手のデッキは星' + cap + '。面が進むほど、相手の札・山・ライフが強くなります。あなたのデッキに星の上限はありません（星は R＝1・SR＝2・SSR＝3・SSSR＝4）</div>';
   if (S.note) h += '<div class="warn">' + S.note + '</div>';
   h += '<div id="kinds">' + DNAMES.map((n, i) => '<button class="btn' + (S.sel === i ? ' on' : '') + '" data-act="use" data-d="' + i + '">' + n + '</button>').join('') + '</div>';
@@ -1345,6 +1351,21 @@ function autoBuild() {
   autoPiles();
   save();
 }
+// 遊び方の動画: デッキ画面に重ねて再生。閉じると枠ごと消す（音も止まる）
+const VIDS = [{ v: '3KwGefaaJxA', t: '1分半' }, { v: '7lp6apR-FCE', t: '5分', from: Date.UTC(2026, 11, 3, 9, 5) }].filter(x => !x.from || Date.now() >= x.from);   // 5分の動画は 12/03 18:05（日本時間）から並ぶ
+const VURL = v => 'https://www.youtube.com/watch?v=' + v;
+const VINLINE = () => { const ua = navigator.userAgent || ''; return /^https?:$/.test(location.protocol) && !(/Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)); };   // その場で再生できるのは、パソコンで http/https の時だけ
+const VFRAME = v => '<div class="vfr"><iframe src="https://www.youtube.com/embed/' + v + '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="遊び方の動画"></iframe></div>';
+function closeVid() { const o = document.getElementById('mvbox'); if (o) o.remove(); }
+function openVid(v) {
+  if (!VINLINE()) { window.open(VURL(v), '_blank', 'noopener'); return; }
+  closeVid();
+  const o = document.createElement('div'); o.id = 'mvbox';
+  o.innerHTML = '<div class="vin">' + VFRAME(v) + '</div><div class="vrow">' + VIDS.filter(x => x.v !== v).map(x => '<button class="btn" data-vid="' + x.v + '">▶ ' + x.t + 'のほうを見る</button>').join('') + '<button class="btn lg" data-vid="">とじて、デッキへ戻る</button></div>';
+  o.addEventListener('click', e => { const b = e.target.closest('[data-vid]'); if (b && b.dataset.vid) openVid(b.dataset.vid); else if (b || e.target === o) closeVid(); });
+  document.body.appendChild(o);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVid(); });
 $('#deck').addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t) return;
   const act = t.dataset.act, d = +t.dataset.d, cap = CAPS[S.level - 1];
@@ -1357,6 +1378,7 @@ $('#deck').addEventListener('click', e => {
   else if (act === 'slot') openPicker(d, +t.dataset.j);
   else if (act === 'snd') { SND.on = !SND.on; if (!SND.on) bgmStop(); save(); sndUI(); }
   else if (act === 'pdeck') openPdeck();
+  else if (act === 'mv') openVid(VIDS[0].v);
   else if (act === 'own') {
     const modes = OWNSET ? ['gacha', 'half', 'all'] : ['half', 'all'];
     S.own = modes[(modes.indexOf(S.own) + 1) % modes.length]; syncOwned(); save(); renderDeck();
