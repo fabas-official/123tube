@@ -510,6 +510,135 @@ i.who{font-style:normal}
 }
 .phonebar{display:none;text-align:center;font-size:12px;line-height:1.35;color:#cfe6ff;background:#17406b;padding:6px 10px;margin:0 0 6px;border-radius:8px}
 @media(max-width:480px){.phonebar{display:block}}
+/* ================= v44: スマホ（幅520px以下・縦向き）の対戦とデッキ。パソコン・縦長の大きい画面には当たらない ================= */
+#rot{display:none}
+.zhd,.zbt,.znote{display:none}
+@media (orientation:landscape) and (max-height:480px) and (pointer:coarse){
+ #rot:not(.off){display:flex;position:fixed;inset:0;z-index:95;background:rgba(3,8,20,.94);flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:800;padding:20px}
+}
+@media (max-width:520px) and (orientation:portrait){
+ .info{display:none}
+ /* ---- 上の帯 ---- */
+ #app #topbar{min-height:40px;padding:2px 4px;gap:4px}
+ #app #bquit{min-height:34px;font-size:12px;padding:0 8px;border-width:2px}
+ #app #topbar .btn{min-height:34px;font-size:11px;padding:2px 6px}
+ /* ---- 盤: 上から 相手の段／相手の場／ターンの帯／自分の場／手札（4ターン目からは山）／ライフと決めるボタン ---- */
+ #app #battle{--dg:40px}
+ #app #battle #cp,#app #battle.late #cp{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:3px 4px;gap:3px 4px;align-content:space-between;
+  grid-template-areas:"top top top" "of of of" "mid mid mid" "mf mf mf" "pA mh pD" "go go go"}
+ #app #battle.late #cp{grid-template-areas:"top top top" "of of of" "mid mid mid" "mf mf mf" "pr pr pr" "go go go"}
+ /* 相手の段（左: 相手のライフ／真ん中: 相手が次に使える札の小さな束／右: 印の図） */
+ #app #battle #opiles{grid-area:top;justify-self:center;align-self:start;width:auto;height:46px;margin:0 50px 0 102px;padding:1px 5px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+ #app #battle #opiles .ohd{flex:none;width:5.4em;font-size:10px;line-height:1.2;white-space:normal;text-align:center}
+ #app #battle #opiles i.who{display:none}
+ #app #battle .opile{position:relative;flex:none}
+ #app #battle .opile .pc{position:absolute;left:0;right:0;bottom:0;z-index:3;font-size:9px;line-height:1.25;text-align:center;color:#fff;background:rgba(0,0,0,.72);border-radius:0 0 3px 3px;pointer-events:none}
+ #app #battle #elmdg{top:4px;right:4px;padding:1px}
+ /* 小さな束の札（絵と印だけ。押すと大きく出る） */
+ #app #battle .opile .card .cin>:not(.pic),#app #battle:not(.late) .pilebox .card .cin>:not(.pic){display:none}
+ #app #battle .opile .card .pic,#app #battle:not(.late) .pilebox .card .pic{aspect-ratio:auto;flex:1}
+ #app #battle .opile .card .tg,#app #battle:not(.late) .pilebox .card .tg,#app #battle .opile .card .rib,#app #battle .opile .card .rib2,#app #battle:not(.late) .pilebox .card .rib,#app #battle:not(.late) .pilebox .card .rib2{display:none}
+ #app #battle .opile .card .elm,#app #battle:not(.late) .pilebox .card .elm{width:15px;height:15px;font-size:9px;border-width:1px;right:1px;top:1px}
+ #app #battle .opile .card .cin,#app #battle:not(.late) .pilebox .card .cin{border-width:1.5px}
+ /* 場: 札をいちばん大きく。左に名前の札 */
+ #app #battle .row{grid-template-columns:repeat(3,var(--u));gap:6px}
+ #app #battle #ofield,#app #battle #mfield{position:relative;padding-left:22px}
+ #app #battle .ofield .cell,#app #battle .mfield .cell{padding:2px 0}
+ #app #battle #ofield::before,#app #battle #mfield::before{position:absolute;left:0;top:2px;bottom:2px;width:19px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-orientation:upright;font-size:12px;font-weight:900;letter-spacing:.12em;color:#fff;border-radius:6px}
+ #app #battle #ofield::before{content:"相手";background:#8a3fd0}
+ #app #battle #mfield::before{content:"あなた";background:#1d5fd0}
+ #app #battle #ofield .slot{outline:2px solid #c27cff77;outline-offset:1px}
+ #app #battle #mfield .slot{outline:2px solid #5ab0ff77;outline-offset:1px}
+ #app #battle #ofield .nums,#app #battle #mfield .nums{font-size:max(15px,15cqw)}
+ #app #battle .slot.picked .card{transform:none}
+ #app #battle .card.borrow .vsmk{top:13cqw;border-radius:0 2.4cqw 2.4cqw 0}
+ #app #battle .slot.aimed .card .cin{box-shadow:0 0 0 3px #ff3b2f,0 0 0 5px #fff,0 0 10px 4px #ff3b2fcc;animation:aimpulseS 1.4s ease-in-out infinite}
+ /* ターンの帯 */
+ #app #battle #mid{grid-area:mid;align-self:center;min-height:auto;margin:0;padding:2px 4px;position:relative;z-index:1;background:#0b1838;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px}
+ #app #battle #tnow{font-size:11px;white-space:nowrap}
+ #app #battle #firstline{font-size:14px;line-height:1.25;padding:1px 10px;margin:0;white-space:nowrap}
+ #app #battle #firstline .fl1{display:inline;font-size:11px}
+ #app #battle #firstline small{display:inline;font-size:10px;margin-left:6px}
+ #app #battle #phase{flex:1 1 100%;font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ /* 手札の段（1〜3ターン目）: 左右に自分の山の小さな束 */
+ #app #battle #mhand{grid-area:mh}
+ #app #battle .row.mhand{grid-template-columns:repeat(3,var(--hw));gap:4px}
+ #app #battle .mhand .cell{min-height:0;padding-top:5px}
+ #app #battle .mhand .card.pick{transform:translateY(-4px)}
+ #app #battle #prow{display:contents;border:0}
+ #app #battle #pA,#app #battle #pD{position:static;top:0;align-self:center;justify-self:center;width:auto;gap:1px}
+ #app #battle:not(.late) .pilebox .card{--w:36px}
+ /* 山の名前は大きく（今までの1.5倍）・濃い地の上に浮かせる＝下に線や絵があっても字がくっきり読める。使えない間に暗くするのは札だけ */
+ #app #battle .pilebox .pc{margin:0 0 2px;width:auto;position:relative;z-index:3;background:#061226;border-radius:7px;padding:1px 6px;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+ #app #battle .pilebox .pc b{font-size:15px;line-height:1.2;white-space:nowrap}
+ #app #battle .pilebox .left{font-size:12px;white-space:nowrap;position:relative;z-index:3}
+ #app #battle .pilebox.dis{filter:none}
+ #app #battle .pilebox.dis .stack{filter:grayscale(.7) brightness(.6)}
+ #app #battle .pilebox.sel .card{transform:none}
+ /* 山の段（4ターン目から）: 攻めの山・守りの山を横に2つ。札は大きく、説明は札の横 */
+ #app #battle.late #prow{display:flex;grid-area:pr;justify-content:center;align-items:center;gap:6px;padding:0}
+ #app #battle.late .pilebox{flex:1 1 0;min-width:0;max-width:176px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"st pc" "st lf";column-gap:12px;align-items:center;justify-items:start}
+ #app #battle.late .pilebox .stack{grid-area:st}
+ #app #battle.late .pilebox .card{--w:var(--pw)}
+ #app #battle.late .pilebox .pc{grid-area:pc;align-self:end;align-items:flex-start;text-align:left}
+ #app #battle.late .pilebox .pc b{font-size:17px}
+ #app #battle.late .pilebox .pc span{display:block;font-size:11px;line-height:1.2;white-space:normal}
+ #app #battle.late .pilebox .left{grid-area:lf;align-self:start;font-size:13px;padding-left:6px}
+ /* いちばん下: 左にあなたのライフ・右に決めるボタン */
+ #app #battle #go{grid-area:go;justify-self:stretch;align-self:end;width:auto;min-width:0;margin-left:102px;height:48px;font-size:16px;line-height:1.15;padding:0 8px;white-space:normal}
+ #app #battle .lifeb{width:94px;height:44px;padding:3px 5px;gap:0;flex-direction:column;align-items:stretch;justify-content:center}
+ #app #battle .lifeb .lbm{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:4px;width:100%}
+ #app #battle .lifeb .lb-name{font-size:10px;line-height:1.1;font-weight:900;color:#fff;text-align:center;white-space:nowrap;border-radius:5px;padding:2px 4px}
+ #app #battle .lifeb .lb-name br{display:inline}
+ #app #battle #lb1 .lb-name{background:#8a3fd0}
+ #app #battle #lb0 .lb-name{background:#1d5fd0}
+ #app #battle .lifeb .lb-num{font-size:25px;line-height:1;text-align:center}
+ #app #battle .lifeb .lbar{grid-column:1/3;display:block;height:5px;margin-top:2px}
+ #app #battle #lb1{left:4px;top:4px;right:auto;bottom:auto}
+ #app #battle #lb0{left:4px;right:auto;bottom:5px;top:auto}
+ /* 結果 */
+ #app .rbox{padding:14px 14px}
+ #app .rbox .btn.lg{font-size:17px;padding:10px 14px;min-height:48px}
+ /* ---- 拡大（札を押した時） ---- */
+ #zoom.zsp{padding:8px;gap:0}
+ #zoom.zsp .zx{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-height:100%}
+ #zoom.zsp .zhd{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+ #zoom.zsp .zwho{font-size:15px;font-weight:900;padding:5px 12px;border-radius:99px;background:#34455c;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #zoom.zsp .zwho.me{background:#1d5fd0}#zoom.zsp .zwho.op{background:#8a3fd0}
+ #zoom.zsp .zcl{flex:none;width:48px;height:36px;border-radius:10px;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.5);color:#fff;font-size:22px;font-weight:900;line-height:1;padding:0}
+ #zoom.zsp .zr{width:100%;max-width:100%;font-size:15px;line-height:1.4;text-align:left;color:#dbe9f7;overflow-y:auto;min-height:0}
+ #zoom.zsp .znote{display:block;color:#ffe9a8;font-weight:800}
+ #zoom.zsp .zbt{display:flex;gap:8px;width:100%}
+ #zoom.zsp .zbt .zact{flex:2;height:48px;font-size:17px;padding:0 6px}
+ #zoom.zsp .zbt .zcl2{flex:1;height:48px;font-size:16px;padding:0 6px}
+ /* ---- デッキの画面: 上の段を詰めて、札3枚・山・下のボタンを1画面に ---- */
+ #app #deck{padding:6px 8px 0}
+ #app #deck header{gap:4px 8px}
+ #app #deck h1{font-size:16px;order:1;white-space:nowrap}
+ #app #deck h1 small{display:none}
+ #app #deck .sp{display:none}
+ #app #deck .snd{order:2;margin-left:auto;gap:4px}
+ #app #deck .snd .vol{display:none}
+ #app #deck .snd .btn.sm{font-size:11px;padding:4px 8px}
+ #app #deck .lvs{order:3;flex:1 1 100%;gap:4px}
+ #app #deck .lvt{font-size:11px;margin-right:0}
+ #app #deck .lvb{width:30px;height:30px;font-size:14px;flex:none}
+ #app #deck .capt{order:4;flex:1 1 100%;font-size:11px}
+ #app #deck .lvdesc{font-size:10.5px;line-height:1.3;padding:2px 0 0}
+ #app #deck #kinds{margin:4px 0;gap:6px}
+ #app #deck #kinds .btn{font-size:14px;padding:6px 2px}
+ #app #deck .autorow{gap:6px;margin-bottom:4px}
+ #app #deck .autorow .big{height:40px;min-width:150px;font-size:15px;padding:0 6px}
+ #app #deck #dres{padding:4px;gap:3px}
+ #app #deck #dres .dcards{--w:clamp(64px,min(104px,calc((100vw - 48px)/3),calc((100dvh - 372px)/1.4)),108px)}
+ #app #deck:has(.trialbar) #dres .dcards{--w:clamp(64px,min(104px,calc((100vw - 48px)/3),calc((100dvh - 408px)/1.4)),108px)}
+ #app #deck .lifeline{font-size:12px}
+ #app #deck .psum{font-size:11px;line-height:1.35}
+ #app #deck .bar{padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+ #app #deck .bar .big{height:46px}
+ #app .trialbar{font-size:11px;padding:3px 8px;margin:0 0 3px;line-height:1.3}
+}
+@keyframes aimpulseS{50%{box-shadow:0 0 0 3px #ff3b2f,0 0 0 5px #fff,0 0 16px 7px #ffffffcc}}
 </style>
 
 </head>
@@ -544,6 +673,7 @@ i.who{font-style:normal}
  <div id="fx"></div>
  <div id="zoom" hidden></div>
  <div id="toast"></div>
+ <div id="rot"><div>スマホは、たて向きにすると遊びやすいです</div><button class="btn lg" id="rotok" style="font-size:18px;padding:12px 22px">このまま遊ぶ</button></div>
 </div>
 <script>
 'use strict';
@@ -1204,11 +1334,16 @@ function bgmStart(fast) {
     g.connect(E.bus);
     let next = c.currentTime + .08;
     const mul = fast ? FAST : 1;
-    const feed = () => { while (next < c.currentTime + 1.5) { E.out = g; next += buildSong(SONGS[0], next, mul); E.out = E.bus; } };
+    const feed = () => { if (c.state !== 'running') { try { c.resume().catch(() => { }); } catch (e) { } return; } if (next < c.currentTime - .25) next = c.currentTime + .08; while (next < c.currentTime + 1.5) { E.out = g; next += buildSong(SONGS[0], next, mul); E.out = E.bus; } };
     feed();
     bgm = { g, c, fast, timer: setInterval(feed, 300) };
   } catch (e) { }
 }
+// v44: 画面に戻った時・画面にさわった時に、止められていた音の装置を起こす（曲はその場から続く）
+const sndWake = () => { try { if (live && SND.on && live.state !== 'running') live.resume().catch(() => { }); } catch (e) { } };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sndWake(); });
+window.addEventListener('pageshow', sndWake); window.addEventListener('focus', sndWake);
+document.addEventListener('pointerdown', sndWake, true);
 function sndUI() {
   document.querySelectorAll('.snb').forEach(b => { b.textContent = '音：' + (SND.on ? '入' : '切'); b.classList.toggle('on', SND.on); });
   document.querySelectorAll('.volr').forEach(r => { r.value = SND.vol; });
@@ -1272,17 +1407,83 @@ function zoom(i) {
     + EL[BEAT.indexOf(c.e)] + 'に強い・' + EL[BEAT[c.e]] + 'に弱い）　向き：' + KINDLAB[c.style] + '<br><small>タップで閉じる</small></div>';
   z.hidden = false;
 }
+/* ---- v44: スマホ（幅520px以下・縦向き）は、札を押すと大きく出る。そこにボタン（えらぶ・ねらう など）。拡大中は対戦を進めない ---- */
+const SPQ = window.matchMedia('(max-width:520px) and (orientation:portrait)');
+const isSP = () => SPQ.matches;
+let ZC = null, ZBY = false;
+const ZQ = [];
+const zwait = () => (ZC ? new Promise(r => ZQ.push(r)) : undefined);   // 拡大している間は、対戦の次の一歩を待たせる
+function zclose() { const z = $('#zoom'); z.hidden = true; z.classList.remove('zsp'); ZC = null; while (ZQ.length) ZQ.shift()(); }
+function zinfo(c) {
+  const busy = !B || B.busy || B.over, o = { who: '', cls: '', act: '', note: '', sel: null };
+  const nth = cell => [...cell.parentNode.children].indexOf(cell) + 1;
+  if (c.closest('#mhand')) { o.who = 'あなたの手札'; o.cls = 'me'; if (c.dataset.h !== undefined) { o.sel = '#mhand [data-h="' + c.dataset.h + '"]'; if (!busy && B.t < 3) o.act = 'この札をえらぶ'; } }
+  else if (c.closest('#mfield')) {
+    o.who = 'あなたの場の札'; o.cls = 'me'; const s = c.closest('.slot'); o.sel = '#mfield .cell:nth-child(' + nth(c.closest('.cell')) + ') .card';
+    if (s.classList.contains('isrest')) o.note = 'この札は1回休みです（攻撃は続いています）';
+    else if (!busy && s.dataset.choice) o.act = s.dataset.once ? 'この札の必殺技をえらぶ' : 'この札をえらぶ（もう一度使う）';
+  } else if (c.closest('#ofield')) {
+    o.who = '相手の場の札'; o.cls = 'op'; const s = c.closest('.slot'); o.sel = '#ofield .cell:nth-child(' + nth(c.closest('.cell')) + ') .card';
+    if (s.classList.contains('aimed')) o.note = 'いま、この札をねらっています';
+    else if (!busy && s.dataset.aim !== undefined) o.act = 'この札をねらう';
+  } else if (c.closest('.pilebox')) {
+    const A = !!c.closest('#pA'); o.who = 'あなたの' + (A ? '攻め' : '守り') + 'の山（一番上の札）'; o.cls = 'me'; o.sel = (A ? '#pA' : '#pD') + ' .card';
+    if (B && !B.over && B.t < 3) o.note = '山は4ターン目から使えます';
+    else if (!busy && c.dataset.choice) o.act = A ? 'この札で追い打ちをえらぶ' : 'この札で受け止めをえらぶ';
+  } else if (c.closest('#opiles')) { const op = c.closest('.opile'); o.who = '相手の' + (op && !op.previousElementSibling.classList.contains('opile') ? '攻め' : '守り') + 'の山（次に使える札）'; o.cls = 'op'; }
+  else if (c.closest('#ohand')) { o.who = '相手の手札'; o.cls = 'op'; }
+  else if (c.closest('#dres')) { o.who = 'あなたのデッキの札'; o.cls = 'me'; if (c.closest('[data-act="slot"]')) o.act = 'この札を入れ替える'; }
+  else if (c.closest('#pg')) { o.who = 'デッキに入れる札'; if (c.closest('[data-p="card"]')) o.act = 'この札にする'; }
+  else if (c.closest('#pdeck')) { const p = c.closest('[data-pd]'); o.who = '山のデッキの札'; if (p) o.act = (p.classList.contains('in') || p.classList.contains('pds')) ? '山から外す' : '山に入れる'; }
+  return o;
+}
+function zopen(c) {
+  const z = $('#zoom'), o = zinfo(c), fl = c.closest('.flip');
+  const back = c.dataset.z === undefined || (fl && !fl.classList.contains('on'));   // 伏せてある札は、大きくしても裏のまま
+  let inner, info;
+  if (back) { inner = '<div class="card"><div class="cin cardback"></div></div>'; info = 'まだ伏せてある札です。表になると見られます。'; o.act = ''; }
+  else {
+    const k = c.cloneNode(true), i = +c.dataset.z, cd = CARDS[i], sk = SK[cd.skill];
+    k.classList.remove('pick', 'dim', 'oh'); ['data-h', 'data-choice', 'style'].forEach(a => k.removeAttribute(a));
+    k.querySelectorAll('.info,.cta,.rest,.aimmk,.vsmk,.sbadge,.bdg').forEach(x => x.remove());
+    inner = k.outerHTML;
+    const vs = c.querySelector('.vsmk');
+    info = '<b style="color:#ffe9a8">' + sk.name + '</b>　' + esc(sk.rule) + '<br>印：' + cd.el + '（' + EL[BEAT.indexOf(cd.e)] + 'に強い・' + EL[BEAT[cd.e]] + 'に弱い）　向き：' + KINDLAB[cd.style]
+      + (vs ? '<div class="znote">いまねらっている札に、印が' + (vs.classList.contains('strong') ? '強い' : '弱い') + 'です</div>' : '');
+  }
+  z.innerHTML = '<div class="zx"><div class="zhd"><span class="zwho ' + o.cls + '">' + o.who + '</span><button class="zcl" aria-label="とじる">×</button></div>' + inner
+    + '<div class="zr">' + info + (o.note ? '<div class="znote">' + o.note + '</div>' : '') + '</div><div class="zbt">' + (o.act ? '<button class="big go zact">' + o.act + '</button>' : '') + '<button class="btn zcl2">とじる</button></div></div>';
+  z.classList.add('zsp'); z.hidden = false; ZC = { el: c, sel: o.sel };
+  // 札の幅: ほかの段（名前・説明・ボタン）の高さを測ってから、入るいちばん大きい幅にする。足りない時は、説明の段を縦に動かせる形にして札を260pxに保つ
+  const zx = z.firstChild, ce = zx.querySelector('.card'), zr = zx.querySelector('.zr');
+  ce.style.setProperty('--w', '120px'); zr.style.maxHeight = '';
+  const H = z.clientHeight - 16, other = zx.scrollHeight - ce.offsetHeight;
+  let w = Math.floor(Math.min(320, z.clientWidth - 40, (H - other) / 1.4));
+  if (w < 260) { w = Math.min(260, z.clientWidth - 40); zr.style.maxHeight = Math.max(42, H - (other - zr.offsetHeight) - Math.ceil(w * 1.4)) + 'px'; }
+  ce.style.setProperty('--w', w + 'px');
+}
+document.addEventListener('click', e => { if (e.target.closest('#rotok')) $('#rot').classList.add('off'); });
 document.addEventListener('pointerdown', e => {
   const c = e.target.closest('.card[data-z]');
   clearTimeout(lpT);
   if (!c || e.target.closest('#zoom')) return;
-  lpT = setTimeout(() => { lpFired = true; zoom(+c.dataset.z); }, 480);
+  lpT = setTimeout(() => { lpFired = true; if (isSP()) zopen(c); else zoom(+c.dataset.z); }, 480);
 });
 ['pointerup', 'pointercancel', 'pointermove', 'pointerleave'].forEach(n => document.addEventListener(n, () => clearTimeout(lpT)));
 document.addEventListener('contextmenu', e => { if (e.target.closest('.card')) e.preventDefault(); });
 document.addEventListener('click', e => {
   if (lpFired) { lpFired = false; e.stopPropagation(); e.preventDefault(); return; }
-  if (!$('#zoom').hidden) { $('#zoom').hidden = true; e.stopPropagation(); return; }
+  if (!$('#zoom').hidden) {
+    const zc = ZC, act = zc && e.target.closest('.zact');
+    if (zc) e.preventDefault();
+    zclose(); e.stopPropagation();
+    if (act) { const el = zc.el.isConnected ? zc.el : (zc.sel ? $(zc.sel) : null); if (el) { ZBY = true; try { el.click(); } finally { ZBY = false; } } }   // 大きくした札のボタン＝元の札を押したのと同じ
+    return;
+  }
+  if (isSP() && !ZBY && !(B && B.ui)) {   // スマホ: 札を押したら、まず大きく見せる
+    const c = e.target.closest('.card');
+    if (c && c.closest('#battle,#dres,#pg,#pdeck') && !c.closest('#spin,#result,#confirm') && (c.dataset.z !== undefined || c.querySelector('.cardback'))) { e.stopPropagation(); e.preventDefault(); zopen(c); return; }
+  }
   const inf = e.target.closest('.info');
   if (inf) { e.stopPropagation(); zoom(+inf.dataset.z); }
 }, true);
@@ -1312,7 +1513,7 @@ function renderDeck() {
   refreshOwn(); if (!S.piles) autoPiles();
   const cap = CAPS[S.level - 1], left = 3 - S.day.plays, di = S.sel, d = S.decks[di], s = deckStars(d.ids);
   const no = ownedList().length;
-  let h = (no < 3 ? '<div class="trialbar">' + (no ? 'デッキの足りない分は、借りた札（白黒）です。' : 'いまはお試しの、借りた札（白黒）です。') + 'ガチャを回すと、当たったカードで戦えます → <a href="index.html">ガチャを回す</a></div>' : '') + '<div class="phonebar">カード対戦はパソコンでどうぞ。スマホ版はいま開発中です</div><header><h1>Fabas カードバトル</h1><div class="lvs"><span class="lvt">面（相手の強さ）</span> ' + CAPS.map((c, i) => '<button class="lvb' + (S.level === i + 1 ? ' on' : '') + '" data-act="lv" data-i="' + (i + 1) + '">' + (i + 1) + '</button>').join('')
+  let h = (no < 3 ? '<div class="trialbar">' + (no ? 'デッキの足りない分は、借りた札（白黒）です。' : 'いまはお試しの、借りた札（白黒）です。') + 'ガチャを回すと、当たったカードで戦えます → <a href="index.html">ガチャを回す</a></div>' : '') + '<header><h1>Fabas カードバトル</h1><div class="lvs"><span class="lvt">面（相手の強さ）</span> ' + CAPS.map((c, i) => '<button class="lvb' + (S.level === i + 1 ? ' on' : '') + '" data-act="lv" data-i="' + (i + 1) + '">' + (i + 1) + '</button>').join('')
     + '</div><div class="capt">当てたカード ' + no + ' ／ ' + CARDS.length + '</div><span class="sp"></span><div class="snd"><button class="btn sm mvb" data-act="mv">▶ 遊び方の動画</button><button class="btn sm snb" data-act="snd"></button><input class="vol volr" type="range" min="0" max="100"></div></header>';
   h += '<div class="lvdesc">面' + S.level + '：相手のデッキは星' + cap + '。面が進むほど、相手の札・山・ライフが強くなります。あなたのデッキに星の上限はありません（星は R＝1・SR＝2・SSR＝3・SSSR＝4）</div>';
   if (S.note) h += '<div class="warn">' + S.note + '</div>';
@@ -1352,7 +1553,7 @@ function autoBuild() {
   save();
 }
 // 遊び方の動画: デッキ画面に重ねて再生。閉じると枠ごと消す（音も止まる）
-const VIDS = [{ v: '7lp6apR-FCE', t: '5分・ガチャから対戦まで' }, { v: '3KwGefaaJxA', t: '1分半・対戦だけ' }];
+const VIDS = [{ v: '7lp6apR-FCE', t: '5分・ガチャから対戦まで' }, { v: '3KwGefaaJxA', t: '1分半・対戦だけ' }, { v: 'w5n3FpkwKpU', t: '13分・本人の実況 第2回' }];
 const VURL = v => 'https://www.youtube.com/watch?v=' + v;
 const VINLINE = () => { const ua = navigator.userAgent || ''; return /^https?:$/.test(location.protocol) && !(/Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)); };   // その場で再生できるのは、パソコンで http/https の時だけ
 const VFRAME = v => '<div class="vfr"><iframe src="https://www.youtube.com/embed/' + v + '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="遊び方の動画"></iframe></div>';
@@ -1571,7 +1772,7 @@ $('#pdeck').addEventListener('click', e => {
 
 /* ================= 対戦 ================= */
 let B = null;
-const sleep = ms => new Promise(r => setTimeout(r, ms * (B && B.fast ? .4 : 1)));
+const sleep = ms => new Promise(r => setTimeout(r, ms * (B && B.fast ? .4 : 1))).then(zwait);   // v44: 札を大きく見ている間は進めない
 const ELC = { 火: '#ff6a5a', 水: '#5aa8ff', 風: '#5fe37f', 土: '#e0b45a' };
 const COLN = ['左', '中', '右'];
 const dbg = x => { document.body.dataset.dbg = x; };
@@ -1623,8 +1824,26 @@ function setLife(p, v, tween) {
   requestAnimationFrame(step);
 }
 /* ---- 札の大きさを窓に合わせて決める（全部が1画面に入る、いちばん大きい --u） ---- */
+/* ---- v44: スマホ（幅520px以下・縦向き）の札の大きさ。場の札をいちばん大きく取ってから、残りの高さで手札（4ターン目からは山の札）を大きくする ---- */
+function fitSP() {
+  const bt = $('#battle'), cp = $('#cp'), W = cp.clientWidth, late = bt.classList.contains('late');
+  const set = (u, h) => { bt.style.setProperty('--u', u + 'px'); bt.style.setProperty('--hw', h + 'px'); bt.style.setProperty('--pw', h + 'px'); bt.style.setProperty('--ow', '38px'); bt.style.setProperty('--opw', '30px'); };
+  const over = () => cp.scrollHeight > cp.clientHeight + 1 || cp.scrollWidth > cp.clientWidth + 1;
+  const tmp = [...cp.querySelectorAll('#banner, .bdg, .sbadge')], olds = tmp.map(x => x.style.display);   // 動いている途中の表示は、大きさの計算から外す
+  tmp.forEach(x => { x.style.display = 'none'; });
+  const HMIN = 62, uMax = Math.floor((W - 8 - 22 - 12) / 3);                    // 左の名前の札22px・札の間6px×2
+  const find = (lo, hi, f) => { f(hi); if (!over()) return hi; for (let i = 0; i < 12 && hi - lo > .6; i++) { const m = (lo + hi) / 2; f(m); if (over()) hi = m; else lo = m; } return Math.floor(lo); };
+  const u = find(60, uMax, m => set(m, HMIN));
+  const hMax = Math.max(HMIN, Math.min(96, Math.round(u * .86), late ? Math.floor(W / 2 - 100) : Math.floor((W - 8 - 2 * 74 - 16) / 3)));   // 手札: 左右に山の小さな束（74pxずつ）が入る幅まで／山（4ターン目から）: 札の横に説明が入る幅まで
+  const h = find(HMIN, hMax, m => set(u, m));
+  set(u, h);
+  tmp.forEach((x, i) => { x.style.display = olds[i]; });
+  bt.dataset.u = u; bt.dataset.hw = h;
+  try { drawSides(); } catch (e) {}
+}
 function fit() {
   const bt = $('#battle'); if (bt.hidden) return;
+  if (isSP()) return fitSP();
   const cp = $('#cp'), late = bt.classList.contains('late');
   const mq = q => window.matchMedia(q).matches;
   const narrow = window.innerWidth <= 520, land = mq('(orientation:landscape)');
@@ -1724,9 +1943,9 @@ function renderPiles() {
       + '</div><div class="left">残り ' + left + '枚</div>';
   });
   const op = B.piles;
-  $('#opiles').innerHTML = '<div class="ohd">相手が次に使える札（山の一番上）</div>' + ['A', 'D'].map(nm => {
+  $('#opiles').innerHTML = '<div class="ohd">相手が次に使える札<i class="who">（山の一番上）</i></div>' + ['A', 'D'].map(nm => {
     const pc = op.topCard(1, nm);
-    return '<div class="opile' + (an ? ' pf' : '') + '"><div class="pc">相手の' + (nm === 'A' ? '攻め' : '守り') + 'の山</div>' + (pc ? cardHTML(pc.i, pileCardOpts(pc, nm, { info: false })) : '<div class="card"><div class="cin" style="background:#0a1c33"></div></div>') + '</div>';
+    return '<div class="opile' + (an ? ' pf' : '') + '"><div class="pc"><i class="who">相手の</i>' + (nm === 'A' ? '攻め' : '守り') + '<i class="who">の山</i></div>' + (pc ? cardHTML(pc.i, pileCardOpts(pc, nm, { info: false })) : '<div class="card"><div class="cin" style="background:#0a1c33"></div></div>') + '</div>';
   }).join('');
 }
 function choose(kind, col) {
