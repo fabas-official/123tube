@@ -228,6 +228,8 @@ h2{font-size:18px;margin:26px 0 8px;text-shadow:0 1px 3px rgba(0,20,60,.6)}
 /* 残りの回数と、当たる割合（段の色で強調） */
 .left{margin:12px 0 0;font-size:15px;font-weight:800;position:relative;z-index:1}
 .left b{font-size:24px;color:#ffd24a;margin:0 2px}
+.left .why{display:block;margin-top:2px;font-size:12px;font-weight:700;color:#bcd0e6;line-height:1.4}
+.stage.tight .left .why{font-size:11px;margin-top:0}
 .streak{margin:4px 0 0;font-size:12px;color:var(--sub);position:relative;z-index:1}
 .odds{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0;position:relative;z-index:1}
 .od{padding:6px 12px;border-radius:99px;font-size:14px;font-weight:800;color:#fff;border:2px solid var(--c);background:rgba(8,16,32,.9);box-shadow:0 0 10px -3px var(--c)}
@@ -873,6 +875,13 @@ h1{font-size:38px;white-space:nowrap;margin:0}
     pullWin();
     return Math.max(0, LIMIT + (state.bonus || 0) + (state.win || 0) - (state.used || 0));
   }
+  // v45: ほかの画面（タブ）で引いた分・対戦から戻った分を取りこぼさないよう、数える前に保存場所を読み直す
+  function sync() {
+    if (busy || (DBG && new URLSearchParams(location.search).get('show'))) return;
+    const n0 = state.owned.length;
+    load();
+    if (state.owned.length !== n0) paint();
+  }
   function paintLeft() {
     const n = leftToday(), el = $('#left'), done = state.owned.length >= SONGS.length;
     el.textContent = '';
@@ -882,6 +891,11 @@ h1{font-size:38px;white-space:nowrap;margin:0}
       el.appendChild(document.createTextNode('今日はあと'));
       const b = document.createElement('b'); b.textContent = String(n); el.appendChild(b);
       el.appendChild(document.createTextNode('回'));
+      const sB = (state.streak % 3 === 0) ? 1 : 0, gB = Math.max(0, (state.bonus || 0) - sB), wB = state.win || 0, why = [];
+      if (sB) why.push('3日続けて来た');
+      if (gB) why.push('図鑑10枚ごと' + (gB > 1 ? '×' + gB : ''));
+      if (wB) why.push('対戦の勝ち' + (wB > 1 ? '×' + wB : ''));
+      if (why.length) { const w = document.createElement('small'); w.className = 'why'; w.textContent = '今日は ふだん' + LIMIT + '回＋おまけ' + (sB + gB + wB) + '回（' + why.join('・') + '）'; el.appendChild(w); }
     }
     $('#btn-draw').disabled = busy || (n === 0 && !done);
     $('#streak').textContent = '続けて ' + (state.streak || 1) + '日目　｜　おまけ: 3日続けて来ると1回・図鑑10枚ごとに1回・対戦に勝つと1回';
@@ -1366,6 +1380,7 @@ h1{font-size:38px;white-space:nowrap;margin:0}
 
   async function draw() {
     if (busy) return;
+    sync();
     killPlayer();
     const i = pick();
     if (i < 0) { celebrate(); return; }
@@ -1379,10 +1394,12 @@ h1{font-size:38px;white-space:nowrap;margin:0}
       burst(s.tier);
       await sleep(s.tier === 'n' ? 300 : s.tier === 'r' ? 550 : 900);
       $('#reveal').className = 'reveal';
-      state.owned.push(i);
+      if (!(DBG && new URLSearchParams(location.search).get('show'))) load();   // v45: 保存の直前に読み直す（ほかの画面の分を消さない）
+      const added = !state.owned.includes(i);
+      if (added) state.owned.push(i);
       state.used = (state.used || 0) + 1;
       // おまけ2: 図鑑が10枚ふえるごとに、その場で1回
-      const gift = state.owned.length % 10 === 0 && state.owned.length < SONGS.length;
+      const gift = added && state.owned.length % 10 === 0 && state.owned.length < SONGS.length;
       if (gift) state.bonus = (state.bonus || 0) + 1;
       save(); paint(); markNew(i);
       if (state.owned.length === SONGS.length) pendingComplete = true;
@@ -1401,7 +1418,7 @@ h1{font-size:38px;white-space:nowrap;margin:0}
     t.textContent = msg;
     t.classList.add('on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('on'), 1800);
+    toastTimer = setTimeout(() => t.classList.remove('on'), msg.indexOf('おまけ') >= 0 ? 4000 : 1800);
   }
   function paintOpts() {
     document.querySelectorAll('#seg-style button').forEach(b => b.classList.toggle('on', b.dataset.style === state.style));
@@ -1509,8 +1526,10 @@ h1{font-size:38px;white-space:nowrap;margin:0}
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMan(); });
   if (q.get('man') === '1') openMan();
   // ゲームで勝った分は、ページに戻った時にも受け取る
-  window.addEventListener('pageshow', () => paintLeft());
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) paintLeft(); });
+  window.addEventListener('pageshow', () => { sync(); paintLeft(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { sync(); paintLeft(); } });
+  window.addEventListener('focus', () => { sync(); paintLeft(); });
+  window.addEventListener('storage', e => { if (e.key === KEY) { sync(); paintLeft(); } });   // ほかの画面で引いた時に、こちらの数字も合わせる
   // 「この曲を聴く」: スマホは今のまま（youtube.com/watch を新しいタブで開く＝自動で始まる）。パソコンだけ、新しいタブを開かずボタンの下にプレーヤーを出して音つきで始める（http/https で開いた時だけ）
   function killPlayer() { const o = document.getElementById('c-player'); if (o) o.remove(); }
   $('#c-listen').addEventListener('click', e => {
