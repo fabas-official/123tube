@@ -2460,11 +2460,35 @@ async function playTurn(sel) {
   if (lowNow && !B.fastBgm) { B.fastBgm = true; if (bgm) bgmStart(true); }
   B.t++;
   B.winner = res !== null ? res : (B.t >= MAXT ? finishState(S2) : null);
-  if (B.winner !== null) { B.over = true; B.endBy = res !== null ? 'ko' : 'limit'; renderBoard(); finish(); return; }
+  if (B.winner !== null && res === null && B.winner >= 0) { await todome(B.winner, S2, lbs); }   // v46: 数字の比べだけで終わらせず、ライフの多い側が当てて決める
+  if (B.winner !== null) { B.over = true; B.endBy = res !== null ? 'ko' : (B.winner >= 0 ? 'todome' : 'limit'); renderBoard(); finish(); return; }
   if (t >= 3) SFX.flip();
   B.busy = false;
   dbg('D' + B.t);
   nextPrompt();
+}
+// v46: 最後のターンが終わってライフの多い側が決まった時の「とどめの一撃」（勝ち負けは変えない・見せ方と最後のライフだけ）
+async function todome(w, S2, lbs) {
+  const o = 1 - w, side = w ? 'o' : 'm', who = w ? '相手' : 'あなた', rest = Math.max(0, S2[o][0]);
+  setPhase(who + 'の とどめの一撃');
+  SFX.ability();
+  await banner('とどめの一撃！', MAXT + 'ターンが終わり、ライフの多い' + who + 'が攻める', w ? '#8fb4ff' : '#ffd24a');
+  const from = [];
+  for (let c = 0; c < 3; c++) if (S2[w][2 + c]) from.push(c);                  // 場に残っている札ぜんぶで攻める
+  if (!from.length) from.push(-1);                                                // 場に札が無い時は、ライフの所から
+  from.forEach(c => {
+    const el = c >= 0 ? tgtEl(side, c) : lbs[w], card = c >= 0 ? CARDS[w ? B.oids[c] : B.ids[c]] : null, e = card ? card.e : 0;
+    SFX['attack_' + ['fire', 'water', 'wind', 'earth'][e]]();
+    particles(el, lbs[o], e, 12);
+  });
+  await sleep(620);
+  SFX.damage();
+  lbs[o].classList.remove('shake', 'flash'); void lbs[o].offsetWidth; lbs[o].classList.add('shake', 'flash');
+  popup($('#ln' + o), '−' + rest, 'dmg');
+  S2[o][0] = 0;                                                                   // 結果の画面の数字も0にそろえる
+  setLife(o, 0, true);
+  logAdd(who + 'の とどめの一撃　' + (o ? '相手' : 'あなた') + 'のライフ ' + rest + ' → 0', w ? 'op' : 'me');
+  await sleep(700);
 }
 const SKBUFF2 = sk => { const p = PRM[sk.id]; return p.tat || p.rage || p.dbl || p.foe || p.refl; };
 function finish() {
@@ -2481,7 +2505,7 @@ function finish() {
     save();
   }
   const l0 = Math.max(0, B.S[0][0]), l1 = Math.max(0, B.S[1][0]);
-  const why = B.endBy === 'limit' ? MAXT + 'ターンが終わったので、ライフの多い方の勝ち' + (w === -1 ? '（同じなので引き分け）' : '') : (w === -1 ? '両方のライフが同時に0以下になりました' : (B.lastR && B.lastR.att && B.lastR.att[1 - B.lastR.first] === null ? '先手の攻撃で決まりました（後手は攻めずに終わり）' : 'ライフが0になりました'));
+  const why = B.endBy === 'todome' ? MAXT + 'ターンが終わり、ライフの多い' + (w === 0 ? 'あなた' : '相手') + 'の とどめの一撃で決着' : B.endBy === 'limit' ? MAXT + 'ターンが終わったので、ライフの多い方の勝ち' + (w === -1 ? '（同じなので引き分け）' : '') : (w === -1 ? '両方のライフが同時に0以下になりました' : (B.lastR && B.lastR.att && B.lastR.att[1 - B.lastR.first] === null ? '先手の攻撃で決まりました（後手は攻めずに終わり）' : 'ライフが0になりました'));
   logAdd('終了：' + (w === 0 ? 'あなたの勝ち' : w === 1 ? 'あなたの負け' : '引き分け') + '（' + why + '）', 'ef');
   setPhase('おわり');
   const left = 3 - S.day.plays;
