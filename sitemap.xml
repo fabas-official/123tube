@@ -2,21 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fabas-official.github.io/123tube/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://fabas-official.github.io/123tube/en/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://fabas-official.github.io/123tube/d/index.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fabas-official.github.io/123tube/d/2026-12-08.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://fabas-official.github.io/123tube/d/2026-12-07.html</loc>
@@ -80,9 +86,15 @@
   </url>
   <url>
     <loc>https://fabas-official.github.io/123tube/en/d/index.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fabas-official.github.io/123tube/en/d/2026-12-08.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://fabas-official.github.io/123tube/en/d/2026-12-07.html</loc>
