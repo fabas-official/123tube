@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "themes": {
   "meshi": {
    "updated": "2026-12-18",
@@ -3347,7 +3347,7 @@
    ]
   },
   "geinou": {
-   "updated": "2026-12-12",
+   "updated": "2026-12-19",
    "videos": [
     {
      "videoId": "9OFpfTd0EIs",
@@ -3355,8 +3355,8 @@
      "channelTitle": "BillyIdolVEVO",
      "publishedAt": "2009-03-10",
      "pubTs": "2009-03-10T05:43:53Z",
-     "views": 566806442,
-     "comments": 104880,
+     "views": 569204594,
+     "comments": 105270,
      "duration": "4:55",
      "_secs": 295,
      "landscape": true,
@@ -3369,8 +3369,8 @@
      "channelTitle": "EBiDAN",
      "publishedAt": "2026-07-02",
      "pubTs": "2026-07-02T09:30:07Z",
-     "views": 139969127,
-     "comments": 39414,
+     "views": 142905276,
+     "comments": 39867,
      "duration": "5:30",
      "_secs": 330,
      "landscape": true,
@@ -3383,8 +3383,8 @@
      "channelTitle": "YOASOBI",
      "publishedAt": "2023-06-28",
      "pubTs": "2023-06-28T09:00:14Z",
-     "views": 100718621,
-     "comments": 18368,
+     "views": 100809068,
+     "comments": 18364,
      "duration": "4:53",
      "_secs": 293,
      "landscape": true,
@@ -3397,8 +3397,8 @@
      "channelTitle": "KAWAII LAB.",
      "publishedAt": "2024-10-16",
      "pubTs": "2024-10-16T00:00:07Z",
-     "views": 85218928,
-     "comments": 28820,
+     "views": 85442846,
+     "comments": 28857,
      "duration": "4:15",
      "_secs": 255,
      "landscape": true,
@@ -3411,8 +3411,8 @@
      "channelTitle": "멜론 Melon",
      "publishedAt": "2021-11-27",
      "pubTs": "2021-11-27T10:15:00Z",
-     "views": 59067017,
-     "comments": 13762,
+     "views": 59330368,
+     "comments": 13796,
      "duration": "6:42",
      "_secs": 402,
      "landscape": true,
@@ -3425,8 +3425,8 @@
      "channelTitle": "＝LOVE（イコールラブ）公式チャンネル",
      "publishedAt": "2025-02-02",
      "pubTs": "2025-02-02T13:00:07Z",
-     "views": 54769825,
-     "comments": 27580,
+     "views": 55200856,
+     "comments": 27613,
      "duration": "4:04",
      "_secs": 244,
      "landscape": true,
@@ -3434,17 +3434,17 @@
      "rank": 6
     },
     {
-     "videoId": "9HKbo1FstOE",
-     "title": "【MV】CANDY TUNE「倍倍FIGHT!」",
-     "channelTitle": "KAWAII LAB.",
-     "publishedAt": "2025-03-08",
-     "pubTs": "2025-03-08T12:00:07Z",
-     "views": 54278908,
-     "comments": 13731,
-     "duration": "4:14",
-     "_secs": 254,
+     "videoId": "D_nyuB8GbM8",
+     "title": "BTS: \"Idol\" | The Tonight Show Starring Jimmy Fallon",
+     "channelTitle": "The Tonight Show Starring Jimmy Fallon",
+     "publishedAt": "2018-09-26",
+     "pubTs": "2018-09-26T04:30:41Z",
+     "views": 52204464,
+     "comments": 43992,
+     "duration": "4:09",
+     "_secs": 249,
      "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/9HKbo1FstOE/mqdefault.jpg",
+     "thumb": "https://i.ytimg.com/vi/D_nyuB8GbM8/mqdefault.jpg",
      "rank": 7
     },
     {
@@ -3453,8 +3453,8 @@
      "channelTitle": "HoneyWorks OFFICIAL",
      "publishedAt": "2019-06-22",
      "pubTs": "2019-06-22T10:00:08Z",
-     "views": 48147896,
-     "comments": 13164,
+     "views": 48201089,
+     "comments": 13160,
      "duration": "4:10",
      "_secs": 250,
      "landscape": true,
@@ -3462,32 +3462,18 @@
      "rank": 8
     },
     {
-     "videoId": "MXFkjMNXfpY",
-     "title": "BTS: IDOL | The Tonight Show Starring Jimmy Fallon",
-     "channelTitle": "The Tonight Show Starring Jimmy Fallon",
-     "publishedAt": "2020-09-29",
-     "pubTs": "2020-09-29T04:30:10Z",
-     "views": 47232358,
-     "comments": 102484,
-     "duration": "4:11",
-     "_secs": 251,
-     "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/MXFkjMNXfpY/mqdefault.jpg",
-     "rank": 9
-    },
-    {
      "videoId": "jbo99VrxHqc",
      "title": "BTS (방탄소년단) - IDOL [Music Bank Hot Stage /2018.08.31]",
      "channelTitle": "KBS WORLD TV",
      "publishedAt": "2018-09-05",
      "pubTs": "2018-09-05T02:10:46Z",
-     "views": 44750695,
-     "comments": 12120,
+     "views": 44769875,
+     "comments": 12123,
      "duration": "4:05",
      "_secs": 245,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/jbo99VrxHqc/mqdefault.jpg",
-     "rank": 10
+     "rank": 9
     },
     {
      "videoId": "IvMFMA89Yi8",
@@ -3495,13 +3481,13 @@
      "channelTitle": "YOASOBI",
      "publishedAt": "2025-02-25",
      "pubTs": "2025-02-25T11:00:20Z",
-     "views": 32830593,
-     "comments": 5911,
+     "views": 33059297,
+     "comments": 5925,
      "duration": "5:36",
      "_secs": 336,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/IvMFMA89Yi8/mqdefault.jpg",
-     "rank": 11
+     "rank": 10
     },
     {
      "videoId": "17NBPoc78oM",
@@ -3509,13 +3495,13 @@
      "channelTitle": "＝LOVE（イコールラブ）公式チャンネル",
      "publishedAt": "2024-06-22",
      "pubTs": "2024-06-22T11:30:08Z",
-     "views": 32779643,
-     "comments": 16558,
+     "views": 33010416,
+     "comments": 16571,
      "duration": "4:03",
      "_secs": 243,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/17NBPoc78oM/mqdefault.jpg",
-     "rank": 12
+     "rank": 11
     },
     {
      "videoId": "H4ZRCW5HamI",
@@ -3523,13 +3509,13 @@
      "channelTitle": "THE FIRST TAKE",
      "publishedAt": "2024-12-13",
      "pubTs": "2024-12-13T13:00:07Z",
-     "views": 26534304,
-     "comments": 11452,
+     "views": 26646249,
+     "comments": 11454,
      "duration": "6:13",
      "_secs": 373,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/H4ZRCW5HamI/mqdefault.jpg",
-     "rank": 13
+     "rank": 12
     },
     {
      "videoId": "Bco8bY9r_H4",
@@ -3537,13 +3523,13 @@
      "channelTitle": "＝LOVE（イコールラブ）公式チャンネル",
      "publishedAt": "2026-03-01",
      "pubTs": "2026-03-01T11:00:07Z",
-     "views": 25094564,
-     "comments": 15805,
+     "views": 25393124,
+     "comments": 15822,
      "duration": "4:48",
      "_secs": 288,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/Bco8bY9r_H4/mqdefault.jpg",
-     "rank": 14
+     "rank": 13
     },
     {
      "videoId": "KPK23K7ipVo",
@@ -3551,13 +3537,13 @@
      "channelTitle": "YOASOBI",
      "publishedAt": "2023-07-02",
      "pubTs": "2023-07-02T08:30:04Z",
-     "views": 21290693,
-     "comments": 3379,
+     "views": 21321636,
+     "comments": 3380,
      "duration": "4:07",
      "_secs": 247,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/KPK23K7ipVo/mqdefault.jpg",
-     "rank": 15
+     "rank": 14
     },
     {
      "videoId": "nb6_sKQXQ04",
@@ -3565,13 +3551,13 @@
      "channelTitle": "(Love Live! series)ラブライブ！シリーズ公式チャンネル",
      "publishedAt": "2025-09-08",
      "pubTs": "2025-09-08T09:01:10Z",
-     "views": 19724535,
-     "comments": 6386,
+     "views": 19921823,
+     "comments": 6409,
      "duration": "6:17",
      "_secs": 377,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/nb6_sKQXQ04/mqdefault.jpg",
-     "rank": 16
+     "rank": 15
     },
     {
      "videoId": "OU6KOfyrxZE",
@@ -3579,13 +3565,13 @@
      "channelTitle": "CUTIE STREET",
      "publishedAt": "2024-11-20",
      "pubTs": "2024-11-20T13:10:59Z",
-     "views": 18704813,
-     "comments": 2259,
+     "views": 18747862,
+     "comments": 2263,
      "duration": "4:12",
      "_secs": 252,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/OU6KOfyrxZE/mqdefault.jpg",
-     "rank": 17
+     "rank": 16
     },
     {
      "videoId": "oWRCXGvcU9s",
@@ -3593,13 +3579,13 @@
      "channelTitle": "NOT EQUAL ME ノットイコールミー 公式チャンネル",
      "publishedAt": "2026-06-11",
      "pubTs": "2026-06-11T13:00:06Z",
-     "views": 17775543,
-     "comments": 8862,
+     "views": 18071389,
+     "comments": 8894,
      "duration": "4:09",
      "_secs": 249,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/oWRCXGvcU9s/mqdefault.jpg",
-     "rank": 18
+     "rank": 17
     },
     {
      "videoId": "-oYvgtgFz94",
@@ -3607,13 +3593,13 @@
      "channelTitle": "iLiFE!【あいらいふ】",
      "publishedAt": "2025-05-21",
      "pubTs": "2025-05-21T10:00:07Z",
-     "views": 17510684,
-     "comments": 2887,
+     "views": 17542308,
+     "comments": 2890,
      "duration": "4:26",
      "_secs": 266,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/-oYvgtgFz94/mqdefault.jpg",
-     "rank": 19
+     "rank": 18
     },
     {
      "videoId": "m7ddbml_vkY",
@@ -3621,12 +3607,26 @@
      "channelTitle": "CHiCO / CHiCO with HoneyWorks",
      "publishedAt": "2018-03-07",
      "pubTs": "2018-03-07T09:00:03Z",
-     "views": 17507414,
-     "comments": 6334,
+     "views": 17524116,
+     "comments": 6336,
      "duration": "4:28",
      "_secs": 268,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/m7ddbml_vkY/mqdefault.jpg",
+     "rank": 19
+    },
+    {
+     "videoId": "zf8hXUUkVOs",
+     "title": "IDOL x Bling-Bang-Bang-Born (Full Ver.) | Mashup of Mashle 2, Oshi no Ko (YOASOBI, Creepy Nuts)",
+     "channelTitle": "CosmicMashups",
+     "publishedAt": "2024-01-13",
+     "pubTs": "2024-01-13T16:50:59Z",
+     "views": 14912230,
+     "comments": 5448,
+     "duration": "4:07",
+     "_secs": 247,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/zf8hXUUkVOs/mqdefault.jpg",
      "rank": 20
     }
    ]
@@ -3857,7 +3857,7 @@
    ]
   },
   "news": {
-   "updated": "2026-12-12",
+   "updated": "2026-12-19",
    "videos": [
     {
      "videoId": "jCVCEFCWYLc",
@@ -3865,8 +3865,8 @@
      "channelTitle": "コアラ先生の時事ネタ祭り",
      "publishedAt": "2021-11-23",
      "pubTs": "2021-11-23T11:29:39Z",
-     "views": 3061777,
-     "comments": 647,
+     "views": 3064013,
+     "comments": 645,
      "duration": "14:01",
      "_secs": 841,
      "landscape": true,
@@ -3874,31 +3874,31 @@
      "rank": 1
     },
     {
+     "videoId": "xjid3_h_vb4",
+     "title": "ソビエト連邦崩壊についてわかりやすく解説します",
+     "channelTitle": "ミジンコでもわかる時事ニュース",
+     "publishedAt": "2022-05-28",
+     "pubTs": "2022-05-28T03:34:07Z",
+     "views": 259641,
+     "comments": 169,
+     "duration": "4:18",
+     "_secs": 258,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/xjid3_h_vb4/mqdefault.jpg",
+     "rank": 2
+    },
+    {
      "videoId": "WThAMgTrUIM",
      "title": "【タカハシ解説】\"金利のある世界\"へ　利上げのメリット・デメリット　世代によって影響が違う？住宅ローンはどうなる【かんさい情報ネットten.】",
      "channelTitle": "読売テレビニュース",
      "publishedAt": "2026-09-23",
      "pubTs": "2026-09-23T10:31:13Z",
-     "views": 161805,
-     "comments": 129,
+     "views": 164975,
+     "comments": 132,
      "duration": "13:45",
      "_secs": 825,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/WThAMgTrUIM/mqdefault.jpg",
-     "rank": 2
-    },
-    {
-     "videoId": "udmwiT2qh-U",
-     "title": "南北戦争が始まったきっかけや経緯をわかりやすく解説します",
-     "channelTitle": "ミジンコでもわかる時事ニュース",
-     "publishedAt": "2021-10-03",
-     "pubTs": "2021-10-03T13:02:19Z",
-     "views": 148919,
-     "comments": 72,
-     "duration": "4:33",
-     "_secs": 273,
-     "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/udmwiT2qh-U/mqdefault.jpg",
      "rank": 3
     },
     {
@@ -3907,7 +3907,7 @@
      "channelTitle": "コアラ先生の時事ネタ祭り",
      "publishedAt": "2022-06-18",
      "pubTs": "2022-06-18T09:45:01Z",
-     "views": 340249,
+     "views": 341832,
      "comments": 113,
      "duration": "12:50",
      "_secs": 770,
@@ -3921,7 +3921,7 @@
      "channelTitle": "コアラ先生の時事ネタ祭り",
      "publishedAt": "2021-09-12",
      "pubTs": "2021-09-12T14:11:29Z",
-     "views": 240762,
+     "views": 240937,
      "comments": 147,
      "duration": "12:03",
      "_secs": 723,
@@ -3935,7 +3935,7 @@
      "channelTitle": "つりてぃの教室",
      "publishedAt": "2022-10-15",
      "pubTs": "2022-10-15T06:00:28Z",
-     "views": 128154,
+     "views": 128997,
      "comments": 63,
      "duration": "12:03",
      "_secs": 723,
@@ -3949,7 +3949,7 @@
      "channelTitle": "ミジンコでもわかる時事ニュース",
      "publishedAt": "2023-08-13",
      "pubTs": "2023-08-13T01:45:01Z",
-     "views": 128049,
+     "views": 128354,
      "comments": 64,
      "duration": "4:43",
      "_secs": 283,
@@ -3963,8 +3963,8 @@
      "channelTitle": "読売テレビニュース",
      "publishedAt": "2026-11-25",
      "pubTs": "2026-11-25T11:30:14Z",
-     "views": 100225,
-     "comments": 70,
+     "views": 100773,
+     "comments": 71,
      "duration": "16:25",
      "_secs": 985,
      "landscape": true,
@@ -3977,7 +3977,7 @@
      "channelTitle": "大人の学び直しTV",
      "publishedAt": "2026-05-16",
      "pubTs": "2026-05-16T11:00:17Z",
-     "views": 90624,
+     "views": 90716,
      "comments": 87,
      "duration": "17:56",
      "_secs": 1076,
@@ -3987,11 +3987,11 @@
     },
     {
      "videoId": "P7a2k7pPC34",
-     "title": "【モンスト】※見逃し厳禁オーブ※無職転生コラボは引くべき？ルーデウス、エリス、ロキシー性能考察！パックのフィッツが三日月宗近と同じ友情でヤバい！フルテロップで解りやすいニュース解説【へっぽこストライカ",
+     "title": "【モンスト】無職転生コラボは引くべき？ルーデウス、エリス、ロキシー性能考察！パックのフィッツが三日月宗近と同じ友情でヤバい！フルテロップで解りやすいニュース解説【へっぽこストライカ",
      "channelTitle": "へっぽこストライカーのモンスト!",
      "publishedAt": "2026-11-12",
      "pubTs": "2026-11-12T11:36:32Z",
-     "views": 86640,
+     "views": 86677,
      "comments": 140,
      "duration": "12:58",
      "_secs": 778,
@@ -4000,32 +4000,18 @@
      "rank": 10
     },
     {
-     "videoId": "Su30cy2vIzU",
-     "title": "知っておきたい経済ニュース1週間 9/20（土） 基準地価4年連続↑／自動車関税15％に引き下げ　輸出額3割↓／エヌビディアがインテルに出資／⽇銀が金利据え置きとETF売却決定【Bizスクエア】",
-     "channelTitle": "TBS NEWS DIG Powered by JNN",
-     "publishedAt": "2025-09-20",
-     "pubTs": "2025-09-20T09:30:29Z",
-     "views": 66427,
-     "comments": 96,
-     "duration": "12:37",
-     "_secs": 757,
-     "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/Su30cy2vIzU/mqdefault.jpg",
-     "rank": 11
-    },
-    {
      "videoId": "gHSsbLT4-xE",
      "title": "知っておきたい経済ニュース1週間 10/11（土）アサヒのシステム障害で犯行声明／実質賃金 8か月連続マイナス／日産3代目「リーフ」 テスラEV廉価版を発表【Bizスクエア】",
      "channelTitle": "TBS NEWS DIG Powered by JNN",
      "publishedAt": "2025-10-11",
      "pubTs": "2025-10-11T09:30:19Z",
-     "views": 61605,
+     "views": 61686,
      "comments": 54,
      "duration": "10:29",
      "_secs": 629,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/gHSsbLT4-xE/mqdefault.jpg",
-     "rank": 12
+     "rank": 11
     },
     {
      "videoId": "tclq3ueuqA8",
@@ -4033,12 +4019,26 @@
      "channelTitle": "公式 池上彰と増田ユリヤのYouTube学園",
      "publishedAt": "2025-12-13",
      "pubTs": "2025-12-13T03:01:09Z",
-     "views": 61253,
-     "comments": 70,
+     "views": 61672,
+     "comments": 71,
      "duration": "15:16",
      "_secs": 916,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/tclq3ueuqA8/mqdefault.jpg",
+     "rank": 12
+    },
+    {
+     "videoId": "5JxJ8vJKqOc",
+     "title": "【モンスト】※星墓完全破壊※激獣神祭の新限定スカーレットは引くべきか性能考察！アップデートでわくわくステッキが神仕様に！フルテロップで解りやすいニュース解説【クリスマス2026】へっぽこストライカー",
+     "channelTitle": "へっぽこストライカーのモンスト!",
+     "publishedAt": "2026-12-10",
+     "pubTs": "2026-12-10T10:35:40Z",
+     "views": 53370,
+     "comments": 45,
+     "duration": "10:49",
+     "_secs": 649,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/5JxJ8vJKqOc/mqdefault.jpg",
      "rank": 13
     },
     {
@@ -4047,7 +4047,7 @@
      "channelTitle": "読売テレビニュース",
      "publishedAt": "2025-12-17",
      "pubTs": "2025-12-17T11:30:30Z",
-     "views": 49809,
+     "views": 49814,
      "comments": 118,
      "duration": "14:19",
      "_secs": 859,
@@ -4061,7 +4061,7 @@
      "channelTitle": "日テレNEWS",
      "publishedAt": "2026-06-30",
      "pubTs": "2026-06-30T15:15:15Z",
-     "views": 26355,
+     "views": 26357,
      "comments": 223,
      "duration": "4:07",
      "_secs": 247,
@@ -4075,13 +4075,27 @@
      "channelTitle": "日テレNEWS",
      "publishedAt": "2026-06-29",
      "pubTs": "2026-06-29T09:34:14Z",
-     "views": 24639,
+     "views": 24702,
      "comments": 107,
      "duration": "8:33",
      "_secs": 513,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/sXqef128xPo/mqdefault.jpg",
      "rank": 16
+    },
+    {
+     "videoId": "m-lS1Rz_P5w",
+     "title": "1週間ニュースまとめ 【2026年11月30日～12月4日】「ココイチ」710億円でKKRに売却／愛子さま25歳の誕生日／バフェット氏死去／日銀・植田総裁が12月利上げに含み　ほか",
+     "channelTitle": "テレ東BIZ ダイジェスト",
+     "publishedAt": "2026-12-04",
+     "pubTs": "2026-12-04T13:00:05Z",
+     "views": 19460,
+     "comments": 3,
+     "duration": "17:31",
+     "_secs": 1051,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/m-lS1Rz_P5w/mqdefault.jpg",
+     "rank": 17
     },
     {
      "videoId": "P5oBBnhm_Nc",
@@ -4095,7 +4109,7 @@
      "_secs": 669,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/P5oBBnhm_Nc/mqdefault.jpg",
-     "rank": 17
+     "rank": 18
     },
     {
      "videoId": "7NDYN8B2KEw",
@@ -4109,12 +4123,12 @@
      "_secs": 629,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/7NDYN8B2KEw/mqdefault.jpg",
-     "rank": 18
+     "rank": 19
     }
    ]
   },
   "anime": {
-   "updated": "2026-12-12",
+   "updated": "2026-12-19",
    "videos": [
     {
      "videoId": "DUqNTyX8_Js",
@@ -4122,8 +4136,8 @@
      "channelTitle": "ポチタch【チェンソーマン解説】",
      "publishedAt": "2021-08-20",
      "pubTs": "2021-08-20T10:30:05Z",
-     "views": 4271334,
-     "comments": 1228,
+     "views": 4284523,
+     "comments": 1227,
      "duration": "17:19",
      "_secs": 1039,
      "landscape": true,
@@ -4136,8 +4150,8 @@
      "channelTitle": "Stardy -河野玄斗の神授業",
      "publishedAt": "2026-08-04",
      "pubTs": "2026-08-04T09:00:14Z",
-     "views": 3953533,
-     "comments": 2154,
+     "views": 3967848,
+     "comments": 2155,
      "duration": "10:10",
      "_secs": 610,
      "landscape": true,
@@ -4150,8 +4164,8 @@
      "channelTitle": "シン考察ch",
      "publishedAt": "2021-07-21",
      "pubTs": "2021-07-21T09:47:11Z",
-     "views": 3196767,
-     "comments": 1671,
+     "views": 3205956,
+     "comments": 1672,
      "duration": "11:35",
      "_secs": 695,
      "landscape": true,
@@ -4164,8 +4178,8 @@
      "channelTitle": "岡田の部屋【岡田斗司夫 切り抜き】",
      "publishedAt": "2021-06-21",
      "pubTs": "2021-06-21T01:28:35Z",
-     "views": 2568200,
-     "comments": 1082,
+     "views": 2569804,
+     "comments": 1080,
      "duration": "5:04",
      "_secs": 304,
      "landscape": true,
@@ -4178,7 +4192,7 @@
      "channelTitle": "やまちゃん。",
      "publishedAt": "2021-02-18",
      "pubTs": "2021-02-18T11:36:01Z",
-     "views": 2513259,
+     "views": 2514613,
      "comments": 589,
      "duration": "19:40",
      "_secs": 1180,
@@ -4192,7 +4206,7 @@
      "channelTitle": "シトch【エヴァンゲリオン解説】",
      "publishedAt": "2021-03-29",
      "pubTs": "2021-03-29T10:00:02Z",
-     "views": 2424075,
+     "views": 2424749,
      "comments": 1528,
      "duration": "10:47",
      "_secs": 647,
@@ -4206,8 +4220,8 @@
      "channelTitle": "ポチタch【チェンソーマン解説】",
      "publishedAt": "2021-09-17",
      "pubTs": "2021-09-17T10:30:05Z",
-     "views": 2291457,
-     "comments": 1317,
+     "views": 2309073,
+     "comments": 1318,
      "duration": "15:50",
      "_secs": 950,
      "landscape": true,
@@ -4216,12 +4230,12 @@
     },
     {
      "videoId": "uQ-9wg4JpEc",
-     "title": "㊗️200万回再生‼️驚愕の理由で視聴者ブチギレ。実際にBPOに意見を寄せられたアニメ7選【ゆっくり解説】",
+     "title": "㊗️210万回再生‼️驚愕の理由で視聴者ブチギレ。実際にBPOに意見を寄せられたアニメ7選【ゆっくり解説】",
      "channelTitle": "ゆっくりアニメ闇図鑑",
      "publishedAt": "2023-01-27",
      "pubTs": "2023-01-27T11:00:39Z",
-     "views": 2122948,
-     "comments": 749,
+     "views": 2126891,
+     "comments": 748,
      "duration": "17:16",
      "_secs": 1036,
      "landscape": true,
@@ -4234,8 +4248,8 @@
      "channelTitle": "ゆっくりデスノート",
      "publishedAt": "2023-07-14",
      "pubTs": "2023-07-14T09:00:06Z",
-     "views": 2005163,
-     "comments": 510,
+     "views": 2019127,
+     "comments": 511,
      "duration": "11:19",
      "_secs": 679,
      "landscape": true,
@@ -4243,32 +4257,18 @@
      "rank": 9
     },
     {
-     "videoId": "Id-OSkNbB1s",
-     "title": "【ゆっくり解説】苦情殺到で放送禁止に。子供向けアニメのトラウマ回7選【閲覧注意】",
-     "channelTitle": "闇雑学ラボ【ゆっくり解説】",
-     "publishedAt": "2021-09-25",
-     "pubTs": "2021-09-25T10:00:13Z",
-     "views": 2003661,
-     "comments": 1435,
-     "duration": "17:26",
-     "_secs": 1046,
-     "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/Id-OSkNbB1s/mqdefault.jpg",
-     "rank": 10
-    },
-    {
      "videoId": "7K1wOa6fQX0",
      "title": "【ハンターハンター考察】幻影旅団の死亡メンバー5人の無残な最後シーンまとめ【HUNTER×HUNTER考察】",
      "channelTitle": "ハンターハンターの真実",
      "publishedAt": "2020-07-20",
      "pubTs": "2020-07-20T11:00:19Z",
-     "views": 1901740,
+     "views": 1903025,
      "comments": 687,
      "duration": "7:12",
      "_secs": 432,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/7K1wOa6fQX0/mqdefault.jpg",
-     "rank": 11
+     "rank": 10
     },
     {
      "videoId": "1Ky_uLYN_XU",
@@ -4276,13 +4276,13 @@
      "channelTitle": "シン考察ch",
      "publishedAt": "2022-08-28",
      "pubTs": "2022-08-28T15:01:17Z",
-     "views": 1831555,
-     "comments": 533,
+     "views": 1869232,
+     "comments": 534,
      "duration": "16:17",
      "_secs": 977,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/1Ky_uLYN_XU/mqdefault.jpg",
-     "rank": 12
+     "rank": 11
     },
     {
      "videoId": "JVYlJftH_zU",
@@ -4290,13 +4290,13 @@
      "channelTitle": "ポチタch【チェンソーマン解説】",
      "publishedAt": "2021-12-02",
      "pubTs": "2021-12-02T10:30:02Z",
-     "views": 1779876,
+     "views": 1782118,
      "comments": 643,
      "duration": "11:54",
      "_secs": 714,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/JVYlJftH_zU/mqdefault.jpg",
-     "rank": 13
+     "rank": 12
     },
     {
      "videoId": "ESH51jb1KtE",
@@ -4304,13 +4304,13 @@
      "channelTitle": "ゆっくりJUMP解説ch",
      "publishedAt": "2023-02-03",
      "pubTs": "2023-02-03T11:35:03Z",
-     "views": 1769391,
+     "views": 1771298,
      "comments": 420,
      "duration": "16:29",
      "_secs": 989,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/ESH51jb1KtE/mqdefault.jpg",
-     "rank": 14
+     "rank": 13
     },
     {
      "videoId": "tZb-jZd_YRQ",
@@ -4318,13 +4318,13 @@
      "channelTitle": "サイコパスおじさん【岡田斗司夫 切り抜き】",
      "publishedAt": "2022-08-15",
      "pubTs": "2022-08-15T13:30:09Z",
-     "views": 1637117,
+     "views": 1637538,
      "comments": 922,
      "duration": "10:53",
      "_secs": 653,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/tZb-jZd_YRQ/mqdefault.jpg",
-     "rank": 15
+     "rank": 14
     },
     {
      "videoId": "cWYkq4HVcmE",
@@ -4332,13 +4332,13 @@
      "channelTitle": "木の葉チャンネル",
      "publishedAt": "2022-03-12",
      "pubTs": "2022-03-12T08:30:04Z",
-     "views": 1428262,
+     "views": 1428535,
      "comments": 1081,
      "duration": "10:12",
      "_secs": 612,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/cWYkq4HVcmE/mqdefault.jpg",
-     "rank": 16
+     "rank": 15
     },
     {
      "videoId": "JPc20VVOe6o",
@@ -4346,13 +4346,13 @@
      "channelTitle": "死に戻りアニメ解説【ゆっくり】",
      "publishedAt": "2022-06-04",
      "pubTs": "2022-06-04T00:00:11Z",
-     "views": 1425807,
+     "views": 1426195,
      "comments": 660,
      "duration": "18:23",
      "_secs": 1103,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/JPc20VVOe6o/mqdefault.jpg",
-     "rank": 17
+     "rank": 16
     },
     {
      "videoId": "UTxIP59kt0A",
@@ -4360,13 +4360,13 @@
      "channelTitle": "メイドインゆっくりアビス【ゆっくり解説】",
      "publishedAt": "2022-10-28",
      "pubTs": "2022-10-28T09:00:30Z",
-     "views": 1361922,
+     "views": 1362477,
      "comments": 686,
      "duration": "11:52",
      "_secs": 712,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/UTxIP59kt0A/mqdefault.jpg",
-     "rank": 18
+     "rank": 17
     },
     {
      "videoId": "tLnmCA0NiXk",
@@ -4374,13 +4374,13 @@
      "channelTitle": "やまちゃん。",
      "publishedAt": "2022-11-16",
      "pubTs": "2022-11-16T09:00:29Z",
-     "views": 1314938,
-     "comments": 537,
+     "views": 1320289,
+     "comments": 538,
      "duration": "17:22",
      "_secs": 1042,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/tLnmCA0NiXk/mqdefault.jpg",
-     "rank": 19
+     "rank": 18
     },
     {
      "videoId": "nuwxlEDFrrs",
@@ -4388,12 +4388,26 @@
      "channelTitle": "葬送のフリーレンゆっくり解説ch",
      "publishedAt": "2024-03-22",
      "pubTs": "2024-03-22T12:30:38Z",
-     "views": 1214284,
+     "views": 1225304,
      "comments": 448,
      "duration": "16:43",
      "_secs": 1003,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/nuwxlEDFrrs/mqdefault.jpg",
+     "rank": 19
+    },
+    {
+     "videoId": "uruD6cr18Ig",
+     "title": "【風の谷のナウシカ】原作版のナウシカの正体は●●だった？　なぜ宮崎駿は映画版のエンディングに納得がいかなかったのか。アニメ版と漫画版のエンディングの違い。『風の谷のナウシカ』徹底考察　※ネタバレあり",
+     "channelTitle": "エイジ【漫画・アニメ考察】",
+     "publishedAt": "2024-12-30",
+     "pubTs": "2024-12-30T22:35:24Z",
+     "views": 1215661,
+     "comments": 662,
+     "duration": "17:18",
+     "_secs": 1038,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/uruD6cr18Ig/mqdefault.jpg",
      "rank": 20
     }
    ]
