@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "themes": {
   "meshi": {
    "updated": "2026-12-18",
@@ -1307,7 +1307,7 @@
    ]
   },
   "kane": {
-   "updated": "2026-12-17",
+   "updated": "2026-12-24",
    "videos": [
     {
      "videoId": "pesRdfk1It0",
@@ -1315,8 +1315,8 @@
      "channelTitle": "ABEMAニュース【公式】",
      "publishedAt": "2023-07-13",
      "pubTs": "2023-07-13T11:00:38Z",
-     "views": 7404741,
-     "comments": 2744,
+     "views": 7409985,
+     "comments": 2741,
      "duration": "15:58",
      "_secs": 958,
      "landscape": true,
@@ -1329,8 +1329,8 @@
      "channelTitle": "Kentaro.【暮らしと貯金】",
      "publishedAt": "2023-12-22",
      "pubTs": "2023-12-22T10:30:13Z",
-     "views": 3703548,
-     "comments": 555,
+     "views": 3712299,
+     "comments": 556,
      "duration": "14:16",
      "_secs": 856,
      "landscape": true,
@@ -1338,18 +1338,32 @@
      "rank": 2
     },
     {
+     "videoId": "nQQZRv0rB1Q",
+     "title": "【再放送】おすすめの貯金方法とコツ【お金の勉強 初級編】：（アニメ動画）第8回",
+     "channelTitle": "両学長 リベラルアーツ大学",
+     "publishedAt": "2023-02-07",
+     "pubTs": "2023-02-07T22:00:32Z",
+     "views": 3072854,
+     "comments": 201,
+     "duration": "14:02",
+     "_secs": 842,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/nQQZRv0rB1Q/mqdefault.jpg",
+     "rank": 3
+    },
+    {
      "videoId": "pptSFJXpgzA",
      "title": "2025年夏 最新調査！「教えてください！あなたの貯蓄額」お金が貯まる理由とは？海外との差も徹底取材【Nスタ・それスタ】｜TBS NEWS DIG",
      "channelTitle": "TBS NEWS DIG Powered by JNN",
      "publishedAt": "2025-09-07",
      "pubTs": "2025-09-07T06:03:30Z",
-     "views": 2912031,
+     "views": 2920820,
      "comments": 3622,
      "duration": "12:16",
      "_secs": 736,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/pptSFJXpgzA/mqdefault.jpg",
-     "rank": 3
+     "rank": 4
     },
     {
      "videoId": "RPpNPCFDYRg",
@@ -1357,13 +1371,13 @@
      "channelTitle": "節約夫婦おかゆ",
      "publishedAt": "2026-09-19",
      "pubTs": "2026-09-19T09:00:45Z",
-     "views": 1909346,
-     "comments": 589,
+     "views": 1940277,
+     "comments": 596,
      "duration": "19:02",
      "_secs": 1142,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/RPpNPCFDYRg/mqdefault.jpg",
-     "rank": 4
+     "rank": 5
     },
     {
      "videoId": "fAO7KqQ_dEk",
@@ -1371,13 +1385,13 @@
      "channelTitle": "【SBI証券公式】ビジネスドライブ!",
      "publishedAt": "2022-09-30",
      "pubTs": "2022-09-30T10:00:36Z",
-     "views": 1545460,
+     "views": 1545626,
      "comments": 97,
      "duration": "14:03",
      "_secs": 843,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/fAO7KqQ_dEk/mqdefault.jpg",
-     "rank": 5
+     "rank": 6
     },
     {
      "videoId": "-zsZtIrR3V8",
@@ -1385,13 +1399,13 @@
      "channelTitle": "MBS NEWS",
      "publishedAt": "2023-11-24",
      "pubTs": "2023-11-24T10:11:41Z",
-     "views": 1274315,
+     "views": 1275522,
      "comments": 458,
      "duration": "14:19",
      "_secs": 859,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/-zsZtIrR3V8/mqdefault.jpg",
-     "rank": 6
+     "rank": 7
     },
     {
      "videoId": "OHIshkzdJV4",
@@ -1399,13 +1413,13 @@
      "channelTitle": "俺たち天下のゆとりーマン",
      "publishedAt": "2026-03-30",
      "pubTs": "2026-03-30T12:00:22Z",
-     "views": 1217601,
-     "comments": 1226,
+     "views": 1231756,
+     "comments": 1227,
      "duration": "15:12",
      "_secs": 912,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/OHIshkzdJV4/mqdefault.jpg",
-     "rank": 7
+     "rank": 8
     },
     {
      "videoId": "uXUCWEpCeh0",
@@ -1413,13 +1427,13 @@
      "channelTitle": "Kentaro.【暮らしと貯金】",
      "publishedAt": "2023-03-17",
      "pubTs": "2023-03-17T10:30:28Z",
-     "views": 1195509,
+     "views": 1195781,
      "comments": 946,
      "duration": "12:35",
      "_secs": 755,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/uXUCWEpCeh0/mqdefault.jpg",
-     "rank": 8
+     "rank": 9
     },
     {
      "videoId": "iTbp0wdjgts",
@@ -1427,13 +1441,13 @@
      "channelTitle": "テイコウペンギン",
      "publishedAt": "2024-08-18",
      "pubTs": "2024-08-18T12:00:44Z",
-     "views": 1164764,
+     "views": 1167039,
      "comments": 563,
      "duration": "10:36",
      "_secs": 636,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/iTbp0wdjgts/mqdefault.jpg",
-     "rank": 9
+     "rank": 10
     },
     {
      "videoId": "mTVDqmAdDk4",
@@ -1441,13 +1455,13 @@
      "channelTitle": "TBS NEWS DIG Powered by JNN",
      "publishedAt": "2023-10-17",
      "pubTs": "2023-10-17T12:07:13Z",
-     "views": 1127376,
-     "comments": 964,
+     "views": 1128290,
+     "comments": 962,
      "duration": "9:49",
      "_secs": 589,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/mTVDqmAdDk4/mqdefault.jpg",
-     "rank": 10
+     "rank": 11
     },
     {
      "videoId": "d5BM_CqlJKo",
@@ -1455,13 +1469,13 @@
      "channelTitle": "両学長 リベラルアーツ大学",
      "publishedAt": "2024-06-26",
      "pubTs": "2024-06-26T11:00:38Z",
-     "views": 1127025,
-     "comments": 135,
+     "views": 1127935,
+     "comments": 134,
      "duration": "6:29",
      "_secs": 389,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/d5BM_CqlJKo/mqdefault.jpg",
-     "rank": 11
+     "rank": 12
     },
     {
      "videoId": "fVe1o8BaxXg",
@@ -1469,13 +1483,13 @@
      "channelTitle": "Kentaro.【暮らしと貯金】",
      "publishedAt": "2025-12-06",
      "pubTs": "2025-12-06T10:01:10Z",
-     "views": 1038068,
+     "views": 1038313,
      "comments": 398,
      "duration": "16:05",
      "_secs": 965,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/fVe1o8BaxXg/mqdefault.jpg",
-     "rank": 12
+     "rank": 13
     },
     {
      "videoId": "2Gtt-9MCSpg",
@@ -1483,13 +1497,13 @@
      "channelTitle": "堀江貴文の学識サロン【ホリエモン 切り抜き】",
      "publishedAt": "2023-01-01",
      "pubTs": "2023-01-01T08:25:51Z",
-     "views": 1030990,
+     "views": 1031032,
      "comments": 307,
      "duration": "17:12",
      "_secs": 1032,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/2Gtt-9MCSpg/mqdefault.jpg",
-     "rank": 13
+     "rank": 14
     },
     {
      "videoId": "AL1_8XHwwGc",
@@ -1497,27 +1511,27 @@
      "channelTitle": "がまぐち夫婦の節約チャンネル",
      "publishedAt": "2024-03-09",
      "pubTs": "2024-03-09T10:30:02Z",
-     "views": 973782,
+     "views": 979659,
      "comments": 881,
      "duration": "19:59",
      "_secs": 1199,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/AL1_8XHwwGc/mqdefault.jpg",
-     "rank": 14
+     "rank": 15
     },
     {
      "videoId": "S56oqE8uTdo",
      "title": "主婦でも成功できる！？投資手法とは【節約オタクふゆこ】資産形成スクール",
-     "channelTitle": "ME STUDIO /ミースタジオ ",
+     "channelTitle": "ME STUDIO（ミースタ）",
      "publishedAt": "2025-06-13",
      "pubTs": "2025-06-13T09:00:41Z",
-     "views": 823380,
+     "views": 824373,
      "comments": 0,
      "duration": "16:03",
      "_secs": 963,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/S56oqE8uTdo/mqdefault.jpg",
-     "rank": 15
+     "rank": 16
     },
     {
      "videoId": "wCM3-Hv_0yo",
@@ -1525,13 +1539,27 @@
      "channelTitle": "【SBI証券公式】ビジネスドライブ!",
      "publishedAt": "2023-04-07",
      "pubTs": "2023-04-07T10:00:51Z",
-     "views": 807885,
+     "views": 807886,
      "comments": 138,
      "duration": "10:40",
      "_secs": 640,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/wCM3-Hv_0yo/mqdefault.jpg",
-     "rank": 16
+     "rank": 17
+    },
+    {
+     "videoId": "ufwmGa74Nro",
+     "title": "【ここから複利がバグる】資産3000万円を貯めれば人生勝ち確定な4つの理由",
+     "channelTitle": "まりもっこりのマネー教室",
+     "publishedAt": "2026-08-15",
+     "pubTs": "2026-08-15T10:00:25Z",
+     "views": 764379,
+     "comments": 331,
+     "duration": "18:42",
+     "_secs": 1122,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/ufwmGa74Nro/mqdefault.jpg",
+     "rank": 18
     },
     {
      "videoId": "q5WijppoKi4",
@@ -1539,13 +1567,13 @@
      "channelTitle": "がまぐち夫婦の節約チャンネル",
      "publishedAt": "2023-12-14",
      "pubTs": "2023-12-14T10:30:25Z",
-     "views": 711220,
+     "views": 712398,
      "comments": 352,
      "duration": "18:09",
      "_secs": 1089,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/q5WijppoKi4/mqdefault.jpg",
-     "rank": 17
+     "rank": 19
     },
     {
      "videoId": "ELEWqkLqzVs",
@@ -1553,40 +1581,12 @@
      "channelTitle": "節約オタクふゆこ",
      "publishedAt": "2022-12-15",
      "pubTs": "2022-12-15T10:00:06Z",
-     "views": 665446,
+     "views": 666629,
      "comments": 210,
      "duration": "13:08",
      "_secs": 788,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/ELEWqkLqzVs/mqdefault.jpg",
-     "rank": 18
-    },
-    {
-     "videoId": "Js48r6k4Kmo",
-     "title": "老後の資金計画における「ダメな考え方」と「貯蓄率の答え」を解説【リベ大公式切り抜き】",
-     "channelTitle": "両学長 リベラルアーツ大学",
-     "publishedAt": "2025-09-27",
-     "pubTs": "2025-09-27T22:00:17Z",
-     "views": 661986,
-     "comments": 104,
-     "duration": "7:59",
-     "_secs": 479,
-     "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/Js48r6k4Kmo/mqdefault.jpg",
-     "rank": 19
-    },
-    {
-     "videoId": "19yxgOffge8",
-     "title": "【お金が残る人の共通点】富裕層ほどやっていて、お金が貯まらない人ほどやっていない\"たった1つのこと\"。",
-     "channelTitle": "投資部【公式チャンネル】",
-     "publishedAt": "2026-10-23",
-     "pubTs": "2026-10-23T10:00:26Z",
-     "views": 661903,
-     "comments": 169,
-     "duration": "14:35",
-     "_secs": 875,
-     "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/19yxgOffge8/mqdefault.jpg",
      "rank": 20
     }
    ]
@@ -2492,7 +2492,7 @@
    ]
   },
   "game": {
-   "updated": "2026-12-17",
+   "updated": "2026-12-24",
    "videos": [
     {
      "videoId": "3V6pgjXoFZ8",
@@ -2500,8 +2500,8 @@
      "channelTitle": "じろうちゃんねる",
      "publishedAt": "2020-03-23",
      "pubTs": "2020-03-23T12:45:52Z",
-     "views": 6534263,
-     "comments": 2388,
+     "views": 6536748,
+     "comments": 2389,
      "duration": "7:47",
      "_secs": 467,
      "landscape": true,
@@ -2514,8 +2514,8 @@
      "channelTitle": "すとぷりちゃんねる",
      "publishedAt": "2019-10-15",
      "pubTs": "2019-10-15T09:00:05Z",
-     "views": 4755535,
-     "comments": 3688,
+     "views": 4756540,
+     "comments": 3687,
      "duration": "14:34",
      "_secs": 874,
      "landscape": true,
@@ -2528,7 +2528,7 @@
      "channelTitle": "ろいとんチャンネル",
      "publishedAt": "2022-03-20",
      "pubTs": "2022-03-20T02:00:18Z",
-     "views": 4662492,
+     "views": 4664274,
      "comments": 718,
      "duration": "7:52",
      "_secs": 472,
@@ -2542,8 +2542,8 @@
      "channelTitle": "布団ちゃん切り抜きMAX",
      "publishedAt": "2022-06-16",
      "pubTs": "2022-06-16T16:52:55Z",
-     "views": 4198901,
-     "comments": 1405,
+     "views": 4203777,
+     "comments": 1404,
      "duration": "10:18",
      "_secs": 618,
      "landscape": true,
@@ -2556,7 +2556,7 @@
      "channelTitle": "KUN",
      "publishedAt": "2018-06-07",
      "pubTs": "2018-06-07T08:25:45Z",
-     "views": 3791353,
+     "views": 3792419,
      "comments": 2025,
      "duration": "12:15",
      "_secs": 735,
@@ -2570,8 +2570,8 @@
      "channelTitle": "しいちゃんねる",
      "publishedAt": "2022-07-29",
      "pubTs": "2022-07-29T07:30:08Z",
-     "views": 3578461,
-     "comments": 1213,
+     "views": 3587984,
+     "comments": 1218,
      "duration": "10:32",
      "_secs": 632,
      "landscape": true,
@@ -2579,18 +2579,32 @@
      "rank": 6
     },
     {
+     "videoId": "90bE1zJvfdw",
+     "title": "スーパープレイエキサイトバイク　神プレイ",
+     "channelTitle": "いんくん",
+     "publishedAt": "2009-04-25",
+     "pubTs": "2009-04-25T14:04:38Z",
+     "views": 2335097,
+     "comments": 465,
+     "duration": "6:15",
+     "_secs": 375,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/90bE1zJvfdw/mqdefault.jpg",
+     "rank": 7
+    },
+    {
      "videoId": "m4YSejoRS4s",
      "title": "CRカップ練習試合のRasさんの神プレイにひたすら感動する俺達 | Apex Legends",
      "channelTitle": "TIE Ru",
      "publishedAt": "2020-10-27",
      "pubTs": "2020-10-27T09:55:42Z",
-     "views": 2254837,
-     "comments": 857,
+     "views": 2255087,
+     "comments": 856,
      "duration": "12:17",
      "_secs": 737,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/m4YSejoRS4s/mqdefault.jpg",
-     "rank": 7
+     "rank": 8
     },
     {
      "videoId": "-rb9pIh92S0",
@@ -2598,13 +2612,13 @@
      "channelTitle": "ダイスケ(daisuke)",
      "publishedAt": "2023-06-10",
      "pubTs": "2023-06-10T10:00:00Z",
-     "views": 2151505,
-     "comments": 433,
+     "views": 2158100,
+     "comments": 434,
      "duration": "4:46",
      "_secs": 286,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/-rb9pIh92S0/mqdefault.jpg",
-     "rank": 8
+     "rank": 9
     },
     {
      "videoId": "IYI4h6PAxNY",
@@ -2612,13 +2626,13 @@
      "channelTitle": "脳が震えるーー!!!【切り抜き】",
      "publishedAt": "2022-11-18",
      "pubTs": "2022-11-18T19:21:48Z",
-     "views": 2032697,
+     "views": 2036990,
      "comments": 446,
      "duration": "17:27",
      "_secs": 1047,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/IYI4h6PAxNY/mqdefault.jpg",
-     "rank": 9
+     "rank": 10
     },
     {
      "videoId": "7ijh2XGJ-Lc",
@@ -2626,13 +2640,13 @@
      "channelTitle": "ジグル Ziggru",
      "publishedAt": "2019-06-07",
      "pubTs": "2019-06-07T12:12:22Z",
-     "views": 1556286,
+     "views": 1558223,
      "comments": 722,
      "duration": "13:36",
      "_secs": 816,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/7ijh2XGJ-Lc/mqdefault.jpg",
-     "rank": 10
+     "rank": 11
     },
     {
      "videoId": "1SVOspgeMqE",
@@ -2640,13 +2654,13 @@
      "channelTitle": "しゅうゲームズ",
      "publishedAt": "2019-06-07",
      "pubTs": "2019-06-07T06:41:28Z",
-     "views": 1464933,
+     "views": 1465628,
      "comments": 1515,
      "duration": "10:56",
      "_secs": 656,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/1SVOspgeMqE/mqdefault.jpg",
-     "rank": 11
+     "rank": 12
     },
     {
      "videoId": "hMvgSueGGvQ",
@@ -2654,13 +2668,13 @@
      "channelTitle": "らりほん",
      "publishedAt": "2022-08-21",
      "pubTs": "2022-08-21T03:00:13Z",
-     "views": 1443426,
-     "comments": 641,
+     "views": 1448660,
+     "comments": 642,
      "duration": "12:26",
      "_secs": 746,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/hMvgSueGGvQ/mqdefault.jpg",
-     "rank": 12
+     "rank": 13
     },
     {
      "videoId": "77JobcMi3MI",
@@ -2668,13 +2682,13 @@
      "channelTitle": "Stardy -河野玄斗の神授業",
      "publishedAt": "2023-07-24",
      "pubTs": "2023-07-24T11:31:15Z",
-     "views": 1407663,
+     "views": 1411773,
      "comments": 632,
      "duration": "17:20",
      "_secs": 1040,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/77JobcMi3MI/mqdefault.jpg",
-     "rank": 13
+     "rank": 14
     },
     {
      "videoId": "n4oXXmIxj_Y",
@@ -2682,13 +2696,13 @@
      "channelTitle": "ガクトエビオス",
      "publishedAt": "2015-09-01",
      "pubTs": "2015-09-01T02:54:53Z",
-     "views": 1352330,
-     "comments": 271,
+     "views": 1353254,
+     "comments": 270,
      "duration": "14:16",
      "_secs": 856,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/n4oXXmIxj_Y/mqdefault.jpg",
-     "rank": 14
+     "rank": 15
     },
     {
      "videoId": "dbu7AAjPctM",
@@ -2696,13 +2710,13 @@
      "channelTitle": "めめんともり",
      "publishedAt": "2024-07-06",
      "pubTs": "2024-07-06T07:30:09Z",
-     "views": 1321136,
-     "comments": 567,
+     "views": 1327958,
+     "comments": 568,
      "duration": "16:05",
      "_secs": 965,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/dbu7AAjPctM/mqdefault.jpg",
-     "rank": 15
+     "rank": 16
     },
     {
      "videoId": "Fwvn9Xn8NDI",
@@ -2710,13 +2724,13 @@
      "channelTitle": "じゅん",
      "publishedAt": "2023-09-29",
      "pubTs": "2023-09-29T09:00:21Z",
-     "views": 1316175,
+     "views": 1317056,
      "comments": 785,
      "duration": "16:34",
      "_secs": 994,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/Fwvn9Xn8NDI/mqdefault.jpg",
-     "rank": 16
+     "rank": 17
     },
     {
      "videoId": "SRyH099VMrE",
@@ -2724,13 +2738,27 @@
      "channelTitle": "マエスケ",
      "publishedAt": "2026-06-18",
      "pubTs": "2026-06-18T09:22:50Z",
-     "views": 1293917,
-     "comments": 788,
+     "views": 1299343,
+     "comments": 787,
      "duration": "18:35",
      "_secs": 1115,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/SRyH099VMrE/mqdefault.jpg",
-     "rank": 17
+     "rank": 18
+    },
+    {
+     "videoId": "iCtLcL0ePzU",
+     "title": "人◯しィ！ガチのマジでカッコいい殺戮のガッチマンを見てくれ【キヨ・レトルト・牛沢・ガッチマン】",
+     "channelTitle": "TOP4切り抜きチャンネル【公式】",
+     "publishedAt": "2023-06-06",
+     "pubTs": "2023-06-06T12:00:29Z",
+     "views": 1277411,
+     "comments": 517,
+     "duration": "6:24",
+     "_secs": 384,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/iCtLcL0ePzU/mqdefault.jpg",
+     "rank": 19
     },
     {
      "videoId": "oA_gvYaNoqU",
@@ -2738,46 +2766,18 @@
      "channelTitle": "布団ちゃん切り抜きMAX",
      "publishedAt": "2023-10-30",
      "pubTs": "2023-10-30T18:43:32Z",
-     "views": 1063152,
+     "views": 1067719,
      "comments": 574,
      "duration": "14:23",
      "_secs": 863,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/oA_gvYaNoqU/mqdefault.jpg",
-     "rank": 18
-    },
-    {
-     "videoId": "o5x4WSoRjNo",
-     "title": "1試合で42キルした視聴者の視点がガチでヤバすぎたｗｗｗ【スプラトゥーン3 splatoon3】【初心者】",
-     "channelTitle": "リオラch-スプラ解説-",
-     "publishedAt": "2024-06-29",
-     "pubTs": "2024-06-29T08:00:25Z",
-     "views": 1012035,
-     "comments": 1200,
-     "duration": "9:23",
-     "_secs": 563,
-     "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/o5x4WSoRjNo/mqdefault.jpg",
-     "rank": 19
-    },
-    {
-     "videoId": "whY9cjvXg9A",
-     "title": "【Among Us#131】天秤で圧倒的神プレイ！その能力を余すことなく発揮せよ！！！【ゆっくり実況】",
-     "channelTitle": "めめんともり",
-     "publishedAt": "2023-05-20",
-     "pubTs": "2023-05-20T08:15:05Z",
-     "views": 921848,
-     "comments": 318,
-     "duration": "12:46",
-     "_secs": 766,
-     "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/whY9cjvXg9A/mqdefault.jpg",
      "rank": 20
     }
    ]
   },
   "ongaku": {
-   "updated": "2026-12-17",
+   "updated": "2026-12-24",
    "videos": [
     {
      "videoId": "XsX3ATc3FbA",
@@ -2785,8 +2785,8 @@
      "channelTitle": "HYBE LABELS",
      "publishedAt": "2019-04-12",
      "pubTs": "2019-04-12T09:00:02Z",
-     "views": 1982469091,
-     "comments": 6452815,
+     "views": 1984643547,
+     "comments": 6452687,
      "duration": "4:13",
      "_secs": 253,
      "landscape": true,
@@ -2794,31 +2794,31 @@
      "rank": 1
     },
     {
+     "videoId": "L8eRzOYhLuw",
+     "title": "Ariana Grande - Break Free (Official Video) ft. Zedd",
+     "channelTitle": "ArianaGrandeVevo",
+     "publishedAt": "2014-08-13",
+     "pubTs": "2014-08-13T00:55:01Z",
+     "views": 1260005043,
+     "comments": 327113,
+     "duration": "4:08",
+     "_secs": 248,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/L8eRzOYhLuw/mqdefault.jpg",
+     "rank": 2
+    },
+    {
      "videoId": "SX_ViT4Ra7k",
      "title": "米津玄師  Kenshi Yonezu  - Lemon",
      "channelTitle": "Kenshi Yonezu  米津玄師",
      "publishedAt": "2018-02-26",
      "pubTs": "2018-02-26T23:00:04Z",
-     "views": 1007832163,
-     "comments": 315949,
+     "views": 1008811622,
+     "comments": 316147,
      "duration": "4:35",
      "_secs": 275,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/SX_ViT4Ra7k/mqdefault.jpg",
-     "rank": 2
-    },
-    {
-     "videoId": "BVwAVbKYYeM",
-     "title": "[MV] BTS(방탄소년단) _ DOPE(쩔어)",
-     "channelTitle": "1theK (원더케이)",
-     "publishedAt": "2015-06-23",
-     "pubTs": "2015-06-23T15:00:01Z",
-     "views": 864133710,
-     "comments": 542101,
-     "duration": "4:17",
-     "_secs": 257,
-     "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/BVwAVbKYYeM/mqdefault.jpg",
      "rank": 3
     },
     {
@@ -2827,8 +2827,8 @@
      "channelTitle": "HYBE LABELS",
      "publishedAt": "2017-09-18",
      "pubTs": "2017-09-18T09:00:02Z",
-     "views": 1678317537,
-     "comments": 6179208,
+     "views": 1679038976,
+     "comments": 6178370,
      "duration": "4:16",
      "_secs": 256,
      "landscape": true,
@@ -2836,31 +2836,31 @@
      "rank": 4
     },
     {
+     "videoId": "BVwAVbKYYeM",
+     "title": "[MV] BTS(방탄소년단) _ DOPE(쩔어)",
+     "channelTitle": "1theK (원더케이)",
+     "publishedAt": "2015-06-23",
+     "pubTs": "2015-06-23T15:00:01Z",
+     "views": 864950943,
+     "comments": 542144,
+     "duration": "4:17",
+     "_secs": 257,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/BVwAVbKYYeM/mqdefault.jpg",
+     "rank": 5
+    },
+    {
      "videoId": "FrG4TEcSuRg",
      "title": "PSY - DADDY(feat. CL of 2NE1) M/V",
      "channelTitle": "officialpsy",
      "publishedAt": "2015-11-30",
      "pubTs": "2015-11-30T15:01:17Z",
-     "views": 791810615,
-     "comments": 200435,
+     "views": 792315337,
+     "comments": 200438,
      "duration": "4:05",
      "_secs": 245,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/FrG4TEcSuRg/mqdefault.jpg",
-     "rank": 5
-    },
-    {
-     "videoId": "CuklIb9d3fI",
-     "title": "BTS (방탄소년단) 'Permission to Dance' Official MV",
-     "channelTitle": "HYBE LABELS",
-     "publishedAt": "2021-07-09",
-     "pubTs": "2021-07-09T03:59:12Z",
-     "views": 738492253,
-     "comments": 3363516,
-     "duration": "5:00",
-     "_secs": 300,
-     "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/CuklIb9d3fI/mqdefault.jpg",
      "rank": 6
     },
     {
@@ -2869,8 +2869,8 @@
      "channelTitle": "BIGBANG",
      "publishedAt": "2012-03-06",
      "pubTs": "2012-03-06T15:00:01Z",
-     "views": 683255199,
-     "comments": 421665,
+     "views": 683931369,
+     "comments": 421639,
      "duration": "4:00",
      "_secs": 240,
      "landscape": true,
@@ -2883,8 +2883,8 @@
      "channelTitle": "King Gnu official YouTube channel",
      "publishedAt": "2019-02-28",
      "pubTs": "2019-02-28T09:00:05Z",
-     "views": 570166708,
-     "comments": 123365,
+     "views": 571017807,
+     "comments": 123403,
      "duration": "4:40",
      "_secs": 280,
      "landscape": true,
@@ -2892,18 +2892,32 @@
      "rank": 8
     },
     {
+     "videoId": "m8MfJg68oCs",
+     "title": "[MV] BTS(방탄소년단) _ Boy In Luv(상남자)",
+     "channelTitle": "1theK (원더케이)",
+     "publishedAt": "2014-02-11",
+     "pubTs": "2014-02-11T13:00:01Z",
+     "views": 483876522,
+     "comments": 307212,
+     "duration": "4:43",
+     "_secs": 283,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/m8MfJg68oCs/mqdefault.jpg",
+     "rank": 9
+    },
+    {
      "videoId": "mAKsZ26SabQ",
      "title": "TWICE \"YES or YES\" M/V",
      "channelTitle": "JYP Entertainment",
      "publishedAt": "2018-11-05",
      "pubTs": "2018-11-05T08:59:49Z",
-     "views": 447863573,
-     "comments": 499554,
+     "views": 448056017,
+     "comments": 499534,
      "duration": "4:29",
      "_secs": 269,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/mAKsZ26SabQ/mqdefault.jpg",
-     "rank": 9
+     "rank": 10
     },
     {
      "videoId": "mH0_XpSHkZo",
@@ -2911,13 +2925,13 @@
      "channelTitle": "JYP Entertainment",
      "publishedAt": "2020-06-01",
      "pubTs": "2020-06-01T08:59:56Z",
-     "views": 379956617,
-     "comments": 1380906,
+     "views": 380078077,
+     "comments": 1380795,
      "duration": "4:01",
      "_secs": 241,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/mH0_XpSHkZo/mqdefault.jpg",
-     "rank": 10
+     "rank": 11
     },
     {
      "videoId": "LIlZCmETvsY",
@@ -2925,13 +2939,27 @@
      "channelTitle": "サカナクション sakanaction",
      "publishedAt": "2015-09-26",
      "pubTs": "2015-09-26T10:06:44Z",
-     "views": 284486741,
-     "comments": 12759,
+     "views": 285465444,
+     "comments": 12860,
      "duration": "5:13",
      "_secs": 313,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/LIlZCmETvsY/mqdefault.jpg",
-     "rank": 11
+     "rank": 12
+    },
+    {
+     "videoId": "9IHwqdz8Xhw",
+     "title": "BTS (방탄소년단) 'Stay Gold' Official MV",
+     "channelTitle": "HYBE LABELS",
+     "publishedAt": "2020-06-26",
+     "pubTs": "2020-06-26T08:59:11Z",
+     "views": 278978155,
+     "comments": 1748865,
+     "duration": "4:16",
+     "_secs": 256,
+     "landscape": true,
+     "thumb": "https://i.ytimg.com/vi/9IHwqdz8Xhw/mqdefault.jpg",
+     "rank": 13
     },
     {
      "videoId": "vBynw9Isr28",
@@ -2939,27 +2967,13 @@
      "channelTitle": "LadyGagaVEVO",
      "publishedAt": "2025-02-03",
      "pubTs": "2025-02-03T03:30:28Z",
-     "views": 276502216,
-     "comments": 193420,
+     "views": 277655019,
+     "comments": 193471,
      "duration": "4:30",
      "_secs": 270,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/vBynw9Isr28/mqdefault.jpg",
-     "rank": 12
-    },
-    {
-     "videoId": "UFQEttrn6CQ",
-     "title": "米津玄師 - 感電   Kenshi Yonezu - KANDEN",
-     "channelTitle": "Kenshi Yonezu  米津玄師",
-     "publishedAt": "2020-07-10",
-     "pubTs": "2020-07-10T14:00:08Z",
-     "views": 273668838,
-     "comments": 104358,
-     "duration": "4:53",
-     "_secs": 293,
-     "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/UFQEttrn6CQ/mqdefault.jpg",
-     "rank": 13
+     "rank": 14
     },
     {
      "videoId": "QjrkrVmC-8M",
@@ -2967,13 +2981,13 @@
      "channelTitle": "Mrs. GREEN APPLE",
      "publishedAt": "2024-04-12",
      "pubTs": "2024-04-12T13:00:08Z",
-     "views": 257982780,
-     "comments": 50668,
+     "views": 258657803,
+     "comments": 50682,
      "duration": "5:04",
      "_secs": 304,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/QjrkrVmC-8M/mqdefault.jpg",
-     "rank": 14
+     "rank": 15
     },
     {
      "videoId": "8OZDgBmehbA",
@@ -2981,26 +2995,12 @@
      "channelTitle": "SEKAI NO OWARI",
      "publishedAt": "2022-04-28",
      "pubTs": "2022-04-28T11:00:32Z",
-     "views": 252142673,
+     "views": 252353525,
      "comments": 46085,
      "duration": "4:56",
      "_secs": 296,
      "landscape": true,
      "thumb": "https://i.ytimg.com/vi/8OZDgBmehbA/mqdefault.jpg",
-     "rank": 15
-    },
-    {
-     "videoId": "b1kbLwvqugk",
-     "title": "Taylor Swift - Anti-Hero (Official Music Video)",
-     "channelTitle": "Taylor Swift",
-     "publishedAt": "2022-10-21",
-     "pubTs": "2022-10-21T12:00:06Z",
-     "views": 250166055,
-     "comments": 104310,
-     "duration": "5:10",
-     "_secs": 310,
-     "landscape": true,
-     "thumb": "https://i.ytimg.com/vi/b1kbLwvqugk/mqdefault.jpg",
      "rank": 16
     },
     {
@@ -3009,8 +3009,8 @@
      "channelTitle": "YOASOBI",
      "publishedAt": "2020-12-01",
      "pubTs": "2020-12-01T11:00:11Z",
-     "views": 245834527,
-     "comments": 24520,
+     "views": 246299639,
+     "comments": 24516,
      "duration": "4:23",
      "_secs": 263,
      "landscape": true,
@@ -3023,8 +3023,8 @@
      "channelTitle": "Official髭男dism",
      "publishedAt": "2020-01-15",
      "pubTs": "2020-01-15T10:00:13Z",
-     "views": 242814542,
-     "comments": 41882,
+     "views": 243126452,
+     "comments": 41854,
      "duration": "4:49",
      "_secs": 289,
      "landscape": true,
@@ -3037,8 +3037,8 @@
      "channelTitle": "SukimaSwitchVEVO",
      "publishedAt": "2008-12-08",
      "pubTs": "2008-12-08T08:04:59Z",
-     "views": 222922982,
-     "comments": 16705,
+     "views": 223265706,
+     "comments": 16713,
      "duration": "5:45",
      "_secs": 345,
      "landscape": true,
@@ -3051,8 +3051,8 @@
      "channelTitle": "King Gnu official YouTube channel",
      "publishedAt": "2023-09-21",
      "pubTs": "2023-09-21T12:00:07Z",
-     "views": 213381488,
-     "comments": 47166,
+     "views": 214099263,
+     "comments": 47216,
      "duration": "4:02",
      "_secs": 242,
      "landscape": true,
